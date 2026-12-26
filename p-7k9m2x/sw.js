@@ -1,4 +1,4 @@
-const CACHE_NAME = "wda-g2-g5-v3";
+const CACHE_NAME = "wda-g2-g5-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -24,20 +24,33 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (resp && resp.ok && event.request.url.startsWith(self.location.origin)) {
+  const url = new URL(event.request.url);
+  const isHTML = event.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  if (isHTML && url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }
         return resp;
-      }).catch(() => {
-        if (event.request.mode === "navigate") {
-          return caches.match("./").then((r) => r || caches.match("./index.html"));
+      }).catch(() =>
+        caches.match(event.request, { ignoreSearch: true })
+          .then((r) => r || caches.match("./"))
+          .then((r) => r || caches.match("./index.html"))
+      )
+    );
+    return;
+  }
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.ok && url.origin === self.location.origin) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }
-        return undefined;
+        return resp;
       });
     })
   );
