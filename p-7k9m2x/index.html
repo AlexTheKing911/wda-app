@@ -18,10 +18,15 @@
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 input, textarea, select {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
   user-select: text;
+  font-size: 16px;
 }
 html, body {
   margin: 0;
@@ -30,6 +35,7 @@ html, body {
   height: 100%;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: #131826;
   color: #1e293b;
@@ -41,6 +47,7 @@ html, body {
   height: 100%;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background: #161b2e;
 }
 
@@ -71,6 +78,7 @@ html, body {
 
 .task-panel {
   background: rgba(19, 25, 43, 0.88);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #f8fafc;
   border: 1.5px solid rgba(148, 163, 184, 0.28);
@@ -179,6 +187,7 @@ html, body {
 }
 .stat-pill {
   background: rgba(19, 25, 43, 0.9);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #fff;
   border: 1.5px solid rgba(255,255,255,0.18);
@@ -210,6 +219,7 @@ html, body {
 }
 .hud-btn {
   background: rgba(19, 25, 43, 0.88);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: #f8fafc;
   border: 1.5px solid rgba(255,255,255,0.2);
@@ -244,7 +254,7 @@ html, body {
 /* Alert Banner (Blackout / Clues) */
 .alert-banner {
   position: absolute;
-  top: 76px;
+  top: calc(76px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(90deg, rgba(185, 28, 28, 0.95), rgba(239, 68, 68, 0.95), rgba(185, 28, 28, 0.95));
@@ -267,7 +277,7 @@ html, body {
 /* Toast Notification */
 .toast-box {
   position: absolute;
-  top: 118px;
+  top: calc(118px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: rgba(15, 23, 42, 0.94);
@@ -388,11 +398,12 @@ html, body {
   position: absolute;
   inset: 0;
   background: rgba(10, 15, 30, 0.76);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
   z-index: 80;
 }
 .hidden {
@@ -406,7 +417,7 @@ html, body {
   border: 3px solid #e2e8f0;
   width: 100%;
   max-width: 520px;
-  max-height: 92vh;
+  max-height: min(90dvh, calc(100% - 8px));
   overflow-y: auto;
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
@@ -614,6 +625,14 @@ html, body {
   border-color: #22c55e;
 }
 
+/* Police CCTV Grid */
+.cctv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 /* Emergency Meeting Cards */
 .suspect-grid {
   display: grid;
@@ -665,6 +684,74 @@ html, body {
   }
   .sprint-btn {
     padding: 8px 13px;
+    font-size: 12px;
+  }
+  .alert-banner {
+    top: calc(96px + env(safe-area-inset-top, 0px));
+    font-size: 12.5px;
+    padding: 7px 14px;
+  }
+  .toast-box {
+    top: calc(136px + env(safe-area-inset-top, 0px));
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .rhythm-pad {
+    height: 68px;
+    font-size: 13.5px;
+  }
+  .cctv-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-card {
+    padding: 15px;
+    border-radius: 20px;
+  }
+}
+@media (min-width: 700px) and (max-width: 1366px) and (pointer: coarse) {
+  .joystick-zone {
+    width: 132px;
+    height: 132px;
+  }
+  .joystick-knob {
+    width: 54px;
+    height: 54px;
+    left: 37px;
+    top: 37px;
+  }
+  .hud-btn {
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+  .task-panel {
+    min-width: 225px;
+    max-width: 275px;
+    font-size: 13px;
+  }
+  .task-item {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .task-toggle-btn {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .interact-btn {
+    padding: 14px 26px;
+    font-size: 16.5px;
+  }
+  .sprint-btn {
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+  .suspect-note-btn {
+    min-height: 30px;
+    padding: 4px 10px;
     font-size: 12px;
   }
 }
@@ -933,7 +1020,7 @@ html, body {
 
         <!-- Optional iOS Safari Home-Screen Install Banner (shown only on http/https iOS Safari outside standalone mode) -->
         <div id="iosInstallTip" class="hidden" style="background:rgba(56,189,248,0.16);border:1.5px solid #38bdf8;border-radius:14px;padding:9px 12px;margin-bottom:12px;font-size:12.5px;color:#e0f2fe;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span>📲 <b>iPad / iPhone 安装全屏 App：</b>点 Safari「分享 ⬆️」→「添加到主屏幕」，即可永久离线全屏畅玩（无需开电脑）！</span>
+          <span id="iosInstallTipText">📲 <b>iPhone / iPad 安装全屏图标：</b>点 Safari「分享 ⬆️」→「添加到主屏幕」，即可像原生 App 一样离线全屏畅玩！</span>
           <button type="button" class="close-btn" data-action="dismiss-ios-tip">关闭</button>
         </div>
 
@@ -2232,7 +2319,8 @@ window.SoundFX = (function () {
       }
 
       // 2. Web Speech API (iPhone/iPad Safari, desktop Chrome/Edge, or Android with web voices)
-      const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent || "");
+      const ua = navigator.userAgent || "";
+      const isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || ""));
       if (!cachedVoices.length) refreshVoices();
       if ("speechSynthesis" in window && (cachedVoices.length > 0 || isApple)) {
         try {
@@ -2271,15 +2359,32 @@ window.SoundFX = (function () {
     }
   }
 
-  // Unlock AudioContext on first user touch/tap (required on iOS Safari)
+  // Unlock AudioContext & warm up SpeechSynthesis on first user touch/tap (required on iOS/iPadOS Safari)
+  let speechWarm = false;
   function unlockAudio() {
-    ensureCtx();
-    document.removeEventListener("touchstart", unlockAudio);
-    document.removeEventListener("pointerdown", unlockAudio);
+    const ctx = ensureCtx();
+    if (!speechWarm && "speechSynthesis" in window) {
+      speechWarm = true;
+      try {
+        refreshVoices();
+        if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+          const u = new SpeechSynthesisUtterance(" ");
+          u.volume = 0;
+          u.rate = 2;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (_) {}
+    }
+    if (!ctx || ctx.state === "running") {
+      document.removeEventListener("touchstart", unlockAudio);
+      document.removeEventListener("pointerdown", unlockAudio);
+      document.removeEventListener("click", unlockAudio);
+    }
   }
   if (typeof document !== "undefined" && document.addEventListener) {
     document.addEventListener("touchstart", unlockAudio, { passive: true });
     document.addEventListener("pointerdown", unlockAudio, { passive: true });
+    document.addEventListener("click", unlockAudio, { passive: true });
   }
 
   // Automatically read aloud 2 times cleanly ("真人语速大声连读2遍")
@@ -2491,8 +2596,8 @@ window.StorageManager = (function () {
         return `
           <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;background:#f8fafc;padding:8px;border-radius:12px;border:1.5px solid #cbd5e1;">
             <input id="rwIcon_${idx}" value="${escAttr(r.icon)}" style="width:42px;text-align:center;font-size:18px;padding:6px;border-radius:8px;border:1px solid #cbd5e1;" />
-            <input id="rwName_${idx}" value="${escAttr(r.name)}" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;" />
-            <input id="rwCost_${idx}" type="number" value="${escAttr(r.cost)}" style="width:84px;padding:7px;border-radius:8px;border:1px solid #cbd5e1;font-weight:800;" />
+            <input id="rwName_${idx}" value="${escAttr(r.name)}" style="flex:1;padding:7px 10px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;" />
+            <input id="rwCost_${idx}" type="number" value="${escAttr(r.cost)}" style="width:84px;padding:7px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;font-weight:800;" />
             <button type="button" class="close-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" data-action="del-reward" data-idx="${idx}">删</button>
           </div>
         `;
@@ -2683,7 +2788,7 @@ window.StorageManager = (function () {
 
       <label style="font-size:13px;font-weight:900;color:#334155;display:block;margin-bottom:6px;">🎯 当前出题词库范围：</label>
       <select id="vocabFilterSel" data-change="update-settings"
-        style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #6366f1;font-size:14px;font-weight:800;margin-bottom:12px;">
+        style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #6366f1;font-size:16px;font-weight:800;margin-bottom:12px;">
         ${filterOptions.map(o => `<option value="${o.v}" ${data.vocabFilter === o.v ? "selected" : ""}>${o.label}</option>`).join("")}
       </select>
 
@@ -2691,7 +2796,7 @@ window.StorageManager = (function () {
         <div>
           <label style="font-size:12.5px;font-weight:800;color:#475569;">🔊 英语发音口音：</label>
           <select id="accentSel" data-change="update-settings"
-            style="width:100%;padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
+            style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
             <option value="GB" ${data.accent === "GB" ? "selected" : ""}>🇬🇧 英式发音 (British)</option>
             <option value="US" ${data.accent === "US" ? "selected" : ""}>🇺🇸 美式发音 (American)</option>
           </select>
@@ -2699,7 +2804,7 @@ window.StorageManager = (function () {
         <div>
           <label style="font-size:12.5px;font-weight:800;color:#475569;">🕵️‍♀️ 开会线索难度：</label>
           <select id="clueModeSel" data-change="update-settings"
-            style="width:100%;padding:8px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
+            style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
             <option value="BILINGUAL" ${data.clueMode === "BILINGUAL" ? "selected" : ""}>中英双语侦探线索 (标准)</option>
             <option value="ENGLISH_PRO" ${data.clueMode === "ENGLISH_PRO" ? "selected" : ""}>全英文句子推理 (学霸挑战)</option>
           </select>
@@ -2712,7 +2817,7 @@ window.StorageManager = (function () {
           每行一个词（格式：<code>英文 中文</code> 或 JSON），系统自动拆分音节并分配进 8 大房间！
         </div>
         <textarea id="importText" rows="4" placeholder="例如：&#10;badminton 羽毛球&#10;dictionary 字典&#10;delicious 美味的"
-          style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:13px;margin-bottom:8px;"></textarea>
+          style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:16px;margin-bottom:8px;"></textarea>
         <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
           <button type="button" class="hud-btn primary" data-action="import-words">📥 一键导入并启用</button>
           ${data.customWords.length > 0 ? `<button type="button" class="close-btn" data-action="clear-custom">清空自定义 (${data.customWords.length})</button>` : ""}
@@ -3012,7 +3117,16 @@ window.GameEngine = (function () {
 
   // Shared camera helper so render() and canvas pointerdown always match identically
   function getCamera(cw, ch, player) {
-    const zoom = cw < 520 ? 0.72 : (cw < 900 ? 0.86 : 0.96);
+    let zoom = 0.96;
+    if (ch < 500) {
+      zoom = 0.66; // iPhone / phone landscape (e.g. 844x390)
+    } else if (cw < 520) {
+      zoom = 0.70; // iPhone / phone portrait (e.g. 390x844)
+    } else if (cw < 900) {
+      zoom = 0.84; // iPad portrait (744..834px)
+    } else if (cw <= 1366 && ch <= 1024 && (navigator.maxTouchPoints || 0) > 1) {
+      zoom = 0.90; // iPad landscape (1024..1366px touch tablet)
+    }
     const viewW = cw / zoom;
     const viewH = ch / zoom;
     let camX, camY;
@@ -3032,7 +3146,8 @@ window.GameEngine = (function () {
   function syncAppHeight() {
     const app = document.getElementById("app");
     if (app) {
-      const rawH = window.innerHeight || 0;
+      const vvH = window.visualViewport ? Math.round(window.visualViewport.height) : 0;
+      const rawH = vvH >= 240 ? vvH : (window.innerHeight || 0);
       const h = rawH >= 240 ? rawH : 680;
       app.style.height = `${h}px`;
     }
@@ -4090,8 +4205,8 @@ window.GameEngine = (function () {
       const dists = pickDistractors(target, 3);
       const beltWords = shuffle([target, ...dists]);
       const icons = ["🧃", "🍎", "🥦", "🍫", "🥛", "🎁"];
-      const spacing = 180;
-      const loopSpan = beltWords.length * spacing; // 720px total span
+      const spacing = (window.innerWidth || 800) < 460 ? 150 : 180;
+      const loopSpan = beltWords.length * spacing;
       items = beltWords.map((w, i) => ({
         word: w,
         x: i * spacing,
@@ -4129,7 +4244,7 @@ window.GameEngine = (function () {
         if (!beltEl) return;
         for (let i = 0; i < items.length; i++) {
           items[i].x += 1.25;
-          if (items[i].x > loopSpan - 140) items[i].x -= loopSpan;
+          if (items[i].x > loopSpan - 125) items[i].x -= loopSpan;
           const dom = document.getElementById(`beltItem_${i}`);
           if (dom) dom.style.left = `${items[i].x}px`;
         }
@@ -4460,7 +4575,7 @@ window.GameEngine = (function () {
         <div class="modal-title" style="color:#38bdf8;">📹 警局 6 路实时英文房间监控 (已激活25秒夜视雷达)</div>
         <button type="button" class="close-btn" data-action="close-modal">返回追查</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+      <div class="cctv-grid">
         ${camCards}
       </div>
       <div style="text-align:center;">
@@ -4898,15 +5013,26 @@ window.GameEngine = (function () {
 
     syncAppHeight();
     window.addEventListener("resize", syncAppHeight);
+    window.addEventListener("orientationchange", () => setTimeout(syncAppHeight, 60));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncAppHeight);
+    }
 
-    // Show iPhone Home-Screen install tip only on iOS Safari over http/https when not already installed
+    // Show iPhone/iPad Home-Screen install tip only on iOS/iPadOS Safari over http/https when not already installed
     try {
       const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const isStandalone = Boolean(window.navigator.standalone);
+      const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+      const isIPhone = /iPhone|iPod/i.test(ua);
+      const isStandalone = Boolean(window.navigator.standalone) || Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
       const dismissed = localStorage.getItem("wda_ios_tip_dismissed") === "1";
-      if (isIOS && !isStandalone && !dismissed && /^https?:/.test(location.protocol)) {
+      if ((isIPad || isIPhone) && !isStandalone && !dismissed && /^https?:/.test(location.protocol)) {
         const tip = document.getElementById("iosInstallTip");
+        const tipText = document.getElementById("iosInstallTipText");
+        if (tipText) {
+          tipText.innerHTML = isIPad
+            ? "📲 <b>iPad 安装全屏图标：</b>点右上角 Safari「分享 ⬆️」→「添加到主屏幕」，即可像原生 App 一样离线全屏畅玩！"
+            : "📲 <b>iPhone 安装全屏图标：</b>点底部 Safari「分享 ⬆️」→「添加到主屏幕」，即可像原生 App 一样离线全屏畅玩！";
+        }
         if (tip) tip.classList.remove("hidden");
       }
     } catch (_) {}
@@ -4986,7 +5112,8 @@ window.GameEngine = (function () {
       const cy = rect.top + rect.height / 2;
       let dx = clientX - cx;
       let dy = clientY - cy;
-      const maxR = 36;
+      const knobW = joyKnob.offsetWidth || 48;
+      const maxR = Math.max(24, (rect.width - knobW) / 2 - 2);
       const dist = Math.hypot(dx, dy);
       if (dist > maxR) {
         dx = (dx / dist) * maxR;
@@ -5014,8 +5141,14 @@ window.GameEngine = (function () {
 
     // Sprint Hold Button
     const sprintBtn = document.getElementById("sprintBtn");
-    sprintBtn.addEventListener("pointerdown", () => { state.sprinting = true; sprintBtn.classList.add("active"); });
-    window.addEventListener("pointerup", () => { state.sprinting = false; sprintBtn.classList.remove("active"); });
+    const stopSprint = () => { state.sprinting = false; sprintBtn.classList.remove("active"); };
+    sprintBtn.addEventListener("pointerdown", (e) => {
+      if (e.cancelable) e.preventDefault();
+      state.sprinting = true;
+      sprintBtn.classList.add("active");
+    });
+    window.addEventListener("pointerup", stopSprint);
+    window.addEventListener("pointercancel", stopSprint);
 
     function loop(now) {
       const dt = Math.min(0.05, (now - (state.lastFrameTime || now)) / 1000);
@@ -5053,6 +5186,8 @@ window.GameEngine = (function () {
     start();
   }
 })();
+
+
 
   </script>
   <script>if("serviceWorker" in navigator && /^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
