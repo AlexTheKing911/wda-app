@@ -1,0 +1,25 @@
+{
+  "name": "单词侦探学园 · Word Detective Academy",
+  "short_name": "单词侦探",
+  "description": "广州小学英语 G2–G5 追逐推理闯关游戏 (8大英文房间机关 + 双语线索抓内鬼)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131826",
+  "theme_color": "#131826",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
