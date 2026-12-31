@@ -848,7 +848,7 @@ html, body {
     font-size: 12px;
   }
   .alert-banner {
-    top: calc(134px + env(safe-area-inset-top, 0px));
+    top: calc(142px + env(safe-area-inset-top, 0px));
     font-size: 12px;
     padding: 7px 13px;
   }
@@ -860,7 +860,7 @@ html, body {
     text-align: center;
   }
   .minimap-wrap {
-    top: calc(138px + env(safe-area-inset-top, 0px));
+    top: calc(144px + env(safe-area-inset-top, 0px));
     right: calc(10px + env(safe-area-inset-right, 0px));
     padding: 5px;
   }
@@ -4162,6 +4162,13 @@ window.GameEngine = (function () {
 
   function toggleMiniMap(forceOpen) {
     state.minimapOpen = typeof forceOpen === "boolean" ? forceOpen : !state.minimapOpen;
+    if (state.minimapOpen && (window.innerWidth || 0) <= 640 && !state.tasksCollapsed) {
+      state.tasksCollapsed = true;
+      const panel = document.getElementById("taskPanel");
+      const tBtn = document.getElementById("taskToggleBtn");
+      if (panel) panel.classList.add("collapsed");
+      if (tBtn) tBtn.textContent = "展开";
+    }
     const wrap = document.getElementById("miniMapWrap");
     const btn = document.getElementById("mapBtn");
     if (wrap) wrap.classList.toggle("hidden", !state.minimapOpen);
@@ -4253,6 +4260,9 @@ window.GameEngine = (function () {
 
   function toggleTaskPanel() {
     state.tasksCollapsed = !state.tasksCollapsed;
+    if (!state.tasksCollapsed && (window.innerWidth || 0) <= 640 && state.minimapOpen) {
+      toggleMiniMap(false);
+    }
     const panel = document.getElementById("taskPanel");
     const btn = document.getElementById("taskToggleBtn");
     if (panel) panel.classList.toggle("collapsed", state.tasksCollapsed);
