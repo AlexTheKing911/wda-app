@@ -1,4 +1,4 @@
-const CACHE_NAME = "wda-g2-g5-v4";
+const CACHE_NAME = "wda-g2-g5-v5";
 const ASSETS = [
   "./",
   "./index.html",
