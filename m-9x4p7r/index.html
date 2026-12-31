@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="数学王国" />
+  <meta name="theme-color" content="#141129" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>数界守护者 · 广州小学 G2–G5 &amp; 奥数幻想塔防</title>
+  <style>
+/* Responsive Fantasy Math Game CSS (iPad, iPhone, Desktop + Apple Pencil Scratchpad) */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea, select {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+  font-size: 16px;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: #141129;
+  color: #f8fafc;
+}
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.hidden {
+  display: none !important;
+}
+
+/* ==================== LOBBY ==================== */
+.lobby-screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  background: radial-gradient(circle at 50% 10%, #2d1f5e 0%, #141129 68%, #0c0a1d 100%);
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(34px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lobby-container {
+  width: 100%;
+  max-width: 920px;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(168, 85, 247, 0.22);
+  border: 1.5px solid #c084fc;
+  color: #f3e8ff;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.game-h1 {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+}
+.game-sub {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.ios-tip {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid #38bdf8;
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel-box {
+  background: rgba(19, 17, 42, 0.78);
+  border: 1.5px solid rgba(167, 139, 250, 0.25);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fde047;
+}
+.muted-small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.chapter-card {
+  background: linear-gradient(180deg, rgba(38, 32, 78, 0.92), rgba(22, 18, 48, 0.95));
+  border: 2px solid rgba(148, 163, 184, 0.28);
+  border-radius: 16px;
+  padding: 11px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+  text-align: left;
+  color: #f8fafc;
+}
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: #fde047;
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
+}
+.chapter-card.cleared {
+  border-color: #4ade80;
+}
+.chapter-card.special {
+  border-color: #f97316;
+  background: linear-gradient(180deg, rgba(67, 29, 63, 0.92), rgba(28, 17, 45, 0.95));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.hero-card {
+  background: rgba(30, 27, 65, 0.88);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.hero-card.active {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.14);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.3);
+}
+.hero-card.locked {
+  opacity: 0.62;
+}
+
+/* ==================== SHARED PILLS & BUTTONS ==================== */
+.stat-pill {
+  background: rgba(20, 17, 44, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.stat-pill.gold { background: linear-gradient(135deg, #f59e0b, #eab308); color: #1e1b4b; border-color: #fef08a; }
+.stat-pill.purple { border-color: #c084fc; background: rgba(88, 28, 135, 0.65); }
+.stat-pill.orange { border-color: #fb923c; background: rgba(124, 45, 18, 0.65); }
+.stat-pill.cyan { border-color: #38bdf8; background: rgba(12, 74, 110, 0.7); }
+.stat-pill.red { border-color: #f87171; background: rgba(127, 29, 29, 0.75); }
+
+.hud-btn {
+  background: rgba(24, 21, 52, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: transform 0.12s, background 0.14s;
+}
+.hud-btn:active { transform: scale(0.96); }
+.hud-btn.primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); border-color: #c4b5fd; }
+.hud-btn.shop { background: linear-gradient(135deg, #f97316, #eab308); border-color: #fde047; }
+.hud-btn.big { padding: 11px 18px; font-size: 14px; }
+
+.close-btn {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==================== BATTLE ARENA LAYOUT ==================== */
+.battle-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #100d24;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px));
+  gap: 6px;
+}
+.battle-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  min-height: 155px;
+  border-radius: 18px;
+  border: 2px solid rgba(139, 92, 246, 0.4);
+  overflow: hidden;
+  background: #1b1538;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+}
+#battleCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.battle-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid #facc15;
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ==================== COMBAT DECK (SPELL HAND + SOLVER) ==================== */
+.combat-deck {
+  flex: 0 0 auto;
+  background: rgba(23, 20, 48, 0.96);
+  border: 2px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  padding: 10px 12px;
+  max-height: 54dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+.hand-tip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+.mana-pill {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.card-hand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.spell-card {
+  background: linear-gradient(180deg, #272255 0%, #191538 100%);
+  border: 2.5px solid #6366f1;
+  border-radius: 16px;
+  padding: 11px 12px;
+  cursor: pointer;
+  text-align: left;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.spell-card:hover {
+  transform: translateY(-3px);
+  border-color: #fde047;
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.25);
+}
+.spell-card.disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.spell-card.fire { border-color: #f97316; }
+.spell-card.frost { border-color: #38bdf8; }
+.spell-card.holy { border-color: #4ade80; }
+.spell-card.bolt { border-color: #facc15; }
+.spell-card.tower { border-color: #c084fc; }
+
+/* Solver Layout */
+.solver-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+.solver-problem-col {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.solver-input-col {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+.scratch-panel {
+  flex: 0 0 280px;
+  background: #0f172a;
+  border: 1.5px solid #475569;
+  border-radius: 14px;
+  padding: 8px;
+}
+.scratch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #bae6fd;
+  margin-bottom: 6px;
+}
+#scratchCanvas {
+  width: 100%;
+  height: 180px;
+  background: #fefce8;
+  border-radius: 10px;
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+}
+
+.solver-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.badge-spell {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.badge-topic {
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.solver-diagram {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.solver-prompt {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #ffffff;
+}
+.en-term {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde047;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-left: 4px;
+}
+.solver-feedback {
+  margin-top: 8px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1.5px solid #f87171;
+  color: #fecaca;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* Custom In-App Touch Numpad (Prevents iOS Keyboard Pop-up) */
+.numpad-display {
+  width: 100%;
+  min-height: 46px;
+  background: #0f172a;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.pad-key {
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1.5px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.pad-key:active { transform: scale(0.95); background: #334155; }
+.pad-key.op { background: #312e81; border-color: #6366f1; }
+.pad-key.submit {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: #86efac;
+  font-size: 15px;
+}
+
+/* Choice Buttons & Interactive Grid / Runes */
+.math-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.math-choice-btn {
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 2px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.12s, background 0.12s;
+}
+.math-choice-btn:hover { border-color: #38bdf8; background: #27364f; }
+.math-choice-btn.wrong { border-color: #ef4444; background: #7f1d1d; }
+
+.coord-grid {
+  display: grid;
+  grid-template-columns: 24px repeat(5, 1fr);
+  gap: 4px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+.coord-axis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+}
+.coord-cell {
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid #475569;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.coord-cell:hover { border-color: #fde047; background: #312e81; }
+
+.rune-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.rune-btn {
+  min-width: 58px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 2px solid #6366f1;
+  background: #1e1b4b;
+  color: #f8fafc;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.rune-btn.picked {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.25);
+  color: #fef08a;
+}
+
+/* ==================== MODAL & TOAST ==================== */
+.toast-box {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  color: #fef08a;
+  border: 1.5px solid #facc15;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  z-index: 95;
+  pointer-events: none;
+  max-width: 92%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 25, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+  z-index: 80;
+}
+.modal-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 22px;
+  border: 3px solid #e2e8f0;
+  width: 100%;
+  max-width: 560px;
+  max-height: min(90dvh, calc(100% - 8px));
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+.modal-card.wide { max-width: 780px; }
+.modal-card.dark-card {
+  background: linear-gradient(180deg, #1b173c 0%, #110f29 100%);
+  color: #f8fafc;
+  border: 2.5px solid #8b5cf6;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.modal-title { font-size: 18px; font-weight: 900; }
+
+.tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tab-btn {
+  flex: 1 1 110px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border-color: #6366f1;
+}
+.choice-btn {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.choice-btn.correct { border-color: #22c55e; background: #dcfce7; color: #166534; }
+.progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #38bdf8); border-radius: 999px; }
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.formula-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS (iPAD & iPHONE) ==================== */
+@media (max-width: 760px) {
+  .chapter-grid, .hero-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-hand-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .scratch-panel { flex: 1 1 100%; }
+}
+@media (max-width: 600px) {
+  .card-hand-grid { grid-template-columns: 1fr; }
+  .math-choices { grid-template-columns: 1fr 1fr; }
+  .formula-grid { grid-template-columns: 1fr; }
+  .solver-prompt { font-size: 15.5px; padding: 10px 12px; }
+  .hud-btn { padding: 5px 8px; font-size: 11px; }
+  .stat-pill { padding: 4px 8px; font-size: 11px; }
+}
+@media (max-height: 500px) {
+  .stage-wrap { min-height: 115px; }
+  .combat-deck { max-height: 58dvh; padding: 8px; }
+  .pad-key { min-height: 36px; font-size: 16px; }
+  .solver-prompt { font-size: 14.5px; padding: 8px 10px; }
+}
+@media (min-width: 700px) and (max-width: 1366px) and (pointer: coarse) {
+  .hud-btn { min-height: 42px; padding: 8px 14px; font-size: 13.5px; }
+  .pad-key { min-height: 48px; font-size: 20px; }
+  .spell-card { padding: 14px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== LOBBY / WORLD MAP SCREEN ==================== -->
+    <div id="lobbyScreen" class="lobby-screen">
+      <div class="lobby-container">
+        <div style="text-align:center;margin-bottom:14px;">
+          <div class="hero-tag">
+            ✨ 广州人教版 G2–G5 + 奥数思维拓展 · 幻想地下城与卡组守卫
+          </div>
+          <h1 class="game-h1">🏰 数界守护者 · 幻想地下城</h1>
+          <div class="game-sub">
+            算出答案吟唱元素魔法、充能水晶防御塔、用内置草稿纸秒破几何与奥数 Boss！
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <span id="lobbyCoins" class="stat-pill gold">🪙 120 金币</span>
+          <span id="lobbyRank" class="stat-pill purple">🥉 见习算师 Lv.1</span>
+          <span id="lobbyStreak" class="stat-pill orange">🔥 今日 0/15 题 · 0天连胜</span>
+          <span id="lobbyClearStat" class="stat-pill cyan">🏆 已通关 0/6 秘境</span>
+        </div>
+
+        <div id="iosInstallTip" class="ios-tip hidden">
+          <span id="iosInstallTipText">📲 <b>iPad / iPhone 安装桌面图标：</b>点 Safari「分享 ⬆️」→「添加到主屏幕」，即可离线全屏畅玩！</span>
+          <button type="button" class="close-btn" data-action="dismiss-ios-tip">关闭</button>
+        </div>
+
+        <div class="lobby-actions">
+          <button type="button" class="hud-btn primary big" data-action="open-study">📚 题库 / 公式卡 / 错题本</button>
+          <button type="button" class="hud-btn shop big" data-action="open-shop">🎁 现实奖品小卖部 (家长锁)</button>
+          <button type="button" id="bilingualQuickBtn" class="hud-btn big" data-action="toggle-bilingual">🌐 术语: 中英双语开</button>
+        </div>
+
+        <!-- 6 Chapters + Endless + Mistake Raid -->
+        <div class="panel-box" style="margin-bottom:14px;">
+          <div class="panel-head">
+            <span>🗺️ 选择挑战秘境（人教版 G2–G5 全覆盖 + 奥数星界塔）</span>
+            <span class="muted-small">支持无尽守城 &amp; 错题复仇战</span>
+          </div>
+          <div id="chapterGrid" class="chapter-grid"></div>
+        </div>
+
+        <!-- Unlockable Chibi Heroes -->
+        <div class="panel-box">
+          <div class="panel-head">
+            <span>⚔️ 升段位免费解锁 · 元素魔法小英雄</span>
+            <span class="muted-small">每答对算式得经验与金币，升段位免费领新伙伴</span>
+          </div>
+          <div id="heroGrid" class="hero-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BATTLE ARENA SCREEN ==================== -->
+    <div id="battleScreen" class="battle-screen hidden">
+      <!-- Top Battle HUD -->
+      <div class="battle-hud">
+        <div class="hud-left">
+          <span id="hudChapterBadge" class="stat-pill cyan">🌲 第一章</span>
+          <span id="hudWave" class="stat-pill">🌊 波次 1/4</span>
+          <span id="hudGateHp" class="stat-pill red">🏰 城门 100/100</span>
+          <span id="hudTowerInfo" class="stat-pill gold">🗼 法塔 Lv.1</span>
+        </div>
+        <div class="hud-right">
+          <span id="hudBattleCoins" class="stat-pill gold">🪙 0</span>
+          <span id="hudCombo" class="stat-pill purple">⚡ 连击 0</span>
+          <button type="button" class="hud-btn" data-action="toggle-scratch" id="scratchToggleBtn">📝 草稿纸</button>
+          <button type="button" class="hud-btn" data-action="toggle-bgm" id="bgmBtn">🎵 音乐关</button>
+          <button type="button" class="hud-btn" data-action="toggle-mute" id="muteBtn">🔊 音效开</button>
+          <button type="button" class="hud-btn" data-action="exit-battle">🏠 撤退</button>
+        </div>
+      </div>
+
+      <!-- Canvas Battle Stage -->
+      <div class="stage-wrap">
+        <canvas id="battleCanvas"></canvas>
+        <div id="battleBanner" class="battle-banner hidden"></div>
+      </div>
+
+      <!-- Interactive Bottom Combat Deck: Spell Hand OR Active Math Solver + Optional Scratchpad -->
+      <div class="combat-deck">
+        <div id="spellHandView" class="spell-hand-view">
+          <div class="hand-tip">
+            <span>🃏 点击一张魔法卡并算出数学答案，即可吟唱攻击怪物或升级防御塔！</span>
+            <span id="manaBadge" class="mana-pill">✨ 能量: 2 / 5</span>
+          </div>
+          <div id="cardHandGrid" class="card-hand-grid"></div>
+        </div>
+
+        <div id="solverView" class="solver-view hidden">
+          <div class="solver-main">
+            <div class="solver-problem-col">
+              <div class="solver-meta">
+                <span id="solverCardTag" class="badge-spell">🔥 火球术</span>
+                <span id="solverTopicTag" class="badge-topic">小数乘法 · Decimal</span>
+                <button type="button" class="close-btn" data-action="cancel-spell">↩ 换一张卡</button>
+              </div>
+              <div id="solverDiagram" class="solver-diagram hidden"></div>
+              <div id="solverPrompt" class="solver-prompt"></div>
+              <div id="solverFeedback" class="solver-feedback hidden"></div>
+            </div>
+
+            <div id="solverInputCol" class="solver-input-col"></div>
+
+            <!-- Optional Apple Pencil / Finger Doodle Scratchpad -->
+            <div id="scratchPanel" class="scratch-panel hidden">
+              <div class="scratch-head">
+                <span>📝 魔法草稿纸（可手写验算）</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="close-btn" data-action="clear-scratch">清空</button>
+                  <button type="button" class="close-btn" data-action="toggle-scratch">收起</button>
+                </div>
+              </div>
+              <canvas id="scratchCanvas" width="320" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toastBox" class="toast-box hidden"></div>
+
+    <!-- Universal Modal (Study Center, Shop, Explanations, Results) -->
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+      <div id="modalCard" class="modal-card"></div>
+    </div>
+  </div>
+
+  <script>
+// ===== polyfill.js =====
+// Polyfill Canvas roundRect for older iPadOS / Safari versions
+if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    const rad = Math.min(typeof r === "number" ? r : 8, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+
+
+// ===== math_bank.js =====
+// Procedural & Curriculum-Exact Math Engine:
+// Covers Guangzhou Primary G2-G4 Drills, PEP Grade 5A & 5B, Bilingual Terms & Olympiad Thinking
+
+window.MathBank = (function () {
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+  function lcm(a, b) {
+    return (a * b) / gcd(a, b);
+  }
+  function fmtDec(n) {
+    const r = Math.round(n * 10000) / 10000;
+    return String(r);
+  }
+  function makeNumChoices(correctVal, deltas) {
+    const set = new Set([String(correctVal)]);
+    for (const d of shuffle(deltas)) {
+      const cand = Math.round((Number(correctVal) + d) * 1000) / 1000;
+      if (cand >= 0 && !set.has(String(cand))) set.add(String(cand));
+      if (set.size >= 4) break;
+    }
+    let step = 1;
+    while (set.size < 4) {
+      const cand = Math.round((Number(correctVal) + step) * 1000) / 1000;
+      if (!set.has(String(cand))) set.add(String(cand));
+      step++;
+    }
+    return shuffle(Array.from(set));
+  }
+
+  // ==================== CLEAN INLINE SVG DIAGRAM HELPERS ====================
+  function svgParallelogram(base, height, slant) {
+    return `<svg width="230" height="106" viewBox="0 0 230 106" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="48,18 196,18 166,84 18,84" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="60" y1="18" x2="60" y2="84" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="60" y="74" width="10" height="10" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="108" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">底 = ${base} cm</text>
+      <text x="66" y="54" font-size="12" font-weight="800" fill="#dc2626">高 = ${height} cm</text>
+      ${slant ? `<text x="188" y="55" font-size="11" font-weight="700" fill="#64748b">斜边=${slant}</text>` : ""}
+    </svg>`;
+  }
+
+  function svgTriangle(base, height) {
+    return `<svg width="220" height="108" viewBox="0 0 220 108" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="105,16 190,84 26,84" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+      <line x1="105" y1="16" x2="105" y2="84" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="105" y="74" width="10" height="10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="108" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">底 = ${base} cm</text>
+      <text x="112" y="56" font-size="12" font-weight="800" fill="#dc2626">高 = ${height} cm</text>
+    </svg>`;
+  }
+
+  function svgTrapezoid(topB, botB, height) {
+    return `<svg width="230" height="114" viewBox="0 0 230 114" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="70,22 158,22 192,86 34,86" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+      <line x1="78" y1="22" x2="78" y2="86" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="78" y="76" width="10" height="10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="114" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">上底 = ${topB} cm</text>
+      <text x="114" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">下底 = ${botB} cm</text>
+      <text x="84" y="58" font-size="12" font-weight="800" fill="#dc2626">高=${height}</text>
+    </svg>`;
+  }
+
+  function svgCuboid(l, w, h, isCube = false) {
+    return `<svg width="220" height="116" viewBox="0 0 220 116" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,36 138,36 168,16 80,16" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2"/>
+      <rect x="50" y="36" width="88" height="58" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+      <polygon points="138,36 168,16 168,74 138,94" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2"/>
+      ${isCube
+        ? `<text x="94" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">正方体棱长 = ${l} cm</text>`
+        : `<text x="94" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">长 = ${l} cm</text>
+           <text x="174" y="88" font-size="11.5" font-weight="800" fill="#3730a3">宽=${w}</text>
+           <text x="174" y="48" font-size="11.5" font-weight="800" fill="#3730a3">高=${h}</text>`
+      }
+    </svg>`;
+  }
+
+  function svgFractionBars(n1, d1, n2, d2, op = "+") {
+    const bar = (n, d, y, col) => {
+      const cells = [];
+      const bw = 180 / d;
+      for (let i = 0; i < d; i++) {
+        cells.push(`<rect x="${15 + i * bw}" y="${y}" width="${bw}" height="22" fill="${i < n ? col : "#f1f5f9"}" stroke="#475569" stroke-width="1.5"/>`);
+      }
+      return cells.join("") + `<text x="204" y="${y + 15}" font-size="13" font-weight="800" fill="#0f172a">${n}/${d}</text>`;
+    };
+    return `<svg width="248" height="72" viewBox="0 0 248 72" xmlns="http://www.w3.org/2000/svg">
+      ${bar(n1, d1, 8, "#38bdf8")}
+      ${bar(n2, d2, 40, op === "+" ? "#4ade80" : "#fb7185")}
+    </svg>`;
+  }
+
+  function svgCompositeCutout(bigW, bigH, cutW, cutH) {
+    return `<svg width="220" height="108" viewBox="0 0 220 108" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="16" width="144" height="72" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+      <rect x="114" y="16" width="60" height="32" fill="#ffffff" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="102" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">大长方形 ${bigW}×${bigH} 挖掉角 ${cutW}×${cutH}</text>
+    </svg>`;
+  }
+
+  // ==================== CHAPTER METADATA ====================
+  window.CHAPTERS = [
+    {
+      id: "ch1",
+      icon: "🌲",
+      name: "第一章 · 整数巧算森林",
+      sub: "G2–G4 口算 · 乘法分配律 · 余数",
+      badge: "G2–G4",
+      boss: "古树守卫",
+      themeA: "#163529", themeB: "#254e3c", accent: "#4ade80"
+    },
+    {
+      id: "ch2",
+      icon: "🏺",
+      name: "第二章 · 小数坐标绿洲",
+      sub: "PEP 五上 · 小数乘除 · 数对位置",
+      badge: "5A-前半",
+      boss: "幻境狮身像",
+      themeA: "#422b18", themeB: "#5c3c22", accent: "#fbbf24"
+    },
+    {
+      id: "ch3",
+      icon: "⚖️",
+      name: "第三章 · 方程几何神殿",
+      sub: "PEP 五上 · 简易方程 · 多边形 · 植树",
+      badge: "5A-后半",
+      boss: "几何魔导师",
+      themeA: "#1e2e4f", themeB: "#2c4370", accent: "#38bdf8"
+    },
+    {
+      id: "ch4",
+      icon: "💎",
+      name: "第四章 · 质数分数水晶洞",
+      sub: "PEP 五下 · 质数因数 · 异分母分数",
+      badge: "5B-前半",
+      boss: "因数晶体龙",
+      themeA: "#2d1b4e", themeB: "#422870", accent: "#c084fc"
+    },
+    {
+      id: "ch5",
+      icon: "🏰",
+      name: "第五章 · 立方体天平塔",
+      sub: "PEP 五下 · 表面积体积 · 找次品",
+      badge: "5B-后半",
+      boss: "立体魔王",
+      themeA: "#1e293b", themeB: "#334155", accent: "#60a5fa"
+    },
+    {
+      id: "ch6",
+      icon: "🌟",
+      name: "第六章 · 奥数思维星界塔",
+      sub: "巧算 · 鸡兔同笼 · 和差倍 · 阴影面积",
+      badge: "奥数拓展",
+      boss: "星界大法师",
+      themeA: "#3b153c", themeB: "#59205b", accent: "#f472b6"
+    },
+    {
+      id: "endless",
+      icon: "♾️",
+      name: "无尽守城挑战",
+      sub: "全学段混合守塔 · 连击冲击高分",
+      badge: "全综合",
+      boss: "深渊统领",
+      themeA: "#27142b", themeB: "#45193f", accent: "#f97316",
+      special: true
+    },
+    {
+      id: "mistake",
+      icon: "📕",
+      name: "错题复仇特训营",
+      sub: "专攻做错过的薄弱题型",
+      badge: "精准提分",
+      boss: "错题幻影",
+      themeA: "#3b141a", themeB: "#5c1b24", accent: "#f87171",
+      special: true
+    }
+  ];
+
+  // ==================== PROCEDURAL GENERATORS PER CHAPTER ====================
+  function genCh1() {
+    const mode = randInt(1, 4);
+    if (mode === 1) {
+      // 巧算凑整: 25×4k or 125×8k
+      const use125 = Math.random() < 0.45;
+      if (use125) {
+        const k = randInt(2, 9);
+        const b = 8 * k;
+        const ans = 1000 * k;
+        return {
+          topic: "乘法巧算", topicEn: "Clever Multiplication", pack: "G2_G4", type: "keypad",
+          promptZh: `巧算冲锋：125 × ${b} = ?`,
+          promptEn: `Tip: Split ${b} = 8 × ${k} (Associative Property)`,
+          answer: String(ans),
+          hintZh: `记住好朋友 125 × 8 = 1000！把 ${b} 拆成 8 × ${k}`,
+          explainZh: `125 × ${b} = 125 × (8 × ${k}) = (125 × 8) × ${k} = 1000 × ${k} = ${ans}。`
+        };
+      }
+      const k = randInt(3, 12);
+      const b = 4 * k;
+      const ans = 100 * k;
+      return {
+        topic: "乘法巧算", topicEn: "Clever Multiplication", pack: "G2_G4", type: "keypad",
+        promptZh: `速算攻击：25 × ${b} = ?`,
+        promptEn: `Tip: Split ${b} = 4 × ${k} (25 × 4 = 100)`,
+        answer: String(ans),
+        hintZh: `25 和 4 是黄金搭档（25 × 4 = 100）！把 ${b} 看成 4 × ${k}`,
+        explainZh: `25 × ${b} = 25 × 4 × ${k} = 100 × ${k} = ${ans}。`
+      };
+    }
+    if (mode === 2) {
+      // Order of operations
+      const a = randInt(12, 65);
+      const b = randInt(4, 15);
+      const c = randInt(3, 9);
+      const ans = a + b * c;
+      return {
+        topic: "四则混合运算", topicEn: "Order of Operations", pack: "G2_G4", type: "keypad",
+        promptZh: `先乘除后加减：${a} + ${b} × ${c} = ?`,
+        promptEn: `Evaluate multiplication before addition`,
+        answer: String(ans),
+        hintZh: `千万别先算 ${a} + ${b}！要先算 ${b} × ${c} = ${b * c}`,
+        explainZh: `先算乘法 ${b} × ${c} = ${b * c}，再算加法 ${a} + ${b * c} = ${ans}。`
+      };
+    }
+    if (mode === 3) {
+      // Distributive law (a×b + a×c = a×100)
+      const a = randInt(12, 85);
+      const b = randInt(23, 77);
+      const c = 100 - b;
+      const ans = a * 100;
+      return {
+        topic: "乘法分配律", topicEn: "Distributive Property", pack: "G2_G4", type: "keypad",
+        promptZh: `魔法提公因数：${a} × ${b} + ${a} × ${c} = ?`,
+        promptEn: `Factor out ${a}: ${a} × (${b} + ${c})`,
+        answer: String(ans),
+        hintZh: `两项都有 ${a}！先算 ${b} + ${c} = 100，再乘 ${a}`,
+        explainZh: `${a} × ${b} + ${a} × ${c} = ${a} × (${b} + ${c}) = ${a} × 100 = ${ans}。`
+      };
+    }
+    // Division with remainder
+    const divisor = randInt(6, 14);
+    const quotient = randInt(8, 22);
+    const rem = randInt(1, divisor - 1);
+    const dividend = divisor * quotient + rem;
+    return {
+      topic: "有余数除法", topicEn: "Division & Remainder", pack: "G2_G4", type: "keypad",
+      promptZh: `已知 ( ? ) ÷ ${divisor} = ${quotient} …… ${rem}，求被除数是多少？`,
+      promptEn: `Find the Dividend: Divisor × Quotient + Remainder`,
+      answer: String(dividend),
+      hintZh: `被除数 = 除数 × 商 + 余数 = ${divisor} × ${quotient} + ${rem}`,
+      explainZh: `${divisor} × ${quotient} = ${divisor * quotient}，再加上余数 ${rem}，得 ${dividend}。`
+    };
+  }
+
+  function genCh2() {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // Clean decimal multiplication
+      const pairs = [
+        [0.25, 4], [0.25, 8], [0.25, 12], [1.5, 4], [1.5, 6], [2.4, 0.5],
+        [0.4, 0.5], [1.2, 0.5], [3.5, 0.2], [0.8, 1.25], [0.6, 0.5], [4.5, 0.2]
+      ];
+      const [a, b] = pick(pairs);
+      const ans = fmtDec(a * b);
+      return {
+        topic: "小数乘法", topicEn: "Decimal Multiplication", pack: "5A", type: "keypad",
+        promptZh: `计算小数魔法阵：${a} × ${b} = ?`,
+        promptEn: `Count total decimal places carefully!`,
+        answer: ans,
+        hintZh: `先按整数算乘积，再看两个因数一共有几位小数，点上小数点并去掉末尾的 0。`,
+        explainZh: `${a} × ${b} = ${ans}。注意小数点向右向左移位准确，结果末尾的 0 可省略。`
+      };
+    }
+    if (mode === 2) {
+      // Clean decimal division (quotient is exact terminating!)
+      const b = pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.2, 1.5, 0.25]);
+      const q = randInt(2, 15);
+      const a = Number((b * q).toFixed(2));
+      return {
+        topic: "小数除法", topicEn: "Decimal Division", pack: "5A", type: "keypad",
+        promptZh: `精准破盾除法：${a} ÷ ${b} = ?`,
+        promptEn: `Shift decimal points of dividend & divisor equally`,
+        answer: String(q),
+        hintZh: `商不变规律：被除数和除数同时扩大 10 倍或 100 倍，把除数 ${b} 变成整数！`,
+        explainZh: `把 ${a} ÷ ${b} 的除数变成整数后计算，得商 ${q}（验算：${b} × ${q} = ${a}）。`
+      };
+    }
+    if (mode === 3 || mode === 4) {
+      // Interactive Coordinate Grid (列, 行) 1..5 x 1..5
+      const col = randInt(1, 5);
+      const row = randInt(1, 5);
+      const shiftRight = randInt(1, 2);
+      const baseCol = Math.max(1, col - shiftRight);
+      const useShift = mode === 4 && col >= 2;
+      if (useShift) {
+        return {
+          topic: "位置与数对", topicEn: "Coordinates (col, row)", pack: "5A", type: "grid",
+          gridTarget: `${col},${row}`,
+          promptZh: `魔法藏宝图：骑士先站在 (${baseCol}, ${row})，向右平移 ${col - baseCol} 格，请点击他到达的坐标位置！`,
+          promptEn: `Move ${col - baseCol} units right from (${baseCol}, ${row})`,
+          answer: `(${col}, ${row})`,
+          hintZh: `数对规则是“先列后行”！(列, 行)：向右走只改变第 1 个数“列”。`,
+          explainZh: `从 (${baseCol}, ${row}) 向右移动 ${col - baseCol} 列，列数变成 ${baseCol} + ${col - baseCol} = ${col}，行数不变仍是 ${row}，坐标是 (${col}, ${row})。`
+        };
+      }
+      return {
+        topic: "位置与数对", topicEn: "Coordinates (col, row)", pack: "5A", type: "grid",
+        gridTarget: `${col},${row}`,
+        promptZh: `敌人在数对 (${col}, ${row}) 位置出现！请点击下方网格中“第 ${col} 列、第 ${row} 行”击中它！`,
+        promptEn: `Tap column ${col}, row ${row}`,
+        answer: `(${col}, ${row})`,
+        hintZh: `竖排叫“列”（左→右 1..5），横排叫“行”（下→上 1..5），先看列再看行！`,
+        explainZh: `数对 (${col}, ${row}) 第一个数字 ${col} 表示第 ${col} 列，第二个数字 ${row} 表示第 ${row} 行。`
+      };
+    }
+    // Probability word question
+    const red = randInt(5, 9);
+    const blue = randInt(1, 3);
+    return {
+      topic: "可能性", topicEn: "Probability", pack: "5A", type: "choice",
+      promptZh: `宝箱里有 ${red} 颗红宝石、${blue} 颗蓝宝石和 0 颗绿宝石。闭眼摸 1 颗，下面哪句话一定是对的？`,
+      promptEn: `Which event is Most Likely / Impossible?`,
+      choices: shuffle([
+        "摸到红宝石的可能性更大，不可能摸到绿宝石",
+        "一定会摸到红宝石",
+        "摸到蓝宝石和红宝石的可能性完全一样大",
+        "可能会摸到绿宝石"
+      ]),
+      answer: "摸到红宝石的可能性更大，不可能摸到绿宝石",
+      hintZh: `红宝石数量最多，但袋子里还有蓝宝石所以不是“一定”；绿宝石有 0 颗所以“不可能”。`,
+      explainZh: `因为 ${red} > ${blue}，所以摸到红宝石可能性更大（不是“一定”）；绿宝石 0 颗，所以“不可能”摸到。`
+    };
+  }
+
+  function genCh3() {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // Linear equation ax + b = c or a(x + d) = c
+      const x = randInt(3, 18);
+      const a = randInt(2, 7);
+      const b = randInt(4, 25);
+      const c = a * x + b;
+      return {
+        topic: "简易方程", topicEn: "Linear Equation", pack: "5A", type: "keypad",
+        promptZh: `解出防御塔密码方程：${a}x + ${b} = ${c}，求 x = ?`,
+        promptEn: `Solve for x`,
+        answer: String(x),
+        hintZh: `先把 ${a}x 看作一个整体：${a}x = ${c} - ${b} = ${c - b}，再除以 ${a}！`,
+        explainZh: `两边同时减去 ${b} 得 ${a}x = ${c - b}，两边再除以 ${a}，得 x = ${x}。`
+      };
+    }
+    if (mode === 2) {
+      // Parallelogram with slant distractor!
+      const base = randInt(6, 16);
+      const h = randInt(4, 11);
+      const slant = h + randInt(2, 4);
+      const area = base * h;
+      return {
+        topic: "平行四边形面积", topicEn: "Parallelogram Area", pack: "5A", type: "keypad",
+        svgHtml: svgParallelogram(base, h, slant),
+        promptZh: `如上图所示，求这个平行四边形护盾的面积是多少 cm²？（注意别被斜边干扰哦！）`,
+        promptEn: `Area = Base × Perpendicular Height`,
+        answer: String(area),
+        hintZh: `平行四边形面积 = 底 × 高，要用红色虚线垂直的“高”(${h})，千万别乘斜边(${slant})！`,
+        explainZh: `S = 底 × 高 = ${base} × ${h} = ${area} cm²（斜边 ${slant} 不是高，不能用来乘底）。`
+      };
+    }
+    if (mode === 3) {
+      // Triangle area (divides by 2)
+      const base = pick([6, 8, 10, 12, 14, 16]);
+      const h = randInt(4, 11);
+      const area = (base * h) / 2;
+      return {
+        topic: "三角形面积", topicEn: "Triangle Area", pack: "5A", type: "keypad",
+        svgHtml: svgTriangle(base, h),
+        promptZh: `计算这个三角形结界的面积是多少 cm²？`,
+        promptEn: `Area = (Base × Height) ÷ 2`,
+        answer: String(area),
+        hintZh: `三角形面积 = 底 × 高 ÷ 2，算完 ${base} × ${h} = ${base * h} 后一定要记住除以 2！`,
+        explainZh: `S = ${base} × ${h} ÷ 2 = ${area} cm²。`
+      };
+    }
+    if (mode === 4) {
+      // Trapezoid area
+      const topB = randInt(4, 9);
+      const botB = topB + pick([2, 4, 6]);
+      const h = pick([4, 6, 8, 10]);
+      const area = ((topB + botB) * h) / 2;
+      return {
+        topic: "梯形面积", topicEn: "Trapezoid Area", pack: "5A", type: "keypad",
+        svgHtml: svgTrapezoid(topB, botB, h),
+        promptZh: `计算这个梯形战阵的面积是多少 cm²？`,
+        promptEn: `Area = (Top + Bottom) × Height ÷ 2`,
+        answer: String(area),
+        hintZh: `梯形面积公式：(上底 + 下底) × 高 ÷ 2`,
+        explainZh: `S = (${topB} + ${botB}) × ${h} ÷ 2 = ${topB + botB} × ${h} ÷ 2 = ${area} cm²。`
+      };
+    }
+    // Tree planting interval problem (两端都栽 / 环形)
+    const spacing = pick([4, 5, 6, 10]);
+    const intervals = randInt(6, 15);
+    const totalLen = spacing * intervals;
+    const isRing = Math.random() < 0.45;
+    if (isRing) {
+      return {
+        topic: "植树问题 (封闭环形)", topicEn: "Circular Intervals", pack: "5A", type: "keypad",
+        promptZh: `圆形城堡护城河周长 ${totalLen} 米，每隔 ${spacing} 米立一根魔法灯柱，一共需要多少根？`,
+        promptEn: `Closed Circle: Poles = Intervals = Total ÷ Spacing`,
+        answer: String(intervals),
+        hintZh: `围成封闭圆圈时，【棵数 = 间隔数】，不用再加 1 或减 1！`,
+        explainZh: `封闭环形：间隔数 = ${totalLen} ÷ ${spacing} = ${intervals}，所以共需 ${intervals} 根。`
+      };
+    }
+    const trees = intervals + 1;
+    return {
+      topic: "植树问题 (两端都栽)", topicEn: "Linear Intervals (+1)", pack: "5A", type: "keypad",
+      promptZh: `一条长 ${totalLen} 米的走廊，每隔 ${spacing} 米放一个守卫火炬，两端都放，一共需要多少个？`,
+      promptEn: `Both Ends: Count = Intervals + 1`,
+      answer: String(trees),
+      hintZh: `两端都放时：【总个数 = 间隔数 + 1】，先算 ${totalLen} ÷ ${spacing} 再加 1！`,
+      explainZh: `间隔数 = ${totalLen} ÷ ${spacing} = ${intervals}，两端都放要加 1：${intervals} + 1 = ${trees} 个。`
+    };
+  }
+
+  function genCh4() {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // Interactive Rune Selector: Primes
+      const primes = shuffle([2, 3, 5, 7, 11, 13, 17, 19]).slice(0, 3);
+      const composites = shuffle([1, 4, 6, 9, 12, 15, 21, 25]).slice(0, 3);
+      const all = shuffle([...primes, ...composites]).map(String);
+      return {
+        topic: "质数与合数", topicEn: "Prime Numbers", pack: "5B", type: "runes",
+        runeChoices: all,
+        runeTargets: primes.map(String),
+        promptZh: `点亮下方所有【质数（素数）】符文宝石，点击“施放”击碎晶体盾！（小心：1 既不是质数也不是合数，9、15、21 是合数！）`,
+        promptEn: `Select ALL Prime Numbers`,
+        answer: primes.sort((a, b) => a - b).join(", "),
+        hintZh: `质数只有 1 和它本身两个因数：最小的质数是 2；1 不是质数；9=3×3, 15=3×5, 21=3×7 都是合数。`,
+        explainZh: `本组中的质数有：${primes.sort((a, b) => a - b).join("、")}。记住 1 不是质数，9/15/21 都是合数。`
+      };
+    }
+    if (mode === 2) {
+      // Divisible by 2 and 3 (multiples of 6!)
+      const mults = shuffle([12, 18, 24, 30, 36, 42]).slice(0, 3);
+      const decoys = shuffle([14, 15, 20, 21, 27, 32, 35]).slice(0, 3);
+      const all = shuffle([...mults, ...decoys]).map(String);
+      return {
+        topic: "2和3的倍数特征", topicEn: "Divisibility (2 & 3)", pack: "5B", type: "runes",
+        runeChoices: all,
+        runeTargets: mults.map(String),
+        promptZh: `点击选出下方所有【同时是 2 和 3 的倍数】的密码宝石！`,
+        promptEn: `Even numbers whose digits sum to a multiple of 3`,
+        answer: mults.sort((a, b) => a - b).join(", "),
+        hintZh: `2 的倍数看个位（0,2,4,6,8），3 的倍数看各位数字之和能被 3 整除！`,
+        explainZh: `同时满足偶数且数字和是 3 的倍数：${mults.sort((a, b) => a - b).join("、")}。`
+      };
+    }
+    if (mode === 3) {
+      // GCD / LCM word scenario
+      const pairs = [[12, 18], [18, 24], [16, 24], [15, 20], [8, 12], [6, 9]];
+      const [a, b] = pick(pairs);
+      const wantLcm = Math.random() < 0.5;
+      if (wantLcm) {
+        const ans = lcm(a, b);
+        return {
+          topic: "最小公倍数", topicEn: "Least Common Multiple (LCM)", pack: "5B", type: "keypad",
+          promptZh: `左塔每 ${a} 天充能一次，右塔每 ${b} 天充能一次。今天一起充能后，至少再过多少天它们又会同时充能？`,
+          promptEn: `Find LCM(${a}, ${b})`,
+          answer: String(ans),
+          hintZh: `求“至少再过几天同时”，就是求 ${a} 和 ${b} 的【最小公倍数】！`,
+          explainZh: `${a} 和 ${b} 的最小公倍数是 ${ans}，所以再过 ${ans} 天再次同时充能。`
+        };
+      }
+      const ans = gcd(a, b);
+      return {
+        topic: "最大公因数", topicEn: "Greatest Common Divisor (GCD)", pack: "5B", type: "keypad",
+        promptZh: `把长 ${a} cm、宽 ${b} cm 的魔法阵剪成大小相同、没有剩余的正方形符文，正方形边长最大是多少 cm？`,
+        promptEn: `Find GCD(${a}, ${b})`,
+        answer: String(ans),
+        hintZh: `没有剩余且边长最大，就是求 ${a} 和 ${b} 的【最大公因数】！`,
+        explainZh: `${a} 和 ${b} 的最大公因数是 ${ans}，所以正方形边长最大为 ${ans} cm。`
+      };
+    }
+    // Fraction Addition / Subtraction (unlike denominators) with SVG visual!
+    const bank = [
+      { n1: 1, d1: 2, n2: 1, d2: 3, op: "+", rn: 5, rd: 6 },
+      { n1: 1, d1: 2, n2: 1, d2: 4, op: "+", rn: 3, rd: 4 },
+      { n1: 2, d1: 3, n2: 1, d2: 6, op: "+", rn: 5, rd: 6 },
+      { n1: 3, d1: 4, n2: 1, d2: 2, op: "-", rn: 1, rd: 4 },
+      { n1: 5, d1: 6, n2: 1, d2: 3, op: "-", rn: 1, rd: 2 },
+      { n1: 3, d1: 5, n2: 1, d2: 10, op: "+", rn: 7, rd: 10 },
+      { n1: 5, d1: 8, n2: 1, d2: 4, op: "-", rn: 3, rd: 8 }
+    ];
+    const q = pick(bank);
+    return {
+      topic: "异分母分数加减", topicEn: "Unlike Fractions", pack: "5B", type: "keypad",
+      svgHtml: svgFractionBars(q.n1, q.d1, q.n2, q.d2, q.op),
+      promptZh: `通分计算最简分数：${q.n1}/${q.d1} ${q.op} ${q.n2}/${q.d2} = ? （用斜杠输入如 3/4）`,
+      promptEn: `Find common denominator, then simplify`,
+      answer: `${q.rn}/${q.rd}`,
+      hintZh: `异分母分数加减先【通分】成同分母，算完分子后记得约分到最简分数，点击小键盘上的“/”输入！`,
+      explainZh: `通分后再按同分母加减并约分：${q.n1}/${q.d1} ${q.op} ${q.n2}/${q.d2} = ${q.rn}/${q.rd}。`
+    };
+  }
+
+  function genCh5() {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // Cuboid Volume
+      const l = randInt(4, 9);
+      const w = randInt(2, 6);
+      const h = randInt(2, 5);
+      const v = l * w * h;
+      return {
+        topic: "长方体体积", topicEn: "Cuboid Volume", pack: "5B", type: "keypad",
+        svgHtml: svgCuboid(l, w, h, false),
+        promptZh: `如图所示，计算这个魔法魔方箱（长方体）的体积是多少 cm³？`,
+        promptEn: `Volume = Length × Width × Height`,
+        answer: String(v),
+        hintZh: `长方体体积 V = 长 × 宽 × 高 = ${l} × ${w} × ${h}`,
+        explainZh: `V = ${l} × ${w} × ${h} = ${v} cm³。`
+      };
+    }
+    if (mode === 2) {
+      // Cube Surface Area or Open-Top Cuboid
+      const useOpen = Math.random() < 0.45;
+      if (useOpen) {
+        const l = randInt(4, 7);
+        const w = randInt(3, 5);
+        const h = randInt(2, 4);
+        const s = l * w + 2 * l * h + 2 * w * h;
+        return {
+          topic: "无盖长方体表面积", topicEn: "Open-Top Surface Area (5 Faces)", pack: "5B", type: "keypad",
+          svgHtml: svgCuboid(l, w, h, false),
+          promptZh: `做一个【无盖】的长方体水晶鱼缸（长 ${l}、宽 ${w}、高 ${h} cm），至少需要多少 cm² 玻璃？（注意只有5个面！）`,
+          promptEn: `5 Faces = lw + 2lh + 2wh (No top!)`,
+          answer: String(s),
+          hintZh: `无盖鱼缸没有上面！只算底面(${l}×${w}) + 前后2面 + 左右2面。`,
+          explainZh: `${l}×${w} + 2×(${l}×${h} + ${w}×${h}) = ${l * w} + ${2 * (l * h + w * h)} = ${s} cm²。`
+        };
+      }
+      const a = randInt(3, 8);
+      const s = 6 * a * a;
+      return {
+        topic: "正方体表面积", topicEn: "Cube Surface Area", pack: "5B", type: "keypad",
+        svgHtml: svgCuboid(a, a, a, true),
+        promptZh: `棱长为 ${a} cm 的正方体魔方，它的表面积一共是多少 cm²？`,
+        promptEn: `Surface Area = 6 × a²`,
+        answer: String(s),
+        hintZh: `正方体有 6 个完全一样的正方形面：表面积 = ${a} × ${a} × 6`,
+        explainZh: `S = 6 × (${a} × ${a}) = 6 × ${a * a} = ${s} cm²。`
+      };
+    }
+    if (mode === 3) {
+      // Bad Coin Balance Weighing (找次品)
+      const cases = [
+        { n: 3, minW: 1, why: "分成(1,1,1)，左1右1称1次：平衡则第3个是次品，不平衡则轻的是次品。" },
+        { n: 8, minW: 2, why: "分成(3,3,2)，先称3和3；第2次把含次品的2或3个再平分称1次。" },
+        { n: 9, minW: 2, why: "平均分成(3,3,3)，每次3选1；第2次对锁定的3个(1,1,1)再称1次，共2次！" },
+        { n: 15, minW: 3, why: "因为 3²=9 < 15 ≤ 27=3³，分成(5,5,5)只需称 3 次保证找到。" },
+        { n: 27, minW: 3, why: "27 = 3³，平均分成(9,9,9)，每次分3份，3次必找到！" }
+      ];
+      const c = pick(cases);
+      return {
+        topic: "找次品 (天平优化)", topicEn: "Bad-Coin Weighing", pack: "5B", type: "keypad",
+        promptZh: `天平神殿共有 ${c.n} 枚外观一样的金币，其中 1 枚较轻的假金币。用无砝码天平称，【至少称几次】能保证找出次品？`,
+        promptEn: `Split into 3 equal groups: find min weighings for 3^k >= ${c.n}`,
+        answer: String(c.minW),
+        hintZh: `找次品最优秘诀是“尽量平均分成 3 份”！利用 3¹=3, 3²=9, 3³=27 判断次数。`,
+        explainZh: `${c.why} 所以至少称 ${c.minW} 次。`
+      };
+    }
+    // Volume / Capacity unit conversion
+    const liters = pick([1.5, 2.4, 3.2, 0.75, 4.5]);
+    const ml = Math.round(liters * 1000);
+    return {
+      topic: "容积单位换算", topicEn: "Capacity Units (L ↔ mL)", pack: "5B", type: "keypad",
+      promptZh: `药水瓶容积是 ${liters} 升（L），合多少毫升（mL）？`,
+      promptEn: `1 L = 1000 mL`,
+      answer: String(ml),
+      hintZh: `1 升 = 1000 毫升，把 ${liters} 乘以 1000（小数点向右移 3 位）。`,
+      explainZh: `${liters} × 1000 = ${ml} mL。`
+    };
+  }
+
+  function genCh6() {
+    const mode = randInt(1, 5);
+    if (mode === 1) {
+      // 鸡兔同笼 Chickens & Rabbits
+      const chickens = randInt(4, 15);
+      const rabbits = randInt(3, 12);
+      const heads = chickens + rabbits;
+      const legs = chickens * 2 + rabbits * 4;
+      const askRabbits = Math.random() < 0.6;
+      return {
+        topic: "奥数 · 鸡兔同笼", topicEn: "Chickens & Rabbits", pack: "OLYMPIAD", type: "keypad",
+        promptZh: `笼子里共有鸡和兔 ${heads} 只，下面一共有 ${legs} 只脚，笼子里有几只【${askRabbits ? "兔" : "鸡"}】？`,
+        promptEn: `Assume all are chickens (${heads}×2 legs), check the extra legs!`,
+        answer: String(askRabbits ? rabbits : chickens),
+        hintZh: `假设法：假设全是鸡，应有 ${heads * 2} 只脚，多出的 (${legs} - ${heads * 2}) 只脚除以每只差(4-2=2)就是兔的只数！`,
+        explainZh: `兔数 = (${legs} - ${heads}×2) ÷ (4-2) = ${legs - heads * 2} ÷ 2 = ${rabbits} 只；鸡数 = ${heads} - ${rabbits} = ${chickens} 只。`
+      };
+    }
+    if (mode === 2) {
+      // Gauss / Arithmetic series sum: 1 + 2 + ... + n
+      const n = pick([10, 12, 15, 16, 20, 24, 25]);
+      const sum = (n * (n + 1)) / 2;
+      return {
+        topic: "奥数 · 高斯巧算", topicEn: "Arithmetic Series Sum", pack: "OLYMPIAD", type: "keypad",
+        promptZh: `速算能量炮：1 + 2 + 3 + …… + ${n} = ?`,
+        promptEn: `Sum = (First + Last) × Count ÷ 2`,
+        answer: String(sum),
+        hintZh: `首尾配对法：（1 + ${n}）× ${n} ÷ 2！`,
+        explainZh: `(1 + ${n}) × ${n} ÷ 2 = ${n + 1} × ${n} ÷ 2 = ${sum}。`
+      };
+    }
+    if (mode === 3) {
+      // Sum-Difference word puzzle (和差问题)
+      const small = randInt(8, 30);
+      const diff = randInt(4, 16);
+      const big = small + diff;
+      const sum = small + big;
+      return {
+        topic: "奥数 · 和差问题", topicEn: "Sum & Difference", pack: "OLYMPIAD", type: "keypad",
+        promptZh: `星奈和烈焰一共有 ${sum} 颗星星，星奈比烈焰多 ${diff} 颗，星奈有几颗星星？`,
+        promptEn: `Larger = (Sum + Difference) ÷ 2`,
+        answer: String(big),
+        hintZh: `较大数 = (和 + 差) ÷ 2 = (${sum} + ${diff}) ÷ 2`,
+        explainZh: `星奈（较多） = (${sum} + ${diff}) ÷ 2 = ${sum + diff} ÷ 2 = ${big} 颗。`
+      };
+    }
+    if (mode === 4) {
+      // Cyclic remainder pattern
+      const cols = ["红", "黄", "蓝", "绿"];
+      const n = randInt(17, 39);
+      const idx = (n - 1) % 4;
+      return {
+        topic: "奥数 · 周期余数规律", topicEn: "Cyclic Pattern", pack: "OLYMPIAD", type: "choice",
+        promptZh: `地下城按“红、黄、蓝、绿”4种颜色灯笼依次循环挂满走廊，第 ${n} 盏灯笼是什么颜色？`,
+        promptEn: `Divide ${n} by cycle length 4 and inspect remainder`,
+        choices: cols.map(c => `${c}色灯笼`),
+        answer: `${cols[idx]}色灯笼`,
+        hintZh: `4 个一循环！算 ${n} ÷ 4 看余数（余1是红、余2是黄、余3是蓝、整除没余数是绿）。`,
+        explainZh: `${n} ÷ 4 = ${Math.floor(n / 4)} 组……余 ${n % 4}，所以对应第 ${idx + 1} 种颜色（${cols[idx]}色灯笼）。`
+      };
+    }
+    // Composite area cutout
+    const bigW = randInt(10, 16);
+    const bigH = randInt(7, 11);
+    const cutW = randInt(3, 6);
+    const cutH = randInt(2, 4);
+    const ans = bigW * bigH - cutW * cutH;
+    return {
+      topic: "奥数 · 挖补法求面积", topicEn: "Composite Area", pack: "OLYMPIAD", type: "keypad",
+      svgHtml: svgCompositeCutout(bigW, bigH, cutW, cutH),
+      promptZh: `从长 ${bigW} cm、宽 ${bigH} cm 的大金属板角上切掉一块 ${cutW}×${cutH} cm 的小长方形，剩余涂色部分面积是多少 cm²？`,
+      promptEn: `Remaining Area = Big Rectangle − Cutout`,
+      answer: String(ans),
+      hintZh: `大长方形总面积 ${bigW}×${bigH} 减去缺角面积 ${cutW}×${cutH}！`,
+      explainZh: `${bigW} × ${bigH} - ${cutW} × ${cutH} = ${bigW * bigH} - ${cutW * cutH} = ${ans} cm²。`
+    };
+  }
+
+  function pickProblem(chapterId) {
+    if (chapterId === "endless") {
+      chapterId = pick(["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"]);
+    }
+    if (chapterId === "ch1") return genCh1();
+    if (chapterId === "ch2") return genCh2();
+    if (chapterId === "ch3") return genCh3();
+    if (chapterId === "ch4") return genCh4();
+    if (chapterId === "ch5") return genCh5();
+    if (chapterId === "ch6") return genCh6();
+    return pick([genCh2, genCh3, genCh4, genCh5, genCh6])();
+  }
+
+  // Exact answer validator (supports numeric equality OR equivalent fraction like 6/8 == 3/4 when simplified required/optional!)
+  function isCorrectAnswer(problem, userInput) {
+    const raw = String(userInput || "").trim().replace(/\s+/g, "");
+    if (!raw) return false;
+    if (problem.type === "choice") {
+      return raw === String(problem.answer).replace(/\s+/g, "");
+    }
+    if (problem.type === "grid") {
+      return raw === String(problem.gridTarget);
+    }
+    // Numeric or fraction a/b
+    const parseVal = (s) => {
+      if (/^-?\d+\/\d+$/.test(s)) {
+        const [n, d] = s.split("/").map(Number);
+        if (d === 0) return null;
+        return { isFrac: true, num: n, den: d, val: n / d };
+      }
+      if (/^-?\d+(\.\d+)?$/.test(s)) {
+        return { isFrac: false, val: Number(s) };
+      }
+      return null;
+    };
+    const u = parseVal(raw);
+    const ans = parseVal(String(problem.answer).trim());
+    if (!u || !ans) return false;
+    // If target is a reduced fraction like "3/4", require fraction format & exact value (or simplified!)
+    if (ans.isFrac) {
+      if (!u.isFrac) return Math.abs(u.val - ans.val) < 1e-6;
+      const g = gcd(u.num, u.den);
+      const sn = u.num / g;
+      const sd = u.den / g;
+      return sn === ans.num && sd === ans.den;
+    }
+    return Math.abs(u.val - ans.val) < 1e-6;
+  }
+
+  // Grade 5 Essential Formulas & Bilingual Math Terms for Treasure Book
+  window.MATH_FORMULAS = [
+    { cat: "多边形面积", en: "Polygon Areas", formula: "平行四边形 S = ah · 三角形 S = ah ÷ 2 · 梯形 S = (a + b)h ÷ 2", tip: "记住三角形与梯形千万别忘 ÷ 2！" },
+    { cat: "长方体 / 正方体", en: "Cuboid & Cube", formula: "体积 V = abh / a³ · 表面积 S = 2(ab + ah + bh) / 6a²", tip: "无盖鱼缸/粉刷教室只算 5 个面！" },
+    { cat: "因数与质数", en: "Factors & Primes", formula: "2倍数看末位 · 3倍数看数字和 · 质数只有1和本身", tip: "1 既不是质数也不是合数，2 是唯一偶质数。" },
+    { cat: "巧算黄金搭档", en: "Clever Pairs", formula: "25 × 4 = 100 · 125 × 8 = 1000 · 高斯求和 (首+尾)×项数÷2", tip: "看到 25 或 125，先找 4 或 8 拆数！" },
+    { cat: "植树与天平", en: "Intervals & Scale", formula: "两端都栽 = 间隔+1 · 环形 = 间隔数 · 找次品按 3ⁿ 分三份", tip: "9个球最多2次，27个球最多3次！" },
+    { cat: "鸡兔与和差", en: "Olympiad Classics", formula: "兔 = (总脚 - 2×总头) ÷ 2 · 较大数 = (和 + 差) ÷ 2", tip: "画图或用内置魔法草稿纸验算超快！" }
+  ];
+
+  return {
+    pickProblem,
+    isCorrectAnswer
+  };
+})();
+
+
+// ===== art_and_canvas.js =====
+// Fantasy Chibi Heroes, Ranks & 60fps Side-View Dungeon Defense Canvas Renderer
+
+window.MATH_HEROES = [
+  { id: "miku_mage", name: "星奈", title: "星音魔导", unlockLv: 1, hair: "#2dd4bf", hair2: "#0d9488", outfit: "#e0f2fe", trim: "#0284c7", style: "twintails", weapon: "staff" },
+  { id: "flame_knight", name: "烈焰", title: "炎阳圣骑", unlockLv: 1, hair: "#ef4444", hair2: "#f97316", outfit: "#fef3c7", trim: "#ea580c", style: "spiky", weapon: "sword" },
+  { id: "mitsuri_archer", name: "蜜璃", title: "樱羽游侠", unlockLv: 2, hair: "#f472b6", hair2: "#a3e635", outfit: "#fdf2f8", trim: "#ec4899", style: "braids", weapon: "bow" },
+  { id: "shinobu_blade", name: "小忍", title: "紫蝶剑姬", unlockLv: 3, hair: "#312e81", hair2: "#a855f7", outfit: "#f5f3ff", trim: "#9333ea", style: "butterfly", weapon: "sword" },
+  { id: "tianyi_alch", name: "天依", title: "天穹炼金师", unlockLv: 4, hair: "#94a3b8", hair2: "#38bdf8", outfit: "#dbeafe", trim: "#2563eb", style: "loops", weapon: "staff" },
+  { id: "muichiro_samurai", name: "无一郎", title: "青霞剑客", unlockLv: 6, hair: "#1e293b", hair2: "#5eead4", outfit: "#0f172a", trim: "#14b8a6", style: "long", weapon: "sword" },
+  { id: "sakura_oracle", name: "小樱", title: "星空预言家", unlockLv: 8, hair: "#fb7185", hair2: "#fda4af", outfit: "#fef9c3", trim: "#d97706", style: "cap", weapon: "wand" },
+  { id: "luna_dragon", name: "月影", title: "龙骑魔导师", unlockLv: 10, hair: "#fde047", hair2: "#60a5fa", outfit: "#1e1b4b", trim: "#818cf8", style: "hat", weapon: "wand" }
+];
+
+window.MATH_RANKS = [
+  { lv: 1, name: "🥉 见习算师 Lv.1", xpNeed: 0 },
+  { lv: 2, name: "🥈 银徽法师 Lv.2", xpNeed: 90 },
+  { lv: 3, name: "🥇 金盾骑士 Lv.3", xpNeed: 200 },
+  { lv: 4, name: "🥇 黄金智者 Lv.4", xpNeed: 340 },
+  { lv: 5, name: "💎 铂金领主 Lv.5", xpNeed: 500 },
+  { lv: 6, name: "💎 铂金剑圣 Lv.6", xpNeed: 680 },
+  { lv: 7, name: "👑 钻石大魔导 Lv.7", xpNeed: 890 },
+  { lv: 8, name: "👑 星界守卫 Lv.8", xpNeed: 1120 },
+  { lv: 9, name: "🌟 传奇奥数师 Lv.9", xpNeed: 1380 },
+  { lv: 10, name: "🏆 荣耀数界神探 Lv.10", xpNeed: 1680 }
+];
+
+window.renderHeroSVG = function (hero, size = 58) {
+  let hairBack = "";
+  let hairTop = "";
+  if (hero.style === "twintails") {
+    hairBack = `<path d="M12 26 Q3 36 7 54 Q13 52 16 36 Z" fill="${hero.hair}"/><path d="M48 26 Q57 36 53 54 Q47 52 44 36 Z" fill="${hero.hair}"/>`;
+  } else if (hero.style === "braids") {
+    hairBack = `<circle cx="11" cy="36" r="5" fill="${hero.hair}"/><circle cx="10" cy="45" r="4.5" fill="${hero.hair2}"/><circle cx="49" cy="36" r="5" fill="${hero.hair}"/><circle cx="50" cy="45" r="4.5" fill="${hero.hair2}"/>`;
+  } else if (hero.style === "long") {
+    hairBack = `<path d="M14 24 L10 52 L20 50 L19 32 Z" fill="${hero.hair2}"/><path d="M46 24 L50 52 L40 50 L41 32 Z" fill="${hero.hair2}"/>`;
+  } else if (hero.style === "loops") {
+    hairTop = `<circle cx="13" cy="18" r="6" fill="${hero.hair}"/><circle cx="47" cy="18" r="6" fill="${hero.hair}"/>`;
+  } else if (hero.style === "butterfly") {
+    hairTop = `<path d="M40 9 L50 4 L47 14 Z" fill="${hero.hair2}"/><path d="M40 11 L52 13 L45 19 Z" fill="#f0abfc"/>`;
+  } else if (hero.style === "cap") {
+    hairTop = `<ellipse cx="30" cy="13" rx="16" ry="7" fill="#f59e0b"/><path d="M15 14 Q30 9 47 15" stroke="#92400e" stroke-width="2" fill="none"/>`;
+  } else if (hero.style === "hat") {
+    hairTop = `<polygon points="30,1 14,17 46,17" fill="#312e81"/><ellipse cx="30" cy="17" rx="19" ry="4" fill="#4338ca"/>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="28" fill="rgba(255,255,255,0.08)"/>
+    ${hairBack}
+    <path d="M18 42 Q30 38 42 42 L45 57 L15 57 Z" fill="${hero.outfit}" stroke="${hero.trim}" stroke-width="2"/>
+    <circle cx="30" cy="27" r="14" fill="#ffe4d6"/>
+    <path d="M15 26 Q16 11 30 11 Q44 11 45 26 Q38 19 30 21 Q22 19 15 26 Z" fill="${hero.hair}"/>
+    ${hairTop}
+    <ellipse cx="24.5" cy="28" rx="2.3" ry="2.8" fill="#1e293b"/>
+    <ellipse cx="35.5" cy="28" rx="2.3" ry="2.8" fill="#1e293b"/>
+    <circle cx="23.8" cy="27" r="0.9" fill="#fff"/>
+    <circle cx="34.8" cy="27" r="0.9" fill="#fff"/>
+    <ellipse cx="20.5" cy="31.5" rx="2.5" ry="1.3" fill="#fda4af" opacity="0.75"/>
+    <ellipse cx="39.5" cy="31.5" rx="2.5" ry="1.3" fill="#fda4af" opacity="0.75"/>
+    <path d="M27.5 33.5 Q30 36 32.5 33.5" stroke="#be123c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </svg>`;
+};
+
+function drawDungeonActor(ctx, x, y, hero, now, castFlash) {
+  const bob = Math.sin(now * 0.005) * 2.5;
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Ground shadow
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath();
+  ctx.ellipse(0, 24, 20, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (castFlash > 0) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(250, 204, 21, 0.35)";
+    ctx.fill();
+  }
+
+  ctx.translate(0, -bob);
+
+  if (hero.style === "twintails" || hero.style === "braids") {
+    ctx.fillStyle = hero.hair;
+    ctx.beginPath();
+    ctx.ellipse(-17, 2, 5.5, 14, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(17, 2, 5.5, 14, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = hero.outfit;
+  ctx.strokeStyle = hero.trim;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-12, 2);
+  ctx.lineTo(12, 2);
+  ctx.lineTo(16, 22);
+  ctx.lineTo(-16, 22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffe4d6";
+  ctx.beginPath();
+  ctx.arc(0, -10, 15, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = hero.hair;
+  ctx.beginPath();
+  ctx.arc(0, -12, 15.5, Math.PI, Math.PI * 2);
+  ctx.lineTo(15, -6);
+  ctx.quadraticCurveTo(0, -14, -15, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#1e293b";
+  ctx.beginPath();
+  ctx.ellipse(-5, -9, 2.2, 2.8, 0, 0, Math.PI * 2);
+  ctx.ellipse(5, -9, 2.2, 2.8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Weapon / Magic Staff
+  ctx.save();
+  ctx.translate(18, 2);
+  ctx.rotate(castFlash > 0 ? 0.55 : -0.25);
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(0, 12);
+  ctx.lineTo(4, -22);
+  ctx.stroke();
+  ctx.fillStyle = hero.weapon === "sword" ? "#f97316" : "#38bdf8";
+  ctx.beginPath();
+  ctx.arc(4, -24, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+}
+
+function drawMonsterSprite(ctx, m, x, y, now) {
+  const bob = Math.abs(Math.sin(now * 0.008 + m.seed)) * 4;
+  const r = m.isBoss ? 30 : 19;
+  ctx.save();
+  ctx.translate(x, y - bob);
+
+  // Shadow
+  ctx.fillStyle = "rgba(0,0,0,0.32)";
+  ctx.beginPath();
+  ctx.ellipse(0, r + 6, r * 0.9, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body
+  ctx.fillStyle = m.hitFlash > 0 ? "#ffffff" : (m.frozen > 0 ? "#7dd3fc" : m.color);
+  ctx.strokeStyle = m.frozen > 0 ? "#0284c7" : "#0f172a";
+  ctx.lineWidth = 2.5;
+  if (m.shape === "cube") {
+    ctx.beginPath();
+    ctx.roundRect(-r, -r, r * 2, r * 2, 7);
+    ctx.fill(); ctx.stroke();
+  } else if (m.shape === "triangle") {
+    ctx.beginPath();
+    ctx.moveTo(0, -r - 4);
+    ctx.lineTo(r + 3, r);
+    ctx.lineTo(-r - 3, r);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Boss Crown
+  if (m.isBoss) {
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.moveTo(-14, -r + 2);
+    ctx.lineTo(-10, -r - 12);
+    ctx.lineTo(0, -r - 4);
+    ctx.lineTo(10, -r - 12);
+    ctx.lineTo(14, -r + 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Fierce cute eyes
+  ctx.fillStyle = "#fef08a";
+  ctx.beginPath();
+  ctx.arc(-r * 0.34, -2, m.isBoss ? 5 : 3.5, 0, Math.PI * 2);
+  ctx.arc(r * 0.14, -2, m.isBoss ? 5 : 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#0f172a";
+  ctx.beginPath();
+  ctx.arc(-r * 0.38, -2, 1.8, 0, Math.PI * 2);
+  ctx.arc(r * 0.1, -2, 1.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Frozen badge
+  if (m.frozen > 0) {
+    ctx.font = "14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("❄️", 0, -r - 12);
+  }
+
+  // HP Bar & Name
+  const bw = m.isBoss ? 72 : 44;
+  const pct = Math.max(0, Math.min(1, m.hp / m.maxHp));
+  ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+  ctx.fillRect(-bw / 2, -r - (m.isBoss ? 24 : 15), bw, 7);
+  ctx.fillStyle = pct > 0.45 ? "#ef4444" : "#f59e0b";
+  ctx.fillRect(-bw / 2 + 1, -r - (m.isBoss ? 23 : 14), (bw - 2) * pct, 5);
+
+  ctx.font = "bold 11px 'Microsoft YaHei', sans-serif";
+  ctx.fillStyle = m.isBoss ? "#fde047" : "#f8fafc";
+  ctx.textAlign = "center";
+  ctx.fillText(m.name, 0, r + 20);
+
+  ctx.restore();
+}
+
+window.drawDungeonStage = function (ctx, cw, ch, state, chapter, now) {
+  // 1. Atmospheric Dungeon Backdrop
+  const bg = ctx.createLinearGradient(0, 0, 0, ch);
+  bg.addColorStop(0, chapter.themeA || "#163529");
+  bg.addColorStop(0.68, chapter.themeB || "#254e3c");
+  bg.addColorStop(1, "#0f172a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cw, ch);
+
+  // Subtle decorative dungeon arches & stars
+  ctx.strokeStyle = "rgba(255,255,255,0.06)";
+  ctx.lineWidth = 2;
+  const groundY = ch * 0.72;
+  for (let ax = 60; ax < cw; ax += 120) {
+    ctx.beginPath();
+    ctx.arc(ax, groundY * 0.55, 42, Math.PI, 0);
+    ctx.lineTo(ax + 42, groundY);
+    ctx.moveTo(ax - 42, groundY * 0.55);
+    ctx.lineTo(ax - 42, groundY);
+    ctx.stroke();
+  }
+
+  // Ground stone lane
+  ctx.fillStyle = "rgba(15, 23, 42, 0.48)";
+  ctx.fillRect(0, groundY, cw, ch - groundY);
+  ctx.fillStyle = chapter.accent || "#38bdf8";
+  ctx.fillRect(0, groundY, cw, 3);
+
+  const laneY = groundY - 12;
+
+  // 2. Crystal Fortress Gate on Left
+  const gateX = 46;
+  ctx.fillStyle = "#334155";
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(12, laneY - 76, 56, 86, 10);
+  ctx.fill(); ctx.stroke();
+
+  // Fortress Crystal Core
+  const crystalGlow = 12 + Math.sin(now * 0.006) * 3;
+  ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+  ctx.beginPath();
+  ctx.arc(40, laneY - 88, crystalGlow + 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = state.shield > 0 ? "#4ade80" : "#38bdf8";
+  ctx.beginPath();
+  ctx.moveTo(40, laneY - 104);
+  ctx.lineTo(50, laneY - 88);
+  ctx.lineTo(40, laneY - 74);
+  ctx.lineTo(30, laneY - 88);
+  ctx.closePath();
+  ctx.fill();
+
+  // Shield Aura if active
+  if (state.shield > 0) {
+    ctx.strokeStyle = "#4ade80";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(gateX + 36, laneY - 22, 62, -Math.PI * 0.45, Math.PI * 0.45);
+    ctx.stroke();
+  }
+
+  // 3. Arcane Defense Tower (Lv.1..3)
+  const tx = 86;
+  const ty = laneY - 40 - Math.min(2, state.towerLv - 1) * 8;
+  ctx.fillStyle = "#4338ca";
+  ctx.strokeStyle = "#a5b4fc";
+  ctx.lineWidth = 2;
+  ctx.fillRect(tx - 10, ty + 10, 20, laneY - ty);
+  ctx.beginPath();
+  ctx.arc(tx, ty + 6, 11 + state.towerLv * 1.5, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fde047";
+  ctx.beginPath();
+  ctx.arc(tx, ty + 6, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 4. Hero Character
+  if (state.hero) {
+    drawDungeonActor(ctx, Math.min(138, cw * 0.22), laneY - 12, state.hero, now, state.castFlash);
+  }
+
+  // 5. Marching Monsters (normalized pos 0.0=gate .. 1.0=right spawn)
+  const minX = Math.min(142, cw * 0.22) + 28;
+  const maxX = cw - 42;
+  for (const m of state.monsters) {
+    const mx = minX + m.pos * Math.max(80, maxX - minX);
+    const my = laneY - (m.isBoss ? 14 : 6);
+    drawMonsterSprite(ctx, m, mx, my, now);
+  }
+
+  // 6. Active Projectiles
+  for (const p of state.projectiles) {
+    const px = minX + p.pos * Math.max(80, maxX - minX);
+    const py = laneY - 26;
+    ctx.fillStyle = p.color || "#f97316";
+    ctx.beginPath();
+    ctx.arc(px, py, p.size || 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 7. Particles
+  for (const pt of state.particles) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+    ctx.fillStyle = pt.color || "#fde047";
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 8. Floating Damage / Heal Popups
+  for (const pop of state.popups) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+    ctx.font = `900 ${pop.big ? 19 : 14}px "PingFang SC", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(pop.text, pop.x + 1.5, pop.y + 1.5);
+    ctx.fillStyle = pop.color || "#fde047";
+    ctx.fillText(pop.text, pop.x, pop.y);
+    ctx.restore();
+  }
+};
+
+
+// ===== storage_and_shop.js =====
+// Fantasy SFX Engine, Save Persistence, Study Hub (Formulas / Mistakes / Sync), & Parent Reward Shop
+
+window.MathAudio = (function () {
+  let ctx = null;
+  let muted = false;
+  let bgmOn = false;
+  let bgmTimer = null;
+
+  function ensureCtx() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function unlock() {
+    const c = ensureCtx();
+    if (!c || c.state === "running") {
+      document.removeEventListener("touchstart", unlock);
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("click", unlock);
+    }
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("touchstart", unlock, { passive: true });
+    document.addEventListener("pointerdown", unlock, { passive: true });
+    document.addEventListener("click", unlock, { passive: true });
+  }
+
+  function tone(freq, dur, type = "triangle", vol = 0.14, delay = 0) {
+    if (muted) return;
+    const c = ensureCtx();
+    if (!c) return;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+    g.gain.setValueAtTime(vol, c.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start(c.currentTime + delay);
+    osc.stop(c.currentTime + delay + dur);
+  }
+
+  function play(effect) {
+    if (muted) return;
+    switch (effect) {
+      case "click": tone(640, 0.05, "triangle", 0.09); break;
+      case "spell":
+        tone(523.3, 0.08, "triangle", 0.15, 0);
+        tone(784, 0.12, "triangle", 0.16, 0.07);
+        tone(1046.5, 0.18, "sine", 0.14, 0.14);
+        break;
+      case "hit": tone(210, 0.1, "sawtooth", 0.14, 0); break;
+      case "frost":
+        tone(987, 0.1, "sine", 0.12, 0);
+        tone(1318, 0.18, "sine", 0.12, 0.08);
+        break;
+      case "shield":
+        tone(440, 0.12, "triangle", 0.14, 0);
+        tone(659, 0.2, "triangle", 0.14, 0.09);
+        break;
+      case "coin":
+        tone(987.8, 0.08, "sine", 0.15, 0);
+        tone(1318.5, 0.2, "sine", 0.16, 0.07);
+        break;
+      case "wrong":
+        tone(220, 0.14, "sawtooth", 0.12, 0);
+        tone(165, 0.22, "sawtooth", 0.12, 0.11);
+        break;
+      case "victory":
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, "triangle", 0.16, i * 0.11));
+        break;
+    }
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    const btn = document.getElementById("muteBtn");
+    if (btn) btn.textContent = muted ? "🔇 静音中" : "🔊 音效开";
+  }
+
+  function toggleBGM() {
+    bgmOn = !bgmOn;
+    clearInterval(bgmTimer);
+    if (bgmOn) {
+      const notes = [329.6, 392.0, 440.0, 392.0, 293.7, 349.2, 392.0, 329.6];
+      let step = 0;
+      bgmTimer = setInterval(() => {
+        if (!muted && window.MathBattle?.state?.running) {
+          tone(notes[step % notes.length], 0.24, "sine", 0.032);
+          step++;
+        }
+      }, 420);
+    }
+    const btn = document.getElementById("bgmBtn");
+    if (btn) btn.textContent = bgmOn ? "🎵 音乐开" : "🎵 音乐关";
+  }
+
+  return { play, toggleMute, toggleBGM };
+})();
+
+window.MathStorage = (function () {
+  const KEY = "gz_math_kingdom_v1";
+
+  const DIFF_PRESETS = {
+    RELAXED: { label: "🐣 休闲护城 (怪物慢速 · 容错高)", speedMul: 0.78, coinMul: 1.0 },
+    STANDARD: { label: "⚔️ 标准闯关 (人教版节奏 · 推荐)", speedMul: 1.0, coinMul: 1.0 },
+    CHALLENGE: { label: "🔥 学霸挑战 (快速波次 · +25%金币)", speedMul: 1.24, coinMul: 1.25 }
+  };
+
+  const defaultData = {
+    coins: 120,
+    xp: 0,
+    selectedHeroId: "miku_mage",
+    bilingualMode: true,
+    difficulty: "STANDARD",
+    clearedChapters: {},
+    solvedTopics: {},
+    mistakeLog: [], // array of missed problem snapshots { topic, promptZh, answer, explainZh, chapterId, ts }
+    dailyStats: { date: "", count: 0, streak: 0 },
+    parentPin: "",
+    parentRecovery: "",
+    rewards: [
+      { id: "mr1", icon: "🍦", name: "兑换一根冰淇淋 / 美味小零食", cost: 350 },
+      { id: "mr2", icon: "🎬", name: "周末看一场喜欢的动漫电影", cost: 800 },
+      { id: "mr3", icon: "🎁", name: "任选一个文具盲盒 / 益智桌游", cost: 1500 },
+      { id: "mr4", icon: "🎡", name: "实现一个周末出游心愿", cost: 2600 }
+    ],
+    redeemedLog: []
+  };
+
+  let data = load();
+  let _studyTab = "settings";
+
+  function dateKeyOffset(offset = 0) {
+    const d = new Date(Date.now() + offset * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign({}, defaultData, parsed);
+        merged.dailyStats = Object.assign({ date: "", count: 0, streak: 0 }, parsed.dailyStats || {});
+        if (!Array.isArray(merged.mistakeLog)) merged.mistakeLog = [];
+        if (!DIFF_PRESETS[merged.difficulty]) merged.difficulty = "STANDARD";
+        return merged;
+      }
+    } catch (_) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function encodeB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function decodeB64(b64) {
+    const bin = atob(b64.trim());
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function getCurrentTier(xpVal = data.xp) {
+    let cur = window.MATH_RANKS[0];
+    for (const r of window.MATH_RANKS) {
+      if (xpVal >= r.xpNeed) cur = r;
+    }
+    return cur;
+  }
+
+  function getDailyProgress() {
+    const today = dateKeyOffset(0);
+    const yesterday = dateKeyOffset(-1);
+    const ds = data.dailyStats || { date: "", count: 0, streak: 0 };
+    if (ds.date === today) return { count: ds.count || 0, goal: 15, streak: Math.max(1, ds.streak || 1) };
+    if (ds.date === yesterday && (ds.count || 0) > 0) return { count: 0, goal: 15, streak: ds.streak || 1 };
+    return { count: 0, goal: 15, streak: 0 };
+  }
+
+  function recordSolve(problem, isCorrect, chapterId) {
+    if (!problem) return;
+    const today = dateKeyOffset(0);
+    const yesterday = dateKeyOffset(-1);
+    if (isCorrect) {
+      data.solvedTopics[problem.topic] = (data.solvedTopics[problem.topic] || 0) + 1;
+      if (data.dailyStats.date !== today) {
+        const streak = (data.dailyStats.date === yesterday && data.dailyStats.count > 0) ? (data.dailyStats.streak || 1) + 1 : 1;
+        data.dailyStats = { date: today, count: 0, streak };
+      }
+      data.dailyStats.count = (data.dailyStats.count || 0) + 1;
+      if (!data.dailyStats.streak) data.dailyStats.streak = 1;
+      // If practicing a mistake chapter, clear matching mistake entry once solved
+      if (chapterId === "mistake" && problem._mistakeIdx !== undefined) {
+        data.mistakeLog.splice(problem._mistakeIdx, 1);
+      }
+    } else {
+      const exists = data.mistakeLog.some(m => m.promptZh === problem.promptZh);
+      if (!exists) {
+        data.mistakeLog.unshift({
+          chapterId: chapterId === "endless" || chapterId === "mistake" ? "ch3" : chapterId,
+          topic: problem.topic,
+          topicEn: problem.topicEn,
+          type: problem.type,
+          promptZh: problem.promptZh,
+          promptEn: problem.promptEn || "",
+          svgHtml: problem.svgHtml || "",
+          choices: problem.choices || null,
+          gridTarget: problem.gridTarget || "",
+          runeChoices: problem.runeChoices || null,
+          runeTargets: problem.runeTargets || null,
+          answer: problem.answer,
+          hintZh: problem.hintZh,
+          explainZh: problem.explainZh
+        });
+        if (data.mistakeLog.length > 40) data.mistakeLog.pop();
+      }
+    }
+    save();
+  }
+
+  function addCoins(amount) {
+    data.coins = Math.max(0, Math.round(data.coins + amount));
+    save();
+  }
+
+  function addXP(amount) {
+    const beforeLv = getCurrentTier(data.xp).lv;
+    data.xp += amount;
+    const afterTier = getCurrentTier(data.xp);
+    const newlyUnlocked = window.MATH_HEROES.filter(h => h.unlockLv > beforeLv && h.unlockLv <= afterTier.lv);
+    save();
+    return { tier: afterTier, newlyUnlocked };
+  }
+
+  function markChapterCleared(chId) {
+    const firstTime = !data.clearedChapters[chId];
+    data.clearedChapters[chId] = (data.clearedChapters[chId] || 0) + 1;
+    save();
+    return firstTime;
+  }
+
+  function getDiffSpec() {
+    return DIFF_PRESETS[data.difficulty] || DIFF_PRESETS.STANDARD;
+  }
+
+  function toggleBilingual() {
+    data.bilingualMode = !data.bilingualMode;
+    save();
+    renderLobby();
+    window.MathBattle?.showToast(data.bilingualMode ? "🌐 已开启中英双语数学术语！" : "🌐 已切换纯中文模式");
+  }
+
+  // ==================== MODAL CONTROLLER ====================
+  function openModal(html, isDark = false, isWide = false) {
+    const bd = document.getElementById("modalBackdrop");
+    const card = document.getElementById("modalCard");
+    if (!bd || !card) return;
+    card.className = `modal-card ${isDark ? "dark-card" : ""} ${isWide ? "wide" : ""}`;
+    card.innerHTML = html;
+    bd.classList.remove("hidden");
+  }
+  function closeModal() {
+    document.getElementById("modalBackdrop")?.classList.add("hidden");
+  }
+
+  // ==================== 3-TAB STUDY, FORMULA & MISTAKE HUB ====================
+  function openStudyModal(forceTab) {
+    if (forceTab) _studyTab = forceTab;
+    const daily = getDailyProgress();
+    const totalSolved = Object.values(data.solvedTopics).reduce((s, n) => s + n, 0);
+    let body = "";
+
+    if (_studyTab === "settings") {
+      body = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="stat-pill purple">🧠 累计解出 ${totalSolved} 题</span>
+          <span class="stat-pill orange">🔥 今日 ${daily.count}/${daily.goal} 题 · ${daily.streak}天连胜</span>
+          <span class="stat-pill red">📕 待攻克错题 ${data.mistakeLog.length} 题</span>
+        </div>
+        <label style="font-size:13px;font-weight:900;color:#334155;display:block;margin-bottom:5px;">⚡ 闯关速度与难度等级：</label>
+        <select id="mathDiffSel" data-change="update-math-settings"
+          style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #6366f1;font-size:16px;font-weight:800;margin-bottom:12px;">
+          ${Object.keys(DIFF_PRESETS).map(k => `<option value="${k}" ${data.difficulty === k ? "selected" : ""}>${DIFF_PRESETS[k].label}</option>`).join("")}
+        </select>
+
+        <label style="font-size:13px;font-weight:900;color:#334155;display:block;margin-bottom:5px;">🌐 题目英文数学术语提示：</label>
+        <select id="mathBilSel" data-change="update-math-settings"
+          style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #cbd5e1;font-size:16px;font-weight:800;margin-bottom:14px;">
+          <option value="1" ${data.bilingualMode ? "selected" : ""}>中英双语术语提示（如：质数 Prime · 体积 Volume）</option>
+          <option value="0" ${!data.bilingualMode ? "selected" : ""}>标准广州人教版中文表述</option>
+        </select>
+
+        <div style="background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:14px;padding:11px 12px;font-size:12.5px;color:#0369a1;line-height:1.55;">
+          💡 <b>学习秘籍：</b><br />
+          • 战斗中点右上角 <b>「📝 草稿纸」</b> 可以直接用手指 / Apple Pencil 在屏幕上画图列竖式。<br />
+          • 做错任何一道题，都会自动收录进<b>「错题解析本」</b>并附带详细解法；进入<b>「📕 错题复仇特训营」</b>答对即可消灭错题！
+        </div>
+      `;
+    } else if (_studyTab === "formulas") {
+      body = `
+        <div style="font-size:13px;font-weight:900;color:#334155;margin-bottom:8px;">📐 小学 G5 核心公式 & 奥数必背锦囊卡：</div>
+        <div class="formula-grid">
+          ${window.MATH_FORMULAS.map(f => `
+            <div class="formula-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;color:#4f46e5;">
+                <span>${esc(f.cat)}</span>
+                <span style="font-size:11px;color:#64748b;">${esc(f.en)}</span>
+              </div>
+              <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin:5px 0;">${esc(f.formula)}</div>
+              <div style="font-size:11.5px;color:#b45309;font-weight:700;">💡 ${esc(f.tip)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      body = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+          <span style="font-size:13px;font-weight:900;color:#dc2626;">📕 错题本与分步解析 (${data.mistakeLog.length} 题)</span>
+          ${data.mistakeLog.length > 0 ? `<button type="button" class="hud-btn primary" data-action="start-mistake-raid">⚔️ 进入错题复仇战</button>` : ""}
+        </div>
+        <div style="max-height:220px;overflow-y:auto;margin-bottom:12px;">
+          ${data.mistakeLog.length === 0
+            ? `<div style="text-align:center;color:#64748b;padding:16px;font-size:13px;background:#f8fafc;border-radius:12px;">太棒啦！暂时没有错题，继续保持！</div>`
+            : data.mistakeLog.slice(0, 12).map(m => `
+                <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;padding:9px 11px;margin-bottom:7px;">
+                  <div style="font-size:12px;font-weight:900;color:#991b1b;">【${esc(m.topic)}】 ${esc(m.promptZh)}</div>
+                  <div style="font-size:12px;font-weight:800;color:#166534;margin-top:3px;">✅ 答案：${esc(m.answer)} · 解析：${esc(m.explainZh)}</div>
+                </div>
+              `).join("")
+          }
+        </div>
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:11px;">
+          <div style="font-size:13px;font-weight:900;color:#0369a1;margin-bottom:4px;">🔄 iPad ↔ iPhone 数学进度同步码</div>
+          <textarea id="mathSyncBox" rows="2" placeholder="点击生成备份码，或粘贴旧设备备份码恢复..."
+            style="width:100%;padding:7px 9px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:16px;font-family:Consolas,monospace;margin-bottom:7px;"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="hud-btn primary" data-action="export-math-save">📤 生成同步码</button>
+            <button type="button" class="close-btn" data-action="import-math-save">📥 粘贴恢复进度</button>
+          </div>
+        </div>
+      `;
+    }
+
+    openModal(`
+      <div class="modal-header">
+        <div class="modal-title" style="color:#4f46e5;">📚 数学秘籍 · 公式与错题中心</div>
+        <button type="button" class="close-btn" data-action="close-modal">完成</button>
+      </div>
+      <div class="tab-bar">
+        <button type="button" class="tab-btn ${_studyTab === "settings" ? "active" : ""}" data-action="study-tab" data-tab="settings">🎯 难度与双语</button>
+        <button type="button" class="tab-btn ${_studyTab === "formulas" ? "active" : ""}" data-action="study-tab" data-tab="formulas">📐 公式锦囊</button>
+        <button type="button" class="tab-btn ${_studyTab === "mistakes" ? "active" : ""}" data-action="study-tab" data-tab="mistakes">📕 错题与同步</button>
+      </div>
+      ${body}
+    `, false, true);
+  }
+
+  function _updateSettings() {
+    const df = document.getElementById("mathDiffSel")?.value;
+    const bl = document.getElementById("mathBilSel")?.value;
+    if (df && DIFF_PRESETS[df]) data.difficulty = df;
+    if (bl === "1" || bl === "0") data.bilingualMode = bl === "1";
+    save();
+    renderLobby();
+    window.MathBattle?.showToast("✅ 数学难度与术语设置已更新！");
+  }
+
+  function _exportSave() {
+    const code = "WDM1:" + encodeB64(JSON.stringify({
+      v: 1, coins: data.coins, xp: data.xp, selectedHeroId: data.selectedHeroId,
+      bilingualMode: data.bilingualMode, difficulty: data.difficulty,
+      clearedChapters: data.clearedChapters, solvedTopics: data.solvedTopics,
+      mistakeLog: data.mistakeLog, dailyStats: data.dailyStats,
+      rewards: data.rewards, redeemedLog: data.redeemedLog
+    }));
+    const box = document.getElementById("mathSyncBox");
+    if (box) { box.value = code; box.select?.(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {});
+    window.MathAudio.play("coin");
+    window.MathBattle?.showToast("📤 数学进度同步码已生成！");
+  }
+
+  function _importSave() {
+    const raw = (document.getElementById("mathSyncBox")?.value || "").trim();
+    if (!raw) return window.MathBattle?.showToast("⚠️ 请先粘贴同步码！");
+    try {
+      const p = JSON.parse(raw.startsWith("WDM1:") ? decodeB64(raw.slice(5)) : raw);
+      if (!p || typeof p.coins !== "number" || typeof p.xp !== "number") throw new Error("bad");
+      data.coins = Math.max(0, Math.round(p.coins));
+      data.xp = Math.max(0, Math.round(p.xp));
+      if (p.selectedHeroId) data.selectedHeroId = p.selectedHeroId;
+      if (typeof p.bilingualMode === "boolean") data.bilingualMode = p.bilingualMode;
+      if (DIFF_PRESETS[p.difficulty]) data.difficulty = p.difficulty;
+      if (p.clearedChapters) data.clearedChapters = p.clearedChapters;
+      if (p.solvedTopics) data.solvedTopics = p.solvedTopics;
+      if (Array.isArray(p.mistakeLog)) data.mistakeLog = p.mistakeLog;
+      if (p.dailyStats) data.dailyStats = p.dailyStats;
+      if (Array.isArray(p.rewards) && p.rewards.length > 0) data.rewards = p.rewards;
+      if (Array.isArray(p.redeemedLog)) data.redeemedLog = p.redeemedLog;
+      save();
+      renderLobby();
+      openStudyModal("mistakes");
+      window.MathAudio.play("victory");
+      window.MathBattle?.showToast("🎊 进度同步恢复成功！");
+    } catch (_) {
+      window.MathAudio.play("wrong");
+      window.MathBattle?.showToast("❌ 同步码格式有误！");
+    }
+  }
+
+  // ==================== PARENT-LOCKED REAL-WORLD REWARD SHOP ====================
+  function openShopModal(editUnlocked = false) {
+    const rows = data.rewards.map((r, idx) => {
+      const canBuy = data.coins >= r.cost;
+      if (editUnlocked) {
+        return `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;background:#f8fafc;padding:8px;border-radius:12px;border:1.5px solid #cbd5e1;">
+          <input id="mrIcon_${idx}" value="${esc(r.icon)}" style="width:44px;text-align:center;font-size:16px;padding:6px;border-radius:8px;border:1px solid #cbd5e1;" />
+          <input id="mrName_${idx}" value="${esc(r.name)}" style="flex:1;padding:7px 10px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;" />
+          <input id="mrCost_${idx}" type="number" value="${esc(r.cost)}" style="width:86px;padding:7px;font-size:16px;border-radius:8px;border:1px solid #cbd5e1;font-weight:800;" />
+          <button type="button" class="close-btn" style="background:#fee2e2;color:#b91c1c;" data-action="del-reward" data-idx="${idx}">删</button>
+        </div>`;
+      }
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;">
+          <span style="font-size:23px;">${esc(r.icon)}</span><span>${esc(r.name)}</span>
+        </div>
+        <button type="button" class="hud-btn ${canBuy ? "shop" : ""}" style="${canBuy ? "" : "background:#e2e8f0;color:#64748b;border-color:#cbd5e1;"}" data-action="redeem-reward" data-id="${esc(r.id)}">
+          🪙 ${r.cost}${canBuy ? " · 兑换" : ""}
+        </button>
+      </div>`;
+    }).join("");
+
+    const logsHTML = data.redeemedLog.length === 0
+      ? `<div style="font-size:12.5px;color:#94a3b8;text-align:center;padding:8px;">还没有兑换记录，快去打败数学魔王赚金币！</div>`
+      : data.redeemedLog.slice(0, 6).map(l => `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 10px;background:#fefce8;border:1px solid #fde047;border-radius:10px;margin-bottom:5px;color:#854d0e;font-weight:700;">
+          <span>🎟️ ${esc(l.icon)} ${esc(l.name)}</span><span>${esc(l.time)} · 已兑</span></div>`).join("");
+
+    openModal(`
+      <div class="modal-header">
+        <div class="modal-title" style="color:#d97706;">🎁 数学王国 · 现实奖品小卖部</div>
+        <button type="button" class="close-btn" data-action="close-modal">关闭</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#fffbeb;border:2px solid #fde047;border-radius:14px;padding:10px 14px;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+        <span style="font-weight:900;color:#92400e;">当前拥有金币：<span style="font-size:20px;color:#d97706;">🪙 ${data.coins}</span></span>
+        ${editUnlocked ? `<button type="button" class="hud-btn primary" data-action="save-rewards">💾 保存设置</button>` : `<button type="button" class="close-btn" data-action="prompt-lock">🔒 家长编辑模式</button>`}
+      </div>
+      <div>${rows}</div>
+      ${editUnlocked ? `<button type="button" class="close-btn" style="width:100%;padding:9px;margin-bottom:10px;" data-action="add-reward">➕ 新增自定义奖品</button>` : ""}
+      <div style="margin-top:10px;border-top:1.5px dashed #e2e8f0;padding-top:10px;">
+        <div style="font-size:13px;font-weight:900;color:#475569;margin-bottom:6px;">🎟️ 奖品兑换券记录：</div>
+        ${logsHTML}
+      </div>
+    `);
+  }
+
+  function _promptParentLock() {
+    const hasPin = Boolean(data.parentPin && /^\d{4}$/.test(String(data.parentPin)));
+    if (!hasPin) {
+      openModal(`
+        <div class="modal-header"><div class="modal-title">🔐 首次设置 4 位家长密码</div><button type="button" class="close-btn" data-action="shop-back">返回</button></div>
+        <input id="mPinNew" type="password" inputmode="numeric" maxlength="4" placeholder="输入 4 位数字新密码" style="width:100%;padding:12px;font-size:20px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
+        <input id="mPinConfirm" type="password" inputmode="numeric" maxlength="4" placeholder="再次输入确认" style="width:100%;padding:12px;font-size:20px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
+        <input id="mRecNew" type="text" maxlength="24" placeholder="可选：密保暗号（如妈妈手机尾号，忘记密码时重置用）" style="width:100%;padding:10px 12px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid #cbd5e1;margin-bottom:12px;" />
+        <button type="button" class="choice-btn correct" data-action="check-lock">✅ 保存并解锁编辑</button>
+      `);
+      return;
+    }
+    openModal(`
+      <div class="modal-header"><div class="modal-title">🔒 家长密码锁</div><button type="button" class="close-btn" data-action="shop-back">返回</button></div>
+      <input id="mPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="width:100%;padding:14px;font-size:24px;letter-spacing:10px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:12px;" />
+      <button type="button" class="choice-btn correct" data-action="check-lock">🔓 解锁编辑模式</button>
+      <div style="text-align:center;margin-top:10px;"><button type="button" class="close-btn" data-action="prompt-pin-reset">忘记密码？重置</button></div>
+    `);
+  }
+
+  function _promptPinReset() {
+    const hasRec = Boolean(data.parentRecovery && String(data.parentRecovery).trim().length > 0);
+    openModal(`
+      <div class="modal-header"><div class="modal-title">🛠️ 重置家长密码</div><button type="button" class="close-btn" data-action="prompt-lock">返回</button></div>
+      <div style="font-size:13.5px;color:#475569;margin-bottom:10px;">${hasRec ? "输入您设置的<b>密保暗号</b>：" : "完成家长验证 <b>37 × 19 + 14</b>："}</div>
+      <input id="mResetVer" type="text" placeholder="${hasRec ? "输入密保暗号" : "输入结果"}" style="width:100%;padding:11px;font-size:16px;font-weight:800;border-radius:12px;border:2px solid #cbd5e1;margin-bottom:10px;" />
+      <input id="mResetPin" type="password" inputmode="numeric" maxlength="4" placeholder="新的 4 位数字密码" style="width:100%;padding:11px;font-size:18px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
+      <input id="mResetRec" type="text" maxlength="24" placeholder="新密保暗号（建议填写）" style="width:100%;padding:11px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid #cbd5e1;margin-bottom:12px;" />
+      <button type="button" class="choice-btn correct" data-action="confirm-pin-reset">✅ 验证并重置</button>
+    `);
+  }
+
+  function _confirmPinReset() {
+    const hasRec = Boolean(data.parentRecovery && String(data.parentRecovery).trim().length > 0);
+    const v = (document.getElementById("mResetVer")?.value || "").trim();
+    const ok = hasRec ? (v.toLowerCase() === String(data.parentRecovery).trim().toLowerCase()) : (v === "717");
+    if (!ok) { window.MathAudio.play("wrong"); return window.MathBattle?.showToast("❌ 验证未通过！"); }
+    const np = (document.getElementById("mResetPin")?.value || "").trim();
+    if (!/^\d{4}$/.test(np)) { window.MathAudio.play("wrong"); return window.MathBattle?.showToast("⚠️ 请输入 4 位数字！"); }
+    const nr = (document.getElementById("mResetRec")?.value || "").trim();
+    data.parentPin = np;
+    if (nr) data.parentRecovery = nr;
+    save();
+    window.MathAudio.play("spell");
+    openShopModal(true);
+  }
+
+  function _checkParentLock() {
+    const hasPin = Boolean(data.parentPin && /^\d{4}$/.test(String(data.parentPin)));
+    if (!hasPin) {
+      const p1 = (document.getElementById("mPinNew")?.value || "").trim();
+      const p2 = (document.getElementById("mPinConfirm")?.value || "").trim();
+      if (!/^\d{4}$/.test(p1) || p1 !== p2) { window.MathAudio.play("wrong"); return window.MathBattle?.showToast("⚠️ 请确认两次输入的 4 位数字一致！"); }
+      data.parentPin = p1;
+      data.parentRecovery = (document.getElementById("mRecNew")?.value || "").trim();
+      save();
+      window.MathAudio.play("spell");
+      return openShopModal(true);
+    }
+    const ent = (document.getElementById("mPinInput")?.value || "").trim();
+    if (ent === String(data.parentPin)) { window.MathAudio.play("spell"); openShopModal(true); }
+    else { window.MathAudio.play("wrong"); window.MathBattle?.showToast("❌ 密码不对哦！"); }
+  }
+
+  function _saveRewards() {
+    data.rewards = data.rewards.map((r, i) => ({
+      id: r.id || `mr_${Date.now()}_${i}`,
+      icon: document.getElementById(`mrIcon_${i}`)?.value.trim() || "🎁",
+      name: document.getElementById(`mrName_${i}`)?.value.trim() || r.name,
+      cost: Math.max(10, Number(document.getElementById(`mrCost_${i}`)?.value || r.cost))
+    }));
+    save(); window.MathAudio.play("coin"); openShopModal(false); renderLobby();
+  }
+  function _addRewardRow() { data.rewards.push({ id: `mr_${Date.now()}`, icon: "🌟", name: "周末多玩30分钟桌面游戏", cost: 600 }); openShopModal(true); }
+  function _delReward(idx) { data.rewards.splice(idx, 1); openShopModal(true); }
+  function _redeemReward(id) {
+    const r = data.rewards.find(x => x.id === id);
+    if (!r) return;
+    if (data.coins < r.cost) { window.MathAudio.play("wrong"); return window.MathBattle?.showToast(`金币还差 ${r.cost - data.coins} 个，去闯一关就够啦！`); }
+    data.coins -= r.cost;
+    const now = new Date();
+    data.redeemedLog.unshift({ icon: r.icon, name: r.name, cost: r.cost, time: `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` });
+    save(); window.MathAudio.play("victory"); openShopModal(false); renderLobby();
+    window.MathBattle?.showToast(`🎊 兑换成功！快把券拿给爸爸看领取「${r.name}」！`, 4200);
+  }
+
+  function renderLobby() {
+    const tier = getCurrentTier();
+    const nextTier = window.MATH_RANKS.find(r => r.lv === tier.lv + 1);
+    const daily = getDailyProgress();
+    const clearedMain = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"].filter(id => (data.clearedChapters[id] || 0) > 0).length;
+
+    const elCoins = document.getElementById("lobbyCoins");
+    const elRank = document.getElementById("lobbyRank");
+    const elStreak = document.getElementById("lobbyStreak");
+    const elClear = document.getElementById("lobbyClearStat");
+    const elBil = document.getElementById("bilingualQuickBtn");
+    const chGrid = document.getElementById("chapterGrid");
+    const hGrid = document.getElementById("heroGrid");
+    if (!chGrid || !hGrid) return;
+
+    if (elCoins) elCoins.textContent = `🪙 ${data.coins} 金币`;
+    if (elRank) elRank.textContent = `${tier.name}${nextTier ? ` (还需 ${nextTier.xpNeed - data.xp} XP)` : " (满级!)"}`;
+    if (elStreak) elStreak.textContent = `🔥 今日 ${daily.count}/${daily.goal} 题 · ${daily.streak}天连胜`;
+    if (elClear) elClear.textContent = `🏆 已通关 ${clearedMain}/6 秘境`;
+    if (elBil) elBil.textContent = data.bilingualMode ? "🌐 术语: 中英双语开" : "🌐 术语: 纯中文";
+
+    chGrid.innerHTML = window.CHAPTERS.map(ch => {
+      const cnt = data.clearedChapters[ch.id] || 0;
+      const badge = ch.id === "mistake"
+        ? `待消灭 ${data.mistakeLog.length} 题`
+        : (cnt > 0 ? `✓ 已通 ${cnt}次` : ch.badge);
+      return `<button type="button" class="chapter-card ${cnt > 0 ? "cleared" : ""} ${ch.special ? "special" : ""}"
+        data-action="start-chapter" data-ch="${esc(ch.id)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+          <span style="font-size:22px;">${ch.icon}</span>
+          <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.12);color:${cnt > 0 ? "#86efac" : "#fde047"};">${esc(badge)}</span>
+        </div>
+        <div style="font-size:14.5px;font-weight:900;margin-top:2px;">${esc(ch.name)}</div>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.35;">${esc(ch.sub)}</div>
+      </button>`;
+    }).join("");
+
+    hGrid.innerHTML = window.MATH_HEROES.map(h => {
+      const unlocked = tier.lv >= h.unlockLv;
+      const sel = data.selectedHeroId === h.id;
+      return `<div class="hero-card ${sel ? "active" : ""} ${unlocked ? "" : "locked"}"
+        data-action="pick-hero" data-id="${esc(h.id)}" data-unlocked="${unlocked ? "1" : "0"}" data-lv="${h.unlockLv}">
+        <div>${window.renderHeroSVG(h, 60)}</div>
+        <div style="font-size:13.5px;font-weight:900;margin-top:4px;">${esc(h.title)}·${esc(h.name)}</div>
+        <div style="font-size:11px;margin-top:2px;font-weight:800;color:${unlocked ? (sel ? "#fde047" : "#4ade80") : "#cbd5e1"};">
+          ${unlocked ? (sel ? "✓ 当前出战" : "点击选择") : `🔒 Lv.${h.unlockLv} 解锁`}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function _pickHero(id, unlocked, needLv) {
+    if (!unlocked) { window.MathAudio.play("wrong"); return window.MathBattle?.showToast(`🏆 升到 Lv.${needLv} 段位即可免费解锁该角色！`); }
+    data.selectedHeroId = id; save(); window.MathAudio.play("click"); renderLobby();
+  }
+
+  return {
+    data, addCoins, addXP, recordSolve, markChapterCleared, getDiffSpec,
+    toggleBilingual, openModal, closeModal, openStudyModal, openShopModal, renderLobby,
+    _updateSettings, _exportSave, _importSave,
+    _promptParentLock, _promptPinReset, _confirmPinReset, _checkParentLock,
+    _saveRewards, _addRewardRow, _delReward, _redeemReward, _pickHero
+  };
+})();
+
+
+// ===== battle_engine.js =====
+// Combat Engine: 60fps Tower Defense, Spell Cards, Touch Numpad, Interactive Grid/Runes & Finger/Pencil Scratchpad
+
+window.MathBattle = (function () {
+  const state = {
+    running: false,
+    chapterId: "ch1",
+    chapter: null,
+    hero: null,
+    wave: 1,
+    totalWaves: 4,
+    gateHp: 100,
+    maxGateHp: 100,
+    shield: 0,
+    mana: 2,
+    maxMana: 5,
+    combo: 0,
+    towerLv: 1,
+    towerCooldown: 2.0,
+    castFlash: 0,
+    solvedCount: 0,
+    battleCoins: 0,
+    monsters: [],
+    projectiles: [],
+    particles: [],
+    popups: [],
+    hand: [],
+    activeCard: null,
+    activeProblem: null,
+    numInput: "",
+    pickedRunes: [],
+    stepLocked: false,
+    scratchOpen: false,
+    lastFrame: 0,
+    timers: []
+  };
+
+  let canvas, ctx;
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function showToast(msg, ms = 2600) {
+    const el = document.getElementById("toastBox");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => el.classList.add("hidden"), ms);
+  }
+
+  function setTimer(fn, ms) {
+    const id = setTimeout(() => {
+      state.timers = state.timers.filter(t => t !== id);
+      fn();
+    }, ms);
+    state.timers.push(id);
+    return id;
+  }
+
+  function clearTimers() {
+    state.timers.forEach(t => clearTimeout(t));
+    state.timers = [];
+  }
+
+  function spawnPopup(normPos, text, color = "#fde047", big = false) {
+    if (!canvas) return;
+    const cw = canvas.clientWidth || 600;
+    const ch = canvas.clientHeight || 260;
+    const minX = Math.min(142, cw * 0.22) + 28;
+    const maxX = cw - 42;
+    const x = minX + Math.max(0, Math.min(1, normPos)) * Math.max(80, maxX - minX);
+    const y = ch * 0.56 + (Math.random() - 0.5) * 16;
+    state.popups.push({ x, y, text, color, big, life: 0.95, maxLife: 0.95 });
+  }
+
+  function spawnParticles(normPos, color = "#fde047", count = 12) {
+    if (!canvas) return;
+    const cw = canvas.clientWidth || 600;
+    const ch = canvas.clientHeight || 260;
+    const minX = Math.min(142, cw * 0.22) + 28;
+    const maxX = cw - 42;
+    const cx = minX + Math.max(0, Math.min(1, normPos)) * Math.max(80, maxX - minX);
+    const cy = ch * 0.65;
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 45 + Math.random() * 110;
+      state.particles.push({
+        x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 25,
+        size: 3 + Math.random() * 3.5, color, life: 0.55, maxLife: 0.55
+      });
+    }
+  }
+
+  function spawnWave(waveNum) {
+    state.monsters = [];
+    const isBossWave = waveNum % 4 === 0;
+    const chId = state.chapterId;
+    const palette = {
+      ch1: ["#22c55e", "史莱姆", "树精", "circle"],
+      ch2: ["#f59e0b", "沙蝎", "木乃伊", "triangle"],
+      ch3: ["#38bdf8", "机关傀儡", "几何骑士", "cube"],
+      ch4: ["#a855f7", "晶体蝙蝠", "质数幽灵", "triangle"],
+      ch5: ["#60a5fa", "立方守卫", "魔方战甲", "cube"],
+      ch6: ["#f472b6", "星界骑士", "思维幻兽", "circle"]
+    };
+    const [col, n1, n2, shp] = palette[chId] || ["#f97316", "魔物", "精英怪", "circle"];
+    const scale = 1 + (waveNum - 1) * 0.22;
+
+    if (isBossWave) {
+      const bossHp = Math.round(145 * scale);
+      state.monsters.push({
+        id: Date.now(), name: `👑 ${state.chapter.boss}`, isBoss: true,
+        hp: bossHp, maxHp: bossHp, pos: 0.94,
+        speed: 0.017, dmg: 20, color: "#dc2626", shape: chId === "ch5" ? "cube" : "circle",
+        frozen: 0, hitFlash: 0, seed: 1.5
+      });
+      state.monsters.push({
+        id: Date.now() + 1, name: n2, isBoss: false,
+        hp: Math.round(52 * scale), maxHp: Math.round(52 * scale), pos: 0.80,
+        speed: 0.022, dmg: 10, color: col, shape: shp,
+        frozen: 0, hitFlash: 0, seed: 2.3
+      });
+      showBattleBanner(`⚠️ BOSS 来袭：${state.chapter.boss}！快吟唱高伤魔法！`);
+    } else {
+      const count = Math.min(3, 1 + Math.floor(waveNum / 2) + (Math.random() < 0.5 ? 1 : 0));
+      for (let i = 0; i < count; i++) {
+        const hp = Math.round((50 + i * 10) * scale);
+        state.monsters.push({
+          id: Date.now() + i, name: i % 2 === 0 ? n1 : n2, isBoss: false,
+          hp, maxHp: hp, pos: 0.78 + i * 0.11,
+          speed: 0.022 + i * 0.002, dmg: 10 + waveNum * 2, color: col, shape: shp,
+          frozen: 0, hitFlash: 0, seed: i * 1.9 + 0.4
+        });
+      }
+      showBattleBanner(`🌊 第 ${waveNum} 波怪物来袭！点击下方卡牌答题攻击！`);
+    }
+    updateBattleHUD();
+  }
+
+  function showBattleBanner(txt) {
+    const el = document.getElementById("battleBanner");
+    if (!el) return;
+    el.textContent = txt;
+    el.classList.remove("hidden");
+    setTimer(() => el.classList.add("hidden"), 2500);
+  }
+
+  function rollHand() {
+    const cards = [
+      { id: "fire", cls: "fire", icon: "🔥", name: "烈焰火球", desc: "单体 65 伤害 + 溅射", cost: 0, type: "fire" },
+      { id: "frost", cls: "frost", icon: "❄️", name: "冰霜新星", desc: "全体 42 伤 + 冰封减速", cost: 0, type: "frost" },
+      { id: "bolt", cls: "bolt", icon: "⚡", name: "雷霆暴击", desc: "超强 145 伤害 + 击退", cost: 2, type: "bolt" },
+      { id: "tower", cls: "tower", icon: "🗼", name: state.towerLv < 3 ? `升级魔塔→Lv.${state.towerLv + 1}` : "魔塔超载齐射", desc: state.towerLv < 3 ? "永久提升自动攻击" : "全屏魔弹 + 30伤害", cost: 1, type: "tower" },
+      { id: "holy", cls: "holy", icon: "🛡️", name: "圣光壁垒", desc: "城门回血 +24 & +24 护盾", cost: 1, type: "holy" }
+    ];
+    const rot = cards[2 + (Math.floor(Math.random() * 3))];
+    state.hand = [cards[0], cards[1], rot];
+    renderCardHand();
+  }
+
+  function renderCardHand() {
+    const grid = document.getElementById("cardHandGrid");
+    const manaEl = document.getElementById("manaBadge");
+    if (manaEl) manaEl.textContent = `✨ 能量: ${state.mana} / ${state.maxMana}`;
+    if (!grid) return;
+
+    grid.innerHTML = state.hand.map((c, idx) => {
+      const ok = state.mana >= c.cost;
+      return `<button type="button" class="spell-card ${c.cls} ${ok ? "" : "disabled"}" data-action="pick-spell" data-idx="${idx}">
+        <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+          <span style="font-size:15.5px;font-weight:900;">${c.icon} ${esc(c.name)}</span>
+          <span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.14);color:${c.cost > 0 ? "#7dd3fc" : "#86efac"};">
+            ${c.cost > 0 ? `消耗 ${c.cost}⚡` : "免费吟唱"}
+          </span>
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;font-weight:700;">${esc(c.desc)}</div>
+      </button>`;
+    }).join("");
+  }
+
+  function pickNextProblem() {
+    if (state.chapterId === "mistake") {
+      const mList = window.MathStorage.data.mistakeLog;
+      if (mList && mList.length > 0) {
+        return Object.assign({}, mList[0], { _mistakeIdx: 0 });
+      }
+      return window.MathBank.pickProblem("endless");
+    }
+    return window.MathBank.pickProblem(state.chapterId);
+  }
+
+  function openCardSolver(idx) {
+    if (!state.running || state.stepLocked) return;
+    const card = state.hand[idx];
+    if (!card) return;
+    if (state.mana < card.cost) {
+      window.MathAudio.play("wrong");
+      return showToast(`✨ 能量不足（需要 ${card.cost}⚡），先用免费火球/冰霜答题攒能量！`);
+    }
+    state.activeCard = card;
+    state.activeProblem = pickNextProblem();
+    state.numInput = "";
+    state.pickedRunes = [];
+    renderSolver();
+    document.getElementById("spellHandView")?.classList.add("hidden");
+    document.getElementById("solverView")?.classList.remove("hidden");
+    window.MathAudio.play("click");
+  }
+
+  function cancelSpell() {
+    state.activeCard = null;
+    state.activeProblem = null;
+    state.stepLocked = false;
+    document.getElementById("solverView")?.classList.add("hidden");
+    document.getElementById("spellHandView")?.classList.remove("hidden");
+  }
+
+  function renderSolver(feedbackHtml = "") {
+    const p = state.activeProblem;
+    const c = state.activeCard;
+    if (!p || !c) return;
+    const bi = window.MathStorage.data.bilingualMode;
+
+    document.getElementById("solverCardTag").textContent = `${c.icon} ${c.name}`;
+    document.getElementById("solverTopicTag").textContent = bi ? `${p.topic} · ${p.topicEn}` : p.topic;
+
+    const diagEl = document.getElementById("solverDiagram");
+    if (p.svgHtml) {
+      diagEl.innerHTML = p.svgHtml;
+      diagEl.classList.remove("hidden");
+    } else {
+      diagEl.innerHTML = "";
+      diagEl.classList.add("hidden");
+    }
+
+    const enLine = (bi && p.promptEn) ? `<div style="margin-top:6px;"><span class="en-term">EN: ${esc(p.promptEn)}</span></div>` : "";
+    document.getElementById("solverPrompt").innerHTML = `${esc(p.promptZh)}${enLine}`;
+
+    const fbEl = document.getElementById("solverFeedback");
+    if (feedbackHtml) {
+      fbEl.innerHTML = feedbackHtml;
+      fbEl.classList.remove("hidden");
+    } else {
+      fbEl.innerHTML = "";
+      fbEl.classList.add("hidden");
+    }
+
+    const inpCol = document.getElementById("solverInputCol");
+    if (p.type === "keypad") {
+      inpCol.innerHTML = `
+        <div class="numpad-display">
+          <span style="font-size:12px;color:#94a3b8;">答案输入</span>
+          <span id="numDisplayVal">${state.numInput ? esc(state.numInput) : "?"}</span>
+        </div>
+        <div class="numpad-grid">
+          <button type="button" class="pad-key" data-action="pad-key" data-k="1">1</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="2">2</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="3">3</button>
+          <button type="button" class="pad-key op" data-action="pad-key" data-k="BACK">⌫</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="4">4</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="5">5</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="6">6</button>
+          <button type="button" class="pad-key op" data-action="pad-key" data-k="-">-</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="7">7</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="8">8</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="9">9</button>
+          <button type="button" class="pad-key op" data-action="pad-key" data-k=".">.</button>
+          <button type="button" class="pad-key" data-action="pad-key" data-k="0">0</button>
+          <button type="button" class="pad-key op" data-action="pad-key" data-k="/">/</button>
+          <button type="button" class="pad-key submit" data-action="pad-submit">✓ 施放魔法!</button>
+        </div>
+      `;
+    } else if (p.type === "choice") {
+      inpCol.innerHTML = `<div class="math-choices">
+        ${(p.choices || []).map((ch, idx) => `<button type="button" class="math-choice-btn" id="mChoice_${idx}" data-action="pick-choice" data-idx="${idx}">${esc(ch)}</button>`).join("")}
+      </div>`;
+    } else if (p.type === "grid") {
+      const cells = [];
+      for (let r = 5; r >= 1; r--) {
+        cells.push(`<div class="coord-axis">${r}行</div>`);
+        for (let cNum = 1; cNum <= 5; cNum++) {
+          cells.push(`<button type="button" class="coord-cell" data-action="tap-coord" data-coord="${cNum},${r}">(${cNum},${r})</button>`);
+        }
+      }
+      cells.push(`<div class="coord-axis"></div>`);
+      for (let cNum = 1; cNum <= 5; cNum++) cells.push(`<div class="coord-axis">${cNum}列</div>`);
+      inpCol.innerHTML = `<div class="coord-grid">${cells.join("")}</div>`;
+    } else if (p.type === "runes") {
+      inpCol.innerHTML = `
+        <div class="rune-grid">
+          ${(p.runeChoices || []).map(rv => `<button type="button" class="rune-btn ${state.pickedRunes.includes(rv) ? "picked" : ""}" data-action="toggle-rune" data-val="${esc(rv)}">${esc(rv)}</button>`).join("")}
+        </div>
+        <button type="button" class="pad-key submit" style="width:100%;" data-action="submit-runes">✓ 施放符文魔法!</button>
+      `;
+    }
+  }
+
+  function applySpellEffect(card, isCrit) {
+    state.castFlash = 0.4;
+    state.mana = Math.min(state.maxMana, state.mana - card.cost + 1);
+    const dmgMul = isCrit ? 1.25 : 1.0;
+
+    if (state.monsters.length > 0) {
+      state.monsters.sort((a, b) => a.pos - b.pos);
+    }
+    const front = state.monsters[0];
+
+    if (card.type === "fire") {
+      window.MathAudio.play("spell");
+      if (front) {
+        const dmg = Math.round(65 * dmgMul);
+        front.hp -= dmg; front.hitFlash = 0.25;
+        spawnParticles(front.pos, "#f97316", 18);
+        spawnPopup(front.pos, `🔥 -${dmg}!`, "#fb923c", isCrit);
+        if (state.monsters[1]) {
+          state.monsters[1].hp -= 25;
+          state.monsters[1].hitFlash = 0.2;
+          spawnPopup(state.monsters[1].pos, `-25`, "#fdba74", false);
+        }
+      }
+    } else if (card.type === "frost") {
+      window.MathAudio.play("frost");
+      const dmg = Math.round(42 * dmgMul);
+      for (const m of state.monsters) {
+        m.hp -= dmg; m.frozen = 4.8; m.hitFlash = 0.22;
+        spawnParticles(m.pos, "#38bdf8", 12);
+        spawnPopup(m.pos, `❄️ -${dmg}`, "#7dd3fc", false);
+      }
+    } else if (card.type === "bolt") {
+      window.MathAudio.play("spell");
+      if (front) {
+        const dmg = Math.round(145 * dmgMul);
+        front.hp -= dmg; front.hitFlash = 0.3;
+        front.pos = Math.min(0.95, front.pos + 0.14);
+        spawnParticles(front.pos, "#facc15", 24);
+        spawnPopup(front.pos, `⚡ 暴击 -${dmg}!`, "#fde047", true);
+      }
+    } else if (card.type === "tower") {
+      window.MathAudio.play("spell");
+      if (state.towerLv < 3) {
+        state.towerLv++;
+        spawnPopup(0.08, `🗼 魔塔升级 Lv.${state.towerLv}!`, "#c084fc", true);
+      } else {
+        for (const m of state.monsters) {
+          m.hp -= 35; m.hitFlash = 0.2;
+          spawnParticles(m.pos, "#c084fc", 10);
+        }
+        spawnPopup(0.25, "🗼 魔塔全屏齐射!", "#e879f9", true);
+      }
+    } else if (card.type === "holy") {
+      window.MathAudio.play("shield");
+      state.gateHp = Math.min(state.maxGateHp, state.gateHp + 24);
+      state.shield = Math.min(50, state.shield + 24);
+      spawnPopup(0.04, "🛡️ +24 生命 & 护盾!", "#4ade80", true);
+    }
+
+    cleanupDeadMonsters();
+    updateBattleHUD();
+  }
+
+  function cleanupDeadMonsters() {
+    for (let i = state.monsters.length - 1; i >= 0; i--) {
+      if (state.monsters[i].hp <= 0) {
+        spawnParticles(state.monsters[i].pos, "#fde047", 20);
+        state.monsters.splice(i, 1);
+      }
+    }
+    if (state.monsters.length === 0 && state.running) {
+      if (state.chapterId !== "endless" && state.wave >= state.totalWaves) {
+        setTimer(() => finishBattle(true), 450);
+      } else {
+        state.wave++;
+        setTimer(() => { if (state.running) spawnWave(state.wave); }, 650);
+      }
+    }
+  }
+
+  function handleAnswerSuccess() {
+    if (state.stepLocked) return;
+    state.stepLocked = true;
+    const prob = state.activeProblem;
+    const card = state.activeCard;
+
+    window.MathStorage.recordSolve(prob, true, state.chapterId);
+    state.solvedCount++;
+    state.combo++;
+
+    const coinMul = window.MathStorage.getDiffSpec().coinMul || 1;
+    const coinGain = Math.max(1, Math.round((8 + Math.min(6, state.combo)) * coinMul));
+    window.MathStorage.addCoins(coinGain);
+    state.battleCoins += coinGain;
+
+    applySpellEffect(card, state.combo >= 3);
+    cancelSpell();
+    rollHand();
+    showToast(`✨ 解题成功 (+${coinGain}🪙 · ${state.combo}连击)!`);
+  }
+
+  function handleAnswerWrong() {
+    if (state.stepLocked) return;
+    state.stepLocked = true;
+    const prob = state.activeProblem;
+
+    window.MathAudio.play("wrong");
+    window.MathStorage.recordSolve(prob, false, state.chapterId);
+    state.combo = 0;
+
+    // Slight enemy surge so wrong guessing cannot be spammed endlessly
+    for (const m of state.monsters) {
+      m.pos = Math.max(0.05, m.pos - 0.05);
+    }
+    updateBattleHUD();
+
+    const explainMsg = `💡 <b>正确答案：${esc(prob.answer)}</b><br/>${esc(prob.explainZh)}<br/><span style="color:#fde047;">已收录错题本，即将换新题重试！</span>`;
+    renderSolver(explainMsg);
+
+    setTimer(() => {
+      if (!state.running || !state.activeCard) return;
+      state.stepLocked = false;
+      state.activeProblem = pickNextProblem();
+      state.numInput = "";
+      state.pickedRunes = [];
+      renderSolver("");
+    }, 2400);
+  }
+
+  function submitKeypad() {
+    if (state.stepLocked || !state.activeProblem) return;
+    if (!state.numInput) return showToast("🔢 请先用下方小键盘输入数字或分数！");
+    if (window.MathBank.isCorrectAnswer(state.activeProblem, state.numInput)) {
+      handleAnswerSuccess();
+    } else {
+      handleAnswerWrong();
+    }
+  }
+
+  function submitRunes() {
+    if (state.stepLocked || !state.activeProblem) return;
+    const targets = state.activeProblem.runeTargets || [];
+    if (state.pickedRunes.length === 0) return showToast("💎 请先点亮符合条件的宝石再施放！");
+    const ok = state.pickedRunes.length === targets.length && targets.every(t => state.pickedRunes.includes(t));
+    if (ok) handleAnswerSuccess();
+    else handleAnswerWrong();
+  }
+
+  function startChapter(chapterId) {
+    const ch = window.CHAPTERS.find(c => c.id === chapterId) || window.CHAPTERS[0];
+    if (chapterId === "mistake" && window.MathStorage.data.mistakeLog.length === 0) {
+      showToast("🎉 暂无错题！先进入任意秘境练题吧！", 3000);
+      return;
+    }
+    clearTimers();
+    state.chapterId = ch.id;
+    state.chapter = ch;
+    state.hero = window.MATH_HEROES.find(h => h.id === window.MathStorage.data.selectedHeroId) || window.MATH_HEROES[0];
+    state.wave = 1;
+    state.totalWaves = ch.id === "mistake" ? Math.min(4, Math.max(2, window.MathStorage.data.mistakeLog.length)) : 4;
+    state.gateHp = 100;
+    state.maxGateHp = 100;
+    state.shield = 0;
+    state.mana = 2;
+    state.combo = 0;
+    state.towerLv = 1;
+    state.towerCooldown = 2.0;
+    state.castFlash = 0;
+    state.solvedCount = 0;
+    state.battleCoins = 0;
+    state.projectiles = [];
+    state.particles = [];
+    state.popups = [];
+    state.activeCard = null;
+    state.activeProblem = null;
+    state.stepLocked = false;
+    state.running = true;
+    state.lastFrame = performance.now();
+
+    document.getElementById("lobbyScreen")?.classList.add("hidden");
+    document.getElementById("battleScreen")?.classList.remove("hidden");
+    document.getElementById("solverView")?.classList.add("hidden");
+    document.getElementById("spellHandView")?.classList.remove("hidden");
+    window.MathStorage.closeModal();
+
+    rollHand();
+    spawnWave(1);
+    updateBattleHUD();
+    window.MathAudio.play("click");
+  }
+
+  function exitBattle() {
+    state.running = false;
+    clearTimers();
+    cancelSpell();
+    document.getElementById("battleScreen")?.classList.add("hidden");
+    document.getElementById("lobbyScreen")?.classList.remove("hidden");
+    window.MathStorage.renderLobby();
+  }
+
+  function finishBattle(isWin) {
+    state.running = false;
+    clearTimers();
+    cancelSpell();
+
+    const firstClear = isWin ? window.MathStorage.markChapterCleared(state.chapterId) : false;
+    const xpGain = isWin ? 75 : state.solvedCount * 10;
+    const rawBonus = isWin && state.solvedCount > 0 ? (firstClear ? 55 : 22) : 0;
+    const bonusCoins = Math.round(rawBonus * (window.MathStorage.getDiffSpec().coinMul || 1));
+    if (bonusCoins > 0) {
+      window.MathStorage.addCoins(bonusCoins);
+      state.battleCoins += bonusCoins;
+    }
+    const rankRes = window.MathStorage.addXP(xpGain);
+    if (isWin) window.MathAudio.play("victory");
+
+    const unlockHTML = rankRes.newlyUnlocked.length > 0
+      ? `<div style="background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border-radius:14px;padding:10px;margin:10px 0;font-weight:900;">
+          🎊 升段位免费解锁新英雄：${rankRes.newlyUnlocked.map(h => `${esc(h.title)}·${esc(h.name)}`).join("、")}！
+        </div>`
+      : "";
+
+    window.MathStorage.openModal(`
+      <div style="text-align:center;">
+        <div style="font-size:44px;">${isWin ? "🏆" : "💪"}</div>
+        <div style="font-size:21px;font-weight:900;color:${isWin ? "#fde047" : "#f8fafc"};margin:6px 0;">
+          ${isWin ? `恭喜守护成功！击败了 ${esc(state.chapter.boss)}！` : "城堡被突破了，整理错题后再来反击！"}
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;">
+          <span class="stat-pill gold">🪙 本场收获 +${state.battleCoins} 金币</span>
+          <span class="stat-pill cyan">✅ 攻克 ${state.solvedCount} 道数学题</span>
+          <span class="stat-pill purple">⭐ 经验 +${xpGain} (${esc(rankRes.tier.name)})</span>
+        </div>
+        ${unlockHTML}
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button type="button" class="hud-btn primary big" data-action="start-chapter" data-ch="${esc(state.chapterId)}">🚀 再战本关</button>
+          <button type="button" class="hud-btn shop big" data-action="open-shop">🎁 奖品小卖部</button>
+          <button type="button" class="hud-btn big" data-action="exit-battle-modal">🏠 返回秘境地图</button>
+        </div>
+      </div>
+    `, true, true);
+  }
+
+  function updateBattleHUD() {
+    if (!state.chapter) return;
+    document.getElementById("hudChapterBadge").textContent = `${state.chapter.icon} ${state.chapter.name.split(" · ")[0]}`;
+    document.getElementById("hudWave").textContent = state.chapterId === "endless" ? `🌊 无尽 第${state.wave}波` : `🌊 波次 ${state.wave}/${state.totalWaves}`;
+    document.getElementById("hudGateHp").textContent = `🏰 城门 ${Math.max(0, state.gateHp)}/${state.maxGateHp}${state.shield > 0 ? ` (+${state.shield}🛡️)` : ""}`;
+    document.getElementById("hudTowerInfo").textContent = `🗼 法塔 Lv.${state.towerLv}`;
+    document.getElementById("hudBattleCoins").textContent = `🪙 ${state.battleCoins}`;
+    document.getElementById("hudCombo").textContent = `⚡ 连击 ${state.combo}`;
+  }
+
+  function update(dt) {
+    if (!state.running) return;
+    if (state.castFlash > 0) state.castFlash -= dt;
+
+    // Thinking slow-mo: when solverView is open reading a problem, monsters slow down cleanly
+    const thinking = Boolean(state.activeCard);
+    const speedFactor = (window.MathStorage.getDiffSpec().speedMul || 1) * (thinking ? 0.25 : 1.0);
+
+    // Passive Magic Tower auto-fire
+    if (state.monsters.length > 0) {
+      state.towerCooldown -= dt * (thinking ? 0.35 : 1.0);
+      if (state.towerCooldown <= 0) {
+        state.towerCooldown = Math.max(1.1, 2.5 - state.towerLv * 0.45);
+        state.monsters.sort((a, b) => a.pos - b.pos);
+        const front = state.monsters[0];
+        if (front) {
+          state.projectiles.push({ pos: 0.04, targetId: front.id, dmg: 7 + state.towerLv * 5, speed: 0.72, color: "#a855f7", size: 5 });
+        }
+      }
+    }
+
+    for (let i = state.projectiles.length - 1; i >= 0; i--) {
+      const pr = state.projectiles[i];
+      pr.pos += pr.speed * dt;
+      const target = state.monsters.find(m => m.id === pr.targetId) || state.monsters[0];
+      if (!target || pr.pos >= target.pos) {
+        if (target) {
+          target.hp -= pr.dmg;
+          target.hitFlash = 0.14;
+          spawnPopup(target.pos, `-${pr.dmg}`, "#d8b4fe", false);
+          cleanupDeadMonsters();
+        }
+        state.projectiles.splice(i, 1);
+      }
+    }
+
+    for (const m of state.monsters) {
+      if (m.hitFlash > 0) m.hitFlash -= dt;
+      if (m.frozen > 0) m.frozen -= dt;
+      const freezeMul = m.frozen > 0 ? 0.38 : 1.0;
+      m.pos -= m.speed * speedFactor * freezeMul * dt;
+      if (m.pos <= 0.02) {
+        m.pos = 0.22;
+        window.MathAudio.play("hit");
+        let dmg = m.dmg;
+        if (state.shield > 0) {
+          const absorbed = Math.min(state.shield, dmg);
+          state.shield -= absorbed;
+          dmg -= absorbed;
+        }
+        state.gateHp = Math.max(0, state.gateHp - dmg);
+        spawnPopup(0.03, `💥 城门 -${dmg}`, "#f87171", true);
+        updateBattleHUD();
+        if (state.gateHp <= 0) {
+          finishBattle(false);
+          return;
+        }
+      }
+    }
+
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+    for (let i = state.popups.length - 1; i >= 0; i--) {
+      const pop = state.popups[i];
+      pop.y -= 28 * dt; pop.life -= dt;
+      if (pop.life <= 0) state.popups.splice(i, 1);
+    }
+  }
+
+  function render(now) {
+    if (!state.running || !canvas || !ctx || !state.chapter) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cw = canvas.clientWidth;
+    const ch = canvas.clientHeight;
+    if (cw === 0 || ch === 0) return;
+    if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+    }
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    window.drawDungeonStage(ctx, cw, ch, state, state.chapter, now);
+    ctx.restore();
+  }
+
+  function toggleScratch() {
+    state.scratchOpen = !state.scratchOpen;
+    const p = document.getElementById("scratchPanel");
+    if (p) p.classList.toggle("hidden", !state.scratchOpen);
+    if (state.scratchOpen && !state.activeCard && state.running && state.hand.length > 0) {
+      openCardSolver(0);
+    }
+  }
+
+  function initScratchCanvas() {
+    const sc = document.getElementById("scratchCanvas");
+    if (!sc) return;
+    const sctx = sc.getContext("2d");
+    let drawing = false;
+    let lastPt = null;
+    const pt = (e) => {
+      const r = sc.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / Math.max(1, r.width)) * sc.width,
+        y: ((e.clientY - r.top) / Math.max(1, r.height)) * sc.height
+      };
+    };
+    sc.addEventListener("pointerdown", (e) => {
+      if (e.cancelable) e.preventDefault();
+      drawing = true;
+      sc.setPointerCapture?.(e.pointerId);
+      lastPt = pt(e);
+    });
+    sc.addEventListener("pointermove", (e) => {
+      if (!drawing || !lastPt) return;
+      const np = pt(e);
+      sctx.strokeStyle = "#1e3a8a";
+      sctx.lineWidth = 3;
+      sctx.lineCap = "round";
+      sctx.beginPath();
+      sctx.moveTo(lastPt.x, lastPt.y);
+      sctx.lineTo(np.x, np.y);
+      sctx.stroke();
+      lastPt = np;
+    });
+    const endDraw = () => { drawing = false; lastPt = null; };
+    sc.addEventListener("pointerup", endDraw);
+    sc.addEventListener("pointercancel", endDraw);
+  }
+
+  function handleActionClick(e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!el) return;
+    const act = el.getAttribute("data-action");
+    switch (act) {
+      case "open-study": window.MathStorage.openStudyModal("settings"); break;
+      case "study-tab": window.MathStorage.openStudyModal(el.getAttribute("data-tab")); break;
+      case "start-mistake-raid": window.MathStorage.closeModal(); startChapter("mistake"); break;
+      case "export-math-save": window.MathStorage._exportSave(); break;
+      case "import-math-save": window.MathStorage._importSave(); break;
+      case "open-shop": window.MathStorage.openShopModal(false); break;
+      case "shop-back": window.MathStorage.openShopModal(false); break;
+      case "prompt-lock": window.MathStorage._promptParentLock(); break;
+      case "prompt-pin-reset": window.MathStorage._promptPinReset(); break;
+      case "confirm-pin-reset": window.MathStorage._confirmPinReset(); break;
+      case "check-lock": window.MathStorage._checkParentLock(); break;
+      case "save-rewards": window.MathStorage._saveRewards(); break;
+      case "add-reward": window.MathStorage._addRewardRow(); break;
+      case "del-reward": window.MathStorage._delReward(Number(el.getAttribute("data-idx"))); break;
+      case "redeem-reward": window.MathStorage._redeemReward(el.getAttribute("data-id")); break;
+      case "close-modal":
+        window.MathStorage.closeModal();
+        if (!state.running && !document.getElementById("battleScreen")?.classList.contains("hidden")) {
+          exitBattle();
+        }
+        break;
+      case "toggle-bilingual": window.MathStorage.toggleBilingual(); break;
+      case "pick-hero":
+        window.MathStorage._pickHero(el.getAttribute("data-id"), el.getAttribute("data-unlocked") === "1", Number(el.getAttribute("data-lv")));
+        break;
+      case "start-chapter": startChapter(el.getAttribute("data-ch")); break;
+      case "exit-battle": exitBattle(); break;
+      case "exit-battle-modal": window.MathStorage.closeModal(); exitBattle(); break;
+      case "toggle-bgm": window.MathAudio.toggleBGM(); break;
+      case "toggle-mute": window.MathAudio.toggleMute(); break;
+      case "toggle-scratch": toggleScratch(); break;
+      case "clear-scratch": {
+        const sc = document.getElementById("scratchCanvas");
+        if (sc) sc.getContext("2d")?.clearRect(0, 0, sc.width, sc.height);
+        break;
+      }
+      case "pick-spell": openCardSolver(Number(el.getAttribute("data-idx"))); break;
+      case "cancel-spell": cancelSpell(); break;
+      case "pad-key": {
+        if (state.stepLocked) return;
+        const k = el.getAttribute("data-k");
+        if (k === "BACK") state.numInput = state.numInput.slice(0, -1);
+        else if (state.numInput.length < 10) {
+          if (k === "." && state.numInput.includes(".")) return;
+          if (k === "/" && (state.numInput.includes("/") || state.numInput.length === 0)) return;
+          if (k === "-" && state.numInput.length > 0) return;
+          state.numInput += k;
+        }
+        window.MathAudio.play("click");
+        const disp = document.getElementById("numDisplayVal");
+        if (disp) disp.textContent = state.numInput || "?";
+        break;
+      }
+      case "pad-submit": submitKeypad(); break;
+      case "pick-choice": {
+        if (state.stepLocked || !state.activeProblem) return;
+        const idx = Number(el.getAttribute("data-idx"));
+        const chosen = state.activeProblem.choices?.[idx];
+        if (window.MathBank.isCorrectAnswer(state.activeProblem, chosen)) handleAnswerSuccess();
+        else { el.classList.add("wrong"); handleAnswerWrong(); }
+        break;
+      }
+      case "tap-coord": {
+        if (state.stepLocked || !state.activeProblem) return;
+        const cStr = el.getAttribute("data-coord");
+        if (window.MathBank.isCorrectAnswer(state.activeProblem, cStr)) handleAnswerSuccess();
+        else handleAnswerWrong();
+        break;
+      }
+      case "toggle-rune": {
+        if (state.stepLocked) return;
+        const val = el.getAttribute("data-val");
+        const pos = state.pickedRunes.indexOf(val);
+        if (pos >= 0) state.pickedRunes.splice(pos, 1);
+        else state.pickedRunes.push(val);
+        window.MathAudio.play("click");
+        renderSolver();
+        break;
+      }
+      case "submit-runes": submitRunes(); break;
+      case "dismiss-ios-tip": {
+        document.getElementById("iosInstallTip")?.classList.add("hidden");
+        try { localStorage.setItem("mkq_ios_tip_dismissed", "1"); } catch (_) {}
+        break;
+      }
+    }
+  }
+
+  function handleActionChange(e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-change]") : null;
+    if (el && el.getAttribute("data-change") === "update-math-settings") {
+      window.MathStorage._updateSettings();
+    }
+  }
+
+  function syncAppHeight() {
+    const app = document.getElementById("app");
+    if (app) {
+      const vv = window.visualViewport ? Math.round(window.visualViewport.height) : 0;
+      const h = vv >= 240 ? vv : (window.innerHeight || 680);
+      app.style.height = `${h}px`;
+    }
+  }
+
+  function init() {
+    canvas = document.getElementById("battleCanvas");
+    ctx = canvas?.getContext("2d");
+
+    syncAppHeight();
+    window.addEventListener("resize", syncAppHeight);
+    window.addEventListener("orientationchange", () => setTimeout(syncAppHeight, 60));
+    window.visualViewport?.addEventListener("resize", syncAppHeight);
+
+    try {
+      const ua = navigator.userAgent || "";
+      const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+      const isIPhone = /iPhone|iPod/i.test(ua);
+      const isStandalone = Boolean(window.navigator.standalone) || Boolean(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+      if ((isIPad || isIPhone) && !isStandalone && localStorage.getItem("mkq_ios_tip_dismissed") !== "1" && /^https?:/.test(location.protocol)) {
+        const tip = document.getElementById("iosInstallTip");
+        const txt = document.getElementById("iosInstallTipText");
+        if (txt) {
+          txt.innerHTML = isIPad
+            ? "📲 <b>iPad 安装「数学王国」桌面图标：</b>点右上角 Safari「分享 ⬆️」→「添加到主屏幕」，即可永久离线全屏畅玩！"
+            : "📲 <b>iPhone 安装「数学王国」桌面图标：</b>点底部 Safari「分享 ⬆️」→「添加到主屏幕」，即可永久离线全屏畅玩！";
+        }
+        tip?.classList.remove("hidden");
+      }
+    } catch (_) {}
+
+    window.__handleAndroidBack = function () {
+      const mb = document.getElementById("modalBackdrop");
+      if (mb && !mb.classList.contains("hidden")) { window.MathStorage.closeModal(); return "HANDLED"; }
+      if (state.running) { exitBattle(); return "HANDLED"; }
+      return "EXIT";
+    };
+
+    document.addEventListener("click", handleActionClick);
+    document.addEventListener("change", handleActionChange);
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (!state.running || !state.activeProblem || state.activeProblem.type !== "keypad" || state.stepLocked) return;
+      if (/^[0-9]$/.test(e.key) || e.key === "." || e.key === "/" || e.key === "-") {
+        if (state.numInput.length < 10) {
+          if (e.key === "." && state.numInput.includes(".")) return;
+          if (e.key === "/" && (state.numInput.includes("/") || state.numInput.length === 0)) return;
+          if (e.key === "-" && state.numInput.length > 0) return;
+          state.numInput += e.key;
+          const disp = document.getElementById("numDisplayVal");
+          if (disp) disp.textContent = state.numInput;
+        }
+      } else if (e.key === "Backspace") {
+        state.numInput = state.numInput.slice(0, -1);
+        const disp = document.getElementById("numDisplayVal");
+        if (disp) disp.textContent = state.numInput || "?";
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitKeypad();
+      }
+    });
+
+    initScratchCanvas();
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - (state.lastFrame || now)) / 1000);
+      state.lastFrame = now;
+      update(dt);
+      render(now);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  return { state, init, startChapter, exitBattle, showToast, openCardSolver, submitKeypad };
+})();
+
+
+// ===== boot.js =====
+(function bootMathGame() {
+  function start() {
+    window.MathBattle.init();
+    window.MathStorage.renderLobby();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+
+
+
+  </script>
+  <script>if("serviceWorker" in navigator && /^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
+</body>
+</html>
