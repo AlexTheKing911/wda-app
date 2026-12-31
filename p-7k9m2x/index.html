@@ -251,6 +251,157 @@ html, body {
   border-color: #fde047;
 }
 
+/* Mini-Map Overlay */
+.minimap-wrap {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  background: rgba(15, 23, 42, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  border-radius: 16px;
+  padding: 7px;
+  z-index: 22;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+#miniMapCanvas {
+  display: block;
+  width: 220px;
+  height: 148px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.minimap-hint {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #bae6fd;
+  text-align: center;
+}
+
+/* Modal Navigation Tabs, Flashcards & Spelling Forge */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  flex: 1 1 110px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+.module-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.module-card {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+.flashcard-tile {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 9px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s, background 0.12s;
+}
+.flashcard-tile:hover {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+.spell-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+.spell-char {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 900;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.spell-char.blank {
+  min-width: 36px;
+  border: 2.5px dashed #d97706;
+  background: #fffbeb;
+  color: #b45309;
+  cursor: pointer;
+}
+.spell-char.filled {
+  border: 2px solid #0284c7;
+  background: #e0f2fe;
+  color: #0369a1;
+  cursor: pointer;
+}
+.letter-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.letter-tile {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid #4f46e5;
+  background: #ffffff;
+  color: #3730a3;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #c7d2fe;
+}
+.letter-tile.used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.spell-space {
+  width: 12px;
+}
+
 /* Alert Banner (Blackout / Clues) */
 .alert-banner {
   position: absolute;
@@ -697,6 +848,18 @@ html, body {
     max-width: 92%;
     text-align: center;
   }
+  .minimap-wrap {
+    top: calc(164px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+  }
+  #miniMapCanvas {
+    width: 176px;
+    height: 118px;
+  }
+  .module-list,
+  .flashcard-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 430px) {
   .rhythm-pad {
@@ -756,6 +919,14 @@ html, body {
     padding: 4px 10px;
     font-size: 12px;
   }
+  .minimap-wrap {
+    top: calc(112px + env(safe-area-inset-top, 0px));
+  }
+}
+@media (max-width: 1040px) and (min-width: 641px) and (min-height: 501px) {
+  .minimap-wrap {
+    top: calc(106px + env(safe-area-inset-top, 0px));
+  }
 }
 @media (max-height: 500px) {
   .joystick-zone {
@@ -784,6 +955,13 @@ html, body {
   .stat-pill {
     padding: 4px 10px;
     font-size: 11.5px;
+  }
+  .minimap-wrap {
+    top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+  #miniMapCanvas {
+    width: 170px;
+    height: 114px;
   }
 }
 .suspect-card {
@@ -957,12 +1135,19 @@ html, body {
       </div>
 
       <div class="hud-actions">
-        <button type="button" class="hud-btn primary" data-action="open-vocab">📚 词库/导入</button>
+        <button id="mapBtn" type="button" class="hud-btn" data-action="toggle-map">🗺️ 地图</button>
+        <button type="button" class="hud-btn primary" data-action="open-vocab">📚 词库/进度</button>
         <button type="button" class="hud-btn shop" data-action="open-shop">🎁 奖品小卖部</button>
         <button id="bgmBtn" type="button" class="hud-btn" data-action="toggle-bgm">🎵 音乐关</button>
         <button id="muteBtn" type="button" class="hud-btn" data-action="toggle-mute">🔊 音效开</button>
         <button type="button" class="hud-btn" data-action="back-lobby">🏠 大厅</button>
       </div>
+    </div>
+
+    <!-- Toggleable Campus Mini-Map -->
+    <div id="miniMapWrap" class="minimap-wrap hidden">
+      <canvas id="miniMapCanvas" width="220" height="148"></canvas>
+      <div class="minimap-hint">点击地图房间自动前往 · M 键开关</div>
     </div>
 
     <!-- Sabotage Blackout Warning Banner -->
@@ -1009,7 +1194,8 @@ html, body {
         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px;">
           <span id="lobbyCoins" class="stat-pill gold">🪙 120 金币</span>
           <span id="lobbyRank" class="stat-pill" style="border-color:#a855f7;">🥉 青铜见习生 Lv.1</span>
-          <span id="lobbyMastered" class="stat-pill" style="border-color:#38bdf8;">📚 当前词库 280 词</span>
+          <span id="lobbyStreak" class="stat-pill" style="border-color:#f97316;">🔥 今日 0/12 词 · 0天连胜</span>
+          <span id="lobbyMastered" class="stat-pill" style="border-color:#38bdf8;">📚 当前词库 297 词</span>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px;">
@@ -1017,7 +1203,7 @@ html, body {
             🚀 立即开始闯关抓内鬼！
           </button>
           <button type="button" class="hud-btn primary" style="padding:12px 18px;font-size:14px;" data-action="open-vocab">
-            📚 切换 G2–G5 年级词库 / 导入课本词表
+            📚 词库进度 / 卡片 / 导入
           </button>
           <button type="button" class="hud-btn shop" style="padding:12px 18px;font-size:14px;" data-action="open-shop">
             🎁 现实奖品小卖部 (家长锁)
@@ -1833,6 +2019,25 @@ window.drawCampusMap = function (ctx, state, now) {
     ctx.restore();
   }
 
+  // 3b. Fading Footprints on hallway & room floors
+  if (state.footprints && state.footprints.length > 0) {
+    ctx.save();
+    for (const fp of state.footprints) {
+      const alpha = Math.max(0, Math.min(0.45, fp.life / (fp.maxLife || 4.5)));
+      ctx.save();
+      ctx.translate(fp.x, fp.y);
+      ctx.rotate(fp.ang || 0);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = fp.urgent ? "#ef4444" : "#475569";
+      ctx.beginPath();
+      ctx.ellipse(-3, -4, 3.2, 1.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(3, 4, 3.2, 1.9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   // 4. Architectural 2.5D Walls with warm bevels & shadows
   for (const w of state.walls) {
     ctx.fillStyle = "rgba(15, 23, 42, 0.24)";
@@ -2194,6 +2399,117 @@ window.drawChibiOnCanvas = function (ctx, actor, now, isPlayer) {
   drawPillLabel(ctx, actor.x, actor.y - 36, label, tagBg, tagFg, 11);
 };
 
+// Foreground Particle Bursts & Shockwaves
+window.drawCanvasEffects = function (ctx, state) {
+  if (!state.particles || state.particles.length === 0) return;
+  ctx.save();
+  for (const p of state.particles) {
+    const a = Math.max(0, Math.min(1, p.life / (p.maxLife || 0.7)));
+    ctx.globalAlpha = a;
+    if (p.ring) {
+      const rad = p.size + (1 - a) * 48;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = p.color || "#38bdf8";
+      ctx.lineWidth = 3 * a + 1;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = p.color || "#fde047";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (0.4 + 0.6 * a), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+};
+
+// Toggleable Campus Mini-Map Renderer (no impostor leaks!)
+window.drawMiniMap = function (miniCanvas, state, now) {
+  if (!miniCanvas) return;
+  const mctx = miniCanvas.getContext("2d");
+  if (!mctx) return;
+  const cw = miniCanvas.width;
+  const ch = miniCanvas.height;
+  const sx = cw / window.WORLD.W;
+  const sy = ch / window.WORLD.H;
+
+  mctx.clearRect(0, 0, cw, ch);
+  mctx.fillStyle = "#0f172a";
+  mctx.fillRect(0, 0, cw, ch);
+
+  // Central promenade & rotunda
+  mctx.fillStyle = "#1e293b";
+  mctx.fillRect(50 * sx, 470 * sy, 2100 * sx, 540 * sy);
+  mctx.beginPath();
+  mctx.arc(1100 * sx, 740 * sy, 210 * sx, 0, Math.PI * 2);
+  mctx.fillStyle = "#334155";
+  mctx.fill();
+  mctx.beginPath();
+  mctx.arc(1100 * sx, 740 * sy, 70 * sx, 0, Math.PI * 2);
+  mctx.fillStyle = "#ef4444";
+  mctx.fill();
+
+  for (const r of window.ROOMS) {
+    const isTask = state.assignedTasks && state.assignedTasks.some(t => t.roomId === r.id && !t.done);
+    const isPowerUrgent = state.blackout && r.id === "power";
+    mctx.fillStyle = isPowerUrgent ? "rgba(239, 68, 68, 0.45)" : (isTask ? "rgba(250, 204, 21, 0.25)" : "rgba(51, 65, 85, 0.85)");
+    mctx.strokeStyle = isPowerUrgent ? "#f87171" : (isTask ? "#facc15" : r.accent);
+    mctx.lineWidth = isTask || isPowerUrgent ? 2 : 1.2;
+    mctx.fillRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy);
+    mctx.strokeRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy);
+
+    mctx.fillStyle = "#e2e8f0";
+    mctx.font = "bold 8px sans-serif";
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    mctx.fillText(r.en, (r.x + r.w / 2) * sx, (r.y + r.h / 2) * sy - (isTask || isPowerUrgent ? 5 : 0));
+
+    if (isPowerUrgent) {
+      mctx.fillStyle = "#fecaca";
+      mctx.fillText("⚡", (r.x + r.w / 2) * sx, (r.y + r.h / 2) * sy + 7);
+    } else if (isTask) {
+      mctx.fillStyle = "#fde047";
+      mctx.fillText("★", (r.x + r.w / 2) * sx, (r.y + r.h / 2) * sy + 7);
+    }
+  }
+
+  // Unreported clues
+  if (state.droppedClues) {
+    for (const c of state.droppedClues) {
+      if (c.reported) continue;
+      mctx.fillStyle = "#f43f5e";
+      mctx.beginPath();
+      mctx.arc(c.x * sx, c.y * sy, 4, 0, Math.PI * 2);
+      mctx.fill();
+    }
+  }
+
+  // Only reveal classmates when Police Night-Vision Radar is active
+  if (state.radarTimer > 0 && state.actors) {
+    for (let i = 1; i < state.actors.length; i++) {
+      const a = state.actors[i];
+      if (a.eliminated) continue;
+      mctx.fillStyle = a.stunned ? "#fca5a5" : "#38bdf8";
+      mctx.beginPath();
+      mctx.arc(a.x * sx, a.y * sy, 2.8, 0, Math.PI * 2);
+      mctx.fill();
+    }
+  }
+
+  // Player dot
+  const p = state.actors && state.actors[0];
+  if (p) {
+    const pulse = 3.8 + Math.sin(now * 0.01) * 0.8;
+    mctx.fillStyle = "#facc15";
+    mctx.strokeStyle = "#ffffff";
+    mctx.lineWidth = 1.5;
+    mctx.beginPath();
+    mctx.arc(p.x * sx, p.y * sy, pulse, 0, Math.PI * 2);
+    mctx.fill();
+    mctx.stroke();
+  }
+};
+
 
 // ===== audio_and_shop.js =====
 // Sound Engine (Dual Pronunciation 2x UK/US + Web Audio SFX/BGM), Persistent Progress, Parent-Locked Reward Shop & 3s Word Importer
@@ -2431,17 +2747,47 @@ window.SoundFX = (function () {
     if (btn) btn.textContent = bgmOn ? "🎵 音乐开" : "🎵 音乐关";
   }
 
+  function getVoiceReport() {
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+      return { ok: true, mode: "android", label: "✅ 已连接安卓原生离线英语语音引擎 (TextToSpeech)" };
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      const accent = (window.StorageManager?.data?.accent === "US") ? "en-US" : "en-GB";
+      const enVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const exact = enVoices.find(v => v.lang.replace("_", "-").toLowerCase().startsWith(accent.toLowerCase()));
+      if (exact) {
+        return { ok: true, mode: "local", label: `✅ 已检测到本机英语发音库：${exact.name} (${exact.lang})` };
+      }
+      if (enVoices.length > 0) {
+        return { ok: true, mode: "local", label: `✅ 已检测到本机英语语音：${enVoices[0].name} (${enVoices[0].lang})` };
+      }
+      return {
+        ok: false,
+        mode: "online-fallback",
+        label: "⚠️ 暂未检测到离线英语语音包（联网时将自动走词典发音；若需离线发声，可在 iPad「设置 → 辅助功能 → 朗读内容 → 声音 → 英语」下载离线语音）。"
+      };
+    }
+    return { ok: false, mode: "online-fallback", label: "⚠️ 当前环境不支持系统朗读，联网时将走词典音频。" };
+  }
+
   if ("speechSynthesis" in window) {
     refreshVoices();
     try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (_) {}
   }
 
-  return { play, speakWord, toggleMute, toggleBGM };
+  return { play, speakWord, toggleMute, toggleBGM, getVoiceReport };
 })();
 
 // ==================== STORAGE, VOCAB FILTERING (G2-G5), PARENT REWARD SHOP & 3s IMPORTER ====================
 window.StorageManager = (function () {
   const KEY = "gz_primary_english_detective_v2";
+
+  const DIFFICULTY_PRESETS = {
+    RELAXED: { label: "🐣 休闲护航 (格挡6.2秒 · 狼人较慢)", parrySeconds: 6.2, chaseMul: 0.88, coinMul: 1.0 },
+    STANDARD: { label: "🕵️‍♀️ 标准侦探 (格挡4.8秒 · 推荐)", parrySeconds: 4.8, chaseMul: 1.0, coinMul: 1.0 },
+    CHALLENGE: { label: "⚡ 学霸挑战 (格挡3.4秒 · +20%金币)", parrySeconds: 3.4, chaseMul: 1.12, coinMul: 1.2 }
+  };
 
   const defaultData = {
     coins: 120,
@@ -2449,12 +2795,15 @@ window.StorageManager = (function () {
     selectedHeroId: "miku",
     vocabFilter: "ALL_G2_G5", // Cumulative G2-G5 default!
     accent: "GB", // British English default matching Guangzhou textbooks & SCA standard
+    difficulty: "STANDARD",
     parrySeconds: 4.8,
     clueMode: "BILINGUAL",
     masteredWords: {},
     mistakeWords: {},
     customWords: [],
-    parentPin: "", // optional parent PIN alongside math lock
+    dailyStats: { date: "", words: [], streak: 0 },
+    parentPin: "", // optional parent PIN alongside recovery phrase
+    parentRecovery: "",
     rewards: [
       { id: "r1", icon: "🍦", name: "兑换一根冰淇淋 / 美味小零食", cost: 350 },
       { id: "r2", icon: "🎬", name: "周末看一场喜欢的动漫电影", cost: 800 },
@@ -2465,16 +2814,65 @@ window.StorageManager = (function () {
   };
 
   let data = load();
+  let _vocabTab = "settings";
+  let _cardFilter = "ALL";
+  let _showPinReset = false;
+
+  function dateKeyOffset(daysOffset = 0) {
+    const d = new Date(Date.now() + daysOffset * 86400000);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
 
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return Object.assign({}, defaultData, parsed);
+        const merged = Object.assign({}, defaultData, parsed);
+        merged.dailyStats = Object.assign({ date: "", words: [], streak: 0 }, parsed.dailyStats || {});
+        if (!Array.isArray(merged.dailyStats.words)) merged.dailyStats.words = [];
+        if (!DIFFICULTY_PRESETS[merged.difficulty]) merged.difficulty = "STANDARD";
+        merged.parrySeconds = DIFFICULTY_PRESETS[merged.difficulty].parrySeconds;
+        return merged;
       }
     } catch (_) {}
     return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function getDifficultySpec() {
+    return DIFFICULTY_PRESETS[data.difficulty] || DIFFICULTY_PRESETS.STANDARD;
+  }
+
+  function getDailyProgress() {
+    const today = dateKeyOffset(0);
+    const yesterday = dateKeyOffset(-1);
+    const ds = data.dailyStats || { date: "", words: [], streak: 0 };
+    if (ds.date === today) {
+      return { count: ds.words.length, goal: 12, streak: Math.max(1, ds.streak || 1) };
+    }
+    if (ds.date === yesterday && ds.words.length > 0) {
+      return { count: 0, goal: 12, streak: ds.streak || 1 };
+    }
+    return { count: 0, goal: 12, streak: 0 };
+  }
+
+  function bumpDailyWord(w) {
+    const today = dateKeyOffset(0);
+    const yesterday = dateKeyOffset(-1);
+    if (!data.dailyStats || typeof data.dailyStats !== "object") {
+      data.dailyStats = { date: today, words: [], streak: 1 };
+    }
+    if (data.dailyStats.date !== today) {
+      const keptStreak = (data.dailyStats.date === yesterday && (data.dailyStats.words || []).length > 0)
+        ? (data.dailyStats.streak || 1) + 1
+        : 1;
+      data.dailyStats = { date: today, words: [], streak: keptStreak };
+    }
+    const key = w.toLowerCase();
+    if (!data.dailyStats.words.includes(key)) {
+      data.dailyStats.words.push(key);
+    }
+    if (!data.dailyStats.streak) data.dailyStats.streak = 1;
   }
 
   function save() {
@@ -2510,6 +2908,7 @@ window.StorageManager = (function () {
     const k = wordObj.w;
     if (isCorrect) {
       data.masteredWords[k] = (data.masteredWords[k] || 0) + 1;
+      bumpDailyWord(k);
       if (data.mistakeWords[k]) {
         data.mistakeWords[k] = Math.max(0, data.mistakeWords[k] - 1);
         if (data.mistakeWords[k] === 0) delete data.mistakeWords[k];
@@ -2526,37 +2925,32 @@ window.StorageManager = (function () {
     return [...custom, ...base];
   }
 
-  function getActiveVocab() {
+  function filterByKey(all, f) {
+    if (f === "ALL_G2_G5") return all;
+    if (f === "G2_G3") return all.filter(v => v.mod && (v.mod.startsWith("G2") || v.mod.startsWith("G3")));
+    if (f === "G4") return all.filter(v => v.mod && v.mod.startsWith("G4"));
+    if (f === "G5_ALL") return all.filter(v => v.mod && (v.mod.startsWith("5A") || v.mod.startsWith("5B") || v.mod.startsWith("CAM")));
+    if (f === "5A") return all.filter(v => v.mod && v.mod.startsWith("5A"));
+    if (f === "5B") return all.filter(v => v.mod && v.mod.startsWith("5B"));
+    if (f === "CAM") return all.filter(v => v.mod && v.mod.startsWith("CAM"));
+    if (f === "CUSTOM") return data.customWords || [];
+    if (f === "MISTAKE") return all.filter(v => data.mistakeWords[v.w] > 0);
+    return all.filter(v => v.mod === f);
+  }
+
+  // Always preserve MISTAKE / CUSTOM target priority even when fewer than 8 words exist!
+  function getTargetVocab() {
     const all = getAllWords();
     const f = data.vocabFilter || "ALL_G2_G5";
-    let filtered = all;
-
-    if (f === "ALL_G2_G5") {
-      filtered = all;
-    } else if (f === "G2_G3") {
-      filtered = all.filter(v => v.mod && (v.mod.startsWith("G2") || v.mod.startsWith("G3")));
-    } else if (f === "G4") {
-      filtered = all.filter(v => v.mod && v.mod.startsWith("G4"));
-    } else if (f === "G5_ALL") {
-      filtered = all.filter(v => v.mod && (v.mod.startsWith("5A") || v.mod.startsWith("5B") || v.mod.startsWith("CAM")));
-    } else if (f === "5A") {
-      filtered = all.filter(v => v.mod && v.mod.startsWith("5A"));
-    } else if (f === "5B") {
-      filtered = all.filter(v => v.mod && v.mod.startsWith("5B"));
-    } else if (f === "CAM") {
-      filtered = all.filter(v => v.mod && v.mod.startsWith("CAM"));
-    } else if (f === "CUSTOM") {
-      filtered = data.customWords || [];
-    } else if (f === "MISTAKE") {
-      filtered = all.filter(v => data.mistakeWords[v.w] > 0);
-    } else {
-      filtered = all.filter(v => v.mod === f);
-    }
-
-    if (filtered.length < 8) {
-      return all;
-    }
+    const filtered = filterByKey(all, f);
+    if (filtered.length === 0) return all;
     return filtered;
+  }
+
+  function getDistractorPool() {
+    const all = getAllWords();
+    const filtered = filterByKey(all, data.vocabFilter || "ALL_G2_G5");
+    return filtered.length >= 8 ? filtered : all;
   }
 
   // Automatic English Syllable Splitter & Smart Room Classifier for Custom Word Import!
@@ -2667,12 +3061,15 @@ window.StorageManager = (function () {
         <input id="parentPinNew" type="password" inputmode="numeric" maxlength="4" placeholder="输入 4 位数字新密码"
           style="width:100%;padding:12px;font-size:20px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
         <input id="parentPinConfirm" type="password" inputmode="numeric" maxlength="4" placeholder="再次输入 4 位数字确认"
-          style="width:100%;padding:12px;font-size:20px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:12px;" />
+          style="width:100%;padding:12px;font-size:20px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
+        <input id="parentRecoveryNew" type="text" maxlength="24" placeholder="可选：密保暗号（如妈妈手机尾号，忘记密码时重置用）"
+          style="width:100%;padding:10px 12px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid #cbd5e1;margin-bottom:12px;" />
         <button type="button" class="choice-btn correct" data-action="check-lock">✅ 保存密码并进入编辑模式</button>
       `);
       return;
     }
 
+    _showPinReset = false;
     window.GameEngine.openModal(`
       <div class="modal-header">
         <div class="modal-title">🔒 家长密码锁（防误改奖品与金币）</div>
@@ -2684,7 +3081,56 @@ window.StorageManager = (function () {
       <input id="parentPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
         style="width:100%;padding:14px;font-size:24px;letter-spacing:10px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:12px;" />
       <button type="button" class="choice-btn correct" data-action="check-lock">🔓 解锁家长编辑模式</button>
+      <div style="text-align:center;margin-top:10px;">
+        <button type="button" class="close-btn" data-action="prompt-pin-reset">忘记密码？点此重置</button>
+      </div>
     `);
+  }
+
+  function _promptPinReset() {
+    const hasRec = Boolean(data.parentRecovery && String(data.parentRecovery).trim().length > 0);
+    window.GameEngine.openModal(`
+      <div class="modal-header">
+        <div class="modal-title">🛠️ 重置家长秘密密码</div>
+        <button type="button" class="close-btn" data-action="prompt-lock">返回</button>
+      </div>
+      <div style="font-size:13.5px;color:#475569;margin-bottom:12px;">
+        ${hasRec
+          ? "请输入您之前设置的<b>家长密保暗号</b>，验证后即可重设 4 位新密码："
+          : "您此前未设置密保暗号，请先完成家长验证（计算 <b>37 × 19 + 14</b>）并顺便设置密保暗号："}
+      </div>
+      <input id="pinResetVerify" type="text" placeholder="${hasRec ? "输入密保暗号" : "输入计算结果"}"
+        style="width:100%;padding:11px 12px;font-size:16px;font-weight:800;border-radius:12px;border:2px solid #cbd5e1;margin-bottom:10px;" />
+      <input id="pinResetNew" type="password" inputmode="numeric" maxlength="4" placeholder="设置新的 4 位数字密码"
+        style="width:100%;padding:11px 12px;font-size:18px;letter-spacing:6px;font-weight:900;border-radius:12px;border:2px solid #cbd5e1;text-align:center;margin-bottom:10px;" />
+      <input id="pinResetRecNew" type="text" maxlength="24" placeholder="设置新密保暗号（建议填写，方便日后找回）"
+        style="width:100%;padding:11px 12px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid #cbd5e1;margin-bottom:12px;" />
+      <button type="button" class="choice-btn correct" data-action="confirm-pin-reset">✅ 验证并重设家长密码</button>
+    `);
+  }
+
+  function _confirmPinReset() {
+    const hasRec = Boolean(data.parentRecovery && String(data.parentRecovery).trim().length > 0);
+    const v = (document.getElementById("pinResetVerify")?.value || "").trim();
+    const ok = hasRec ? (v.toLowerCase() === String(data.parentRecovery).trim().toLowerCase()) : (v === "717");
+    if (!ok) {
+      window.SoundFX.play("wrong");
+      window.GameEngine.showToast(hasRec ? "❌ 密保暗号不匹配哦！" : "❌ 家长验证答案不对哦！");
+      return;
+    }
+    const newPin = (document.getElementById("pinResetNew")?.value || "").trim();
+    if (!/^\d{4}$/.test(newPin)) {
+      window.SoundFX.play("wrong");
+      window.GameEngine.showToast("⚠️ 新密码必须是正好 4 位数字！");
+      return;
+    }
+    const rec = (document.getElementById("pinResetRecNew")?.value || "").trim();
+    data.parentPin = newPin;
+    if (rec) data.parentRecovery = rec;
+    save();
+    window.SoundFX.play("correct");
+    window.GameEngine.showToast("🔐 家长密码已重置成功！");
+    openShopModal(true);
   }
 
   function _checkParentLock() {
@@ -2692,6 +3138,7 @@ window.StorageManager = (function () {
     if (!hasPin) {
       const p1 = (document.getElementById("parentPinNew")?.value || "").trim();
       const p2 = (document.getElementById("parentPinConfirm")?.value || "").trim();
+      const rec = (document.getElementById("parentRecoveryNew")?.value || "").trim();
       if (!/^\d{4}$/.test(p1)) {
         window.SoundFX.play("wrong");
         window.GameEngine.showToast("⚠️ 请输入正好 4 位数字作为家长密码！");
@@ -2703,6 +3150,7 @@ window.StorageManager = (function () {
         return;
       }
       data.parentPin = p1;
+      data.parentRecovery = rec;
       save();
       window.SoundFX.play("correct");
       window.GameEngine.showToast("🔐 家长密码设置成功！");
@@ -2764,11 +3212,48 @@ window.StorageManager = (function () {
     window.GameEngine.showToast(`🎊 兑换成功！快把兑换券给爸爸看，领取「${r.name}」！`, 4500);
   }
 
-  // ==================== 3-SECOND CUSTOM WORD IMPORTER & MISTAKE NOTEBOOK ====================
-  function openVocabModal() {
-    const totalAll = getAllWords().length;
+  // ==================== 3-TAB VOCAB HUB, PROGRESS, FLASHCARDS & BACKUP SYNC ====================
+  function encodeUtf8B64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function decodeUtf8B64(b64) {
+    const bin = atob(b64.trim());
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function getModuleSummary() {
+    const all = getAllWords();
+    const groups = [
+      { key: "G2_G3", label: "G2–G3 基础词", test: v => v.mod && (v.mod.startsWith("G2") || v.mod.startsWith("G3")) },
+      { key: "G4", label: "G4 四年级核心", test: v => v.mod && v.mod.startsWith("G4") },
+      { key: "5A", label: "5A 五年级上册", test: v => v.mod && v.mod.startsWith("5A") },
+      { key: "5B", label: "5B 五年级下册", test: v => v.mod && v.mod.startsWith("5B") },
+      { key: "CAM", label: "剑桥 Flyers/KET", test: v => v.mod && v.mod.startsWith("CAM") },
+      { key: "CUSTOM", label: "自定义听写词", test: v => v.mod === "CUSTOM" }
+    ];
+    return groups.map(g => {
+      const list = all.filter(g.test);
+      const done = list.filter(v => (data.masteredWords[v.w] || 0) > 0).length;
+      return { key: g.key, label: g.label, total: list.length, done };
+    });
+  }
+
+  function openVocabModal(forceTab, forceCardFilter) {
+    if (forceTab) _vocabTab = forceTab;
+    if (forceCardFilter) _cardFilter = forceCardFilter;
+
+    const allWords = getAllWords();
+    const totalAll = allWords.length;
     const masteredCount = Object.keys(data.masteredWords).length;
-    const mistakeList = getAllWords().filter(v => data.mistakeWords[v.w] > 0);
+    const mistakeList = allWords.filter(v => data.mistakeWords[v.w] > 0);
+    const daily = getDailyProgress();
+    const dailyPct = Math.min(100, Math.round((daily.count / daily.goal) * 100));
 
     const filterOptions = [
       { v: "ALL_G2_G5", label: `🌟 二至五年级全学段综合词库 (${totalAll} 词 · 螺旋闯关推荐)` },
@@ -2778,71 +3263,167 @@ window.StorageManager = (function () {
       { v: "5A", label: "📘 广州教科版 · 五年级上册 (Modules 1–6)" },
       { v: "5B", label: "📗 广州教科版 · 五年级下册 (Modules 1–6)" },
       { v: "CAM", label: "🌍 剑桥国际小学进阶 (Cambridge Flyers / KET)" },
-      { v: "MISTAKE", label: `📕 错词特训营 (当前待消灭错词 ${mistakeList.length} 个)` },
+      { v: "MISTAKE", label: `📕 错词特训营 (${mistakeList.length > 0 ? `${mistakeList.length} 词优先抽题` : "当前0错词"})` },
       { v: "CUSTOM", label: `✨ 我的自定义导入词表 (${data.customWords.length} 词)` }
     ];
 
-    window.GameEngine.openModal(`
-      <div class="modal-header">
-        <div class="modal-title" style="color:#4f46e5;">📚 广州小学 G2–G5 词库选择 & 3秒导入词表</div>
-        <button type="button" class="close-btn" data-action="close-modal">完成</button>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <span class="stat-pill" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;">🧠 累计已掌握 ${masteredCount} 词</span>
-        <span class="stat-pill" style="background:#fef2f2;color:#991b1b;border-color:#fecaca;">📕 待复习错词 ${mistakeList.length} 词</span>
-      </div>
+    const vReport = window.SoundFX.getVoiceReport();
+    let tabBody = "";
 
-      <label style="font-size:13px;font-weight:900;color:#334155;display:block;margin-bottom:6px;">🎯 当前出题词库范围：</label>
-      <select id="vocabFilterSel" data-change="update-settings"
-        style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #6366f1;font-size:16px;font-weight:800;margin-bottom:12px;">
-        ${filterOptions.map(o => `<option value="${o.v}" ${data.vocabFilter === o.v ? "selected" : ""}>${o.label}</option>`).join("")}
-      </select>
+    if (_vocabTab === "settings") {
+      tabBody = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="stat-pill" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;">🧠 累计已掌握 ${masteredCount} 词</span>
+          <span class="stat-pill" style="background:#fef2f2;color:#991b1b;border-color:#fecaca;">📕 待复习错词 ${mistakeList.length} 词</span>
+          <span class="stat-pill" style="background:#fff7ed;color:#9a3412;border-color:#fdba74;">🔥 今日 ${daily.count}/${daily.goal} 词 · ${daily.streak}天连胜</span>
+        </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
-        <div>
-          <label style="font-size:12.5px;font-weight:800;color:#475569;">🔊 英语发音口音：</label>
-          <select id="accentSel" data-change="update-settings"
-            style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
-            <option value="GB" ${data.accent === "GB" ? "selected" : ""}>🇬🇧 英式发音 (British)</option>
-            <option value="US" ${data.accent === "US" ? "selected" : ""}>🇺🇸 美式发音 (American)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:12.5px;font-weight:800;color:#475569;">🕵️‍♀️ 开会线索难度：</label>
-          <select id="clueModeSel" data-change="update-settings"
-            style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
-            <option value="BILINGUAL" ${data.clueMode === "BILINGUAL" ? "selected" : ""}>中英双语侦探线索 (标准)</option>
-            <option value="ENGLISH_PRO" ${data.clueMode === "ENGLISH_PRO" ? "selected" : ""}>全英文句子推理 (学霸挑战)</option>
-          </select>
-        </div>
-      </div>
+        <label style="font-size:13px;font-weight:900;color:#334155;display:block;margin-bottom:6px;">🎯 当前出题词库范围：</label>
+        <select id="vocabFilterSel" data-change="update-settings"
+          style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid #6366f1;font-size:16px;font-weight:800;margin-bottom:12px;">
+          ${filterOptions.map(o => `<option value="${o.v}" ${data.vocabFilter === o.v ? "selected" : ""}>${o.label}</option>`).join("")}
+        </select>
 
-      <div style="background:#f8fafc;border:2px dashed #94a3b8;border-radius:16px;padding:12px;">
-        <div style="font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:4px;">⚡ 3秒导入老师听写词表 / 课本单元词（直接粘贴）</div>
-        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">
-          每行一个词（格式：<code>英文 中文</code> 或 JSON），系统自动拆分音节并分配进 8 大房间！
-        </div>
-        <textarea id="importText" rows="4" placeholder="例如：&#10;badminton 羽毛球&#10;dictionary 字典&#10;delicious 美味的"
-          style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:16px;margin-bottom:8px;"></textarea>
-        <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
-          <button type="button" class="hud-btn primary" data-action="import-words">📥 一键导入并启用</button>
-          ${data.customWords.length > 0 ? `<button type="button" class="close-btn" data-action="clear-custom">清空自定义 (${data.customWords.length})</button>` : ""}
-        </div>
-      </div>
-
-      ${mistakeList.length > 0 ? `
-        <div style="margin-top:12px;">
-          <div style="font-size:13px;font-weight:900;color:#dc2626;margin-bottom:6px;">📕 错词本（点击任意单词连读2遍复习）：</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            ${mistakeList.slice(0, 24).map(m => `
-              <span class="clue-eng" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;"
-                data-action="speak-word" data-word="${escAttr(m.w)}" data-times="2">
-                ${escAttr(m.w)} (${escAttr(m.zh)}) 🔊
-              </span>
-            `).join("")}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div>
+            <label style="font-size:12.5px;font-weight:800;color:#475569;">🔊 英语发音口音：</label>
+            <select id="accentSel" data-change="update-settings"
+              style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
+              <option value="GB" ${data.accent === "GB" ? "selected" : ""}>🇬🇧 英式发音 (British)</option>
+              <option value="US" ${data.accent === "US" ? "selected" : ""}>🇺🇸 美式发音 (American)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12.5px;font-weight:800;color:#475569;">🕵️‍♀️ 开会线索难度：</label>
+            <select id="clueModeSel" data-change="update-settings"
+              style="width:100%;padding:8px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;margin-top:4px;">
+              <option value="BILINGUAL" ${data.clueMode === "BILINGUAL" ? "selected" : ""}>中英双语侦探线索</option>
+              <option value="ENGLISH_PRO" ${data.clueMode === "ENGLISH_PRO" ? "selected" : ""}>全英文推理 (进阶)</option>
+            </select>
           </div>
         </div>
-      ` : ""}
+
+        <label style="font-size:12.5px;font-weight:800;color:#475569;display:block;margin-bottom:4px;">⚡ 闯关节奏与格挡难度：</label>
+        <select id="diffSel" data-change="update-settings"
+          style="width:100%;padding:8px 10px;font-size:16px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:800;margin-bottom:12px;">
+          ${Object.keys(DIFFICULTY_PRESETS).map(k => `<option value="${k}" ${data.difficulty === k ? "selected" : ""}>${DIFFICULTY_PRESETS[k].label}</option>`).join("")}
+        </select>
+
+        <div style="background:${vReport.ok ? "#f0fdf4" : "#fffbeb"};border:1.5px solid ${vReport.ok ? "#86efac" : "#fde047"};border-radius:14px;padding:10px 12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;font-weight:800;color:#1e293b;">🎙️ iPad / 本机语音自检</span>
+            <button type="button" class="hud-btn primary" style="padding:6px 12px;font-size:12.5px;" data-action="test-voice">🔊 测试朗读示例词</button>
+          </div>
+          <div style="font-size:12px;color:#475569;margin-top:6px;line-height:1.5;">${escAttr(vReport.label)}</div>
+        </div>
+      `;
+    } else if (_vocabTab === "progress") {
+      const mods = getModuleSummary();
+      const targetList = getTargetVocab();
+      let cardList = targetList;
+      if (_cardFilter === "UNMASTERED") {
+        cardList = targetList.filter(v => !data.masteredWords[v.w]);
+      } else if (_cardFilter === "MISTAKE") {
+        cardList = allWords.filter(v => data.mistakeWords[v.w] > 0);
+      }
+
+      tabBody = `
+        <div style="background:linear-gradient(135deg,#fff7ed,#fefce8);border:1.5px solid #fdba74;border-radius:14px;padding:10px 12px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;color:#9a3412;margin-bottom:6px;">
+            <span>🔥 今日打卡目标：${daily.count} / ${daily.goal} 个单词</span>
+            <span>连续 ${daily.streak} 天</span>
+          </div>
+          <div class="progress-track" style="height:9px;background:#fed7aa;margin-bottom:0;">
+            <div class="progress-fill" style="width:${dailyPct}%;background:linear-gradient(90deg,#f97316,#eab308);"></div>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:900;color:#334155;margin-bottom:6px;">📊 各年级与单元掌握进度（点击卡片快速切换该词库）：</div>
+        <div class="module-list">
+          ${mods.map(m => {
+            const pct = m.total > 0 ? Math.round((m.done / m.total) * 100) : 0;
+            const active = data.vocabFilter === m.key;
+            return `
+              <div class="module-card" style="cursor:pointer;border-color:${active ? "#6366f1" : "#e2e8f0"};background:${active ? "#eef2ff" : "#f8fafc"};"
+                data-action="quick-pack" data-pack="${escAttr(m.key)}">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#1e293b;">
+                  <span>${escAttr(m.label)}</span>
+                  <span style="color:#4f46e5;">${m.done}/${m.total}</span>
+                </div>
+                <div class="progress-track" style="height:6px;background:#e2e8f0;margin:5px 0 0;">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:900;color:#334155;">🃏 战前单词卡片预习（点一下连读2遍 · 共 ${cardList.length} 词）</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="close-btn" style="${_cardFilter === "ALL" ? "background:#4f46e5;color:#fff;border-color:#4f46e5;" : ""}" data-action="card-filter" data-filter="ALL">全部</button>
+            <button type="button" class="close-btn" style="${_cardFilter === "UNMASTERED" ? "background:#4f46e5;color:#fff;border-color:#4f46e5;" : ""}" data-action="card-filter" data-filter="UNMASTERED">未掌握</button>
+            <button type="button" class="close-btn" style="${_cardFilter === "MISTAKE" ? "background:#dc2626;color:#fff;border-color:#dc2626;" : ""}" data-action="card-filter" data-filter="MISTAKE">错词(${mistakeList.length})</button>
+          </div>
+        </div>
+        <div class="flashcard-grid">
+          ${cardList.length === 0
+            ? `<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:18px;font-size:13px;">太棒啦！当前筛选范围内暂时没有待消灭的生词！</div>`
+            : cardList.slice(0, 48).map(w => `
+                <button type="button" class="flashcard-tile" data-action="speak-word" data-word="${escAttr(w.w)}" data-times="2">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:15px;font-weight:900;color:#0f172a;">${escAttr(w.w)} 🔊</span>
+                    <span style="font-size:11px;font-weight:800;color:${data.mistakeWords[w.w] ? "#dc2626" : (data.masteredWords[w.w] ? "#16a34a" : "#64748b")};">
+                      ${data.mistakeWords[w.w] ? `错${data.mistakeWords[w.w]}次` : (data.masteredWords[w.w] ? "✓已练" : escAttr(w.mod || ""))}
+                    </span>
+                  </div>
+                  <div style="font-size:12.5px;font-weight:800;color:#4f46e5;margin-top:2px;">${escAttr(w.zh)} <span style="color:#94a3b8;font-weight:600;">[${(w.syl || [w.w]).join("·")}]</span></div>
+                </button>
+              `).join("")
+          }
+        </div>
+      `;
+    } else {
+      tabBody = `
+        <div style="background:#f8fafc;border:2px dashed #94a3b8;border-radius:16px;padding:12px;margin-bottom:12px;">
+          <div style="font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:4px;">⚡ 3秒导入老师听写词表 / 课本单元词（直接粘贴）</div>
+          <div style="font-size:12px;color:#64748b;margin-bottom:8px;">
+            每行一个词（格式：<code>英文 中文</code> 或 JSON），系统自动拆分音节并分配进 8 大房间！
+          </div>
+          <textarea id="importText" rows="4" placeholder="例如：&#10;badminton 羽毛球&#10;dictionary 字典&#10;delicious 美味的"
+            style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:16px;margin-bottom:8px;"></textarea>
+          <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
+            <button type="button" class="hud-btn primary" data-action="import-words">📥 一键导入并启用</button>
+            ${data.customWords.length > 0 ? `<button type="button" class="close-btn" data-action="clear-custom">清空自定义 (${data.customWords.length})</button>` : ""}
+          </div>
+        </div>
+
+        <div style="background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:16px;padding:12px;">
+          <div style="font-size:13.5px;font-weight:900;color:#0369a1;margin-bottom:4px;">🔄 iPad ↔ iPhone 进度备份与转移同步</div>
+          <div style="font-size:12px;color:#475569;margin-bottom:8px;">
+            更换设备或清理 Safari 缓存前，可点“生成同步码”复制发给微信/备忘录；在新设备上粘贴即可恢复金币、段位、奖品清单与错词记录！
+          </div>
+          <textarea id="syncCodeBox" rows="3" placeholder="点击下方按钮生成备份同步码，或把旧设备备份码粘贴到这里恢复..."
+            style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:16px;font-family:Consolas,monospace;margin-bottom:8px;"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="hud-btn" style="background:#0284c7;border-color:#38bdf8;" data-action="export-save">📤 生成同步码并复制</button>
+            <button type="button" class="close-btn" data-action="import-save">📥 粘贴同步码恢复进度</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.GameEngine.openModal(`
+      <div class="modal-header">
+        <div class="modal-title" style="color:#4f46e5;">📚 广州小学 G2–G5 词库与学习中心</div>
+        <button type="button" class="close-btn" data-action="close-modal">完成</button>
+      </div>
+      <div class="tab-bar">
+        <button type="button" class="tab-btn ${_vocabTab === "settings" ? "active" : ""}" data-action="vocab-tab" data-tab="settings">🎯 词库与难度</button>
+        <button type="button" class="tab-btn ${_vocabTab === "progress" ? "active" : ""}" data-action="vocab-tab" data-tab="progress">📊 进度与词卡</button>
+        <button type="button" class="tab-btn ${_vocabTab === "import" ? "active" : ""}" data-action="vocab-tab" data-tab="import">⚡ 导入与同步</button>
+      </div>
+      ${tabBody}
     `, false, true);
   }
 
@@ -2850,12 +3431,100 @@ window.StorageManager = (function () {
     const vf = document.getElementById("vocabFilterSel")?.value;
     const ac = document.getElementById("accentSel")?.value;
     const cm = document.getElementById("clueModeSel")?.value;
+    const df = document.getElementById("diffSel")?.value;
     if (vf) data.vocabFilter = vf;
     if (ac) data.accent = ac;
     if (cm) data.clueMode = cm;
+    if (df && DIFFICULTY_PRESETS[df]) {
+      data.difficulty = df;
+      data.parrySeconds = DIFFICULTY_PRESETS[df].parrySeconds;
+    }
     save();
     renderLobby();
-    window.GameEngine.showToast("✅ 词库与发音设置已更新！");
+    if (_vocabTab === "settings") openVocabModal("settings");
+    window.GameEngine.showToast("✅ 词库、发音与难度设置已更新！");
+  }
+
+  function _quickPack(packKey) {
+    data.vocabFilter = packKey;
+    save();
+    renderLobby();
+    openVocabModal("progress");
+    window.GameEngine.showToast(`✅ 已切换至所选词库 (${getTargetVocab().length} 词)`);
+  }
+
+  function _testVoice() {
+    window.SoundFX.speakWord("detective", 2);
+    window.GameEngine.showToast("🔊 正在朗读示例词 detective（2遍），请确认设备未静音！", 3200);
+  }
+
+  function _exportSave() {
+    const payload = {
+      v: 5,
+      coins: data.coins,
+      xp: data.xp,
+      selectedHeroId: data.selectedHeroId,
+      vocabFilter: data.vocabFilter,
+      accent: data.accent,
+      difficulty: data.difficulty,
+      clueMode: data.clueMode,
+      masteredWords: data.masteredWords,
+      mistakeWords: data.mistakeWords,
+      customWords: data.customWords,
+      dailyStats: data.dailyStats,
+      rewards: data.rewards,
+      redeemedLog: data.redeemedLog
+    };
+    const code = "WDA5:" + encodeUtf8B64(JSON.stringify(payload));
+    const box = document.getElementById("syncCodeBox");
+    if (box) {
+      box.value = code;
+      box.select?.();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    window.SoundFX.play("coin");
+    window.GameEngine.showToast("📤 备份同步码已生成（并尝试复制到剪贴板）！");
+  }
+
+  function _importSave() {
+    const raw = (document.getElementById("syncCodeBox")?.value || "").trim();
+    if (!raw) {
+      window.GameEngine.showToast("⚠️ 请先在输入框粘贴备份同步码！");
+      return;
+    }
+    try {
+      const jsonStr = raw.startsWith("WDA5:") ? decodeUtf8B64(raw.slice(5)) : raw;
+      const p = JSON.parse(jsonStr);
+      if (!p || typeof p !== "object" || typeof p.coins !== "number" || typeof p.xp !== "number") {
+        throw new Error("Invalid format");
+      }
+      data.coins = Math.max(0, Math.round(p.coins));
+      data.xp = Math.max(0, Math.round(p.xp));
+      if (typeof p.selectedHeroId === "string") data.selectedHeroId = p.selectedHeroId;
+      if (typeof p.vocabFilter === "string") data.vocabFilter = p.vocabFilter;
+      if (p.accent === "GB" || p.accent === "US") data.accent = p.accent;
+      if (DIFFICULTY_PRESETS[p.difficulty]) {
+        data.difficulty = p.difficulty;
+        data.parrySeconds = DIFFICULTY_PRESETS[p.difficulty].parrySeconds;
+      }
+      if (p.clueMode === "BILINGUAL" || p.clueMode === "ENGLISH_PRO") data.clueMode = p.clueMode;
+      if (p.masteredWords && typeof p.masteredWords === "object") data.masteredWords = p.masteredWords;
+      if (p.mistakeWords && typeof p.mistakeWords === "object") data.mistakeWords = p.mistakeWords;
+      if (Array.isArray(p.customWords)) data.customWords = p.customWords;
+      if (p.dailyStats && typeof p.dailyStats === "object") data.dailyStats = p.dailyStats;
+      if (Array.isArray(p.rewards) && p.rewards.length > 0) data.rewards = p.rewards;
+      if (Array.isArray(p.redeemedLog)) data.redeemedLog = p.redeemedLog;
+      save();
+      renderLobby();
+      openVocabModal("progress");
+      window.SoundFX.play("victory");
+      window.GameEngine.showToast("🎊 进度同步恢复成功！金币、段位和单词记录都已载入！");
+    } catch (_) {
+      window.SoundFX.play("wrong");
+      window.GameEngine.showToast("❌ 同步码格式有误，请确认完整粘贴没有遗漏字符！");
+    }
   }
 
   function _importWords() {
@@ -2909,7 +3578,7 @@ window.StorageManager = (function () {
     data.vocabFilter = "CUSTOM";
     save();
     window.SoundFX.play("victory");
-    openVocabModal();
+    openVocabModal("settings");
     renderLobby();
     window.GameEngine.showToast(`🎉 成功导入 ${added.length} 个自定义单词，并已分配进 8 大房间！`);
   }
@@ -2918,7 +3587,7 @@ window.StorageManager = (function () {
     data.customWords = [];
     data.vocabFilter = "ALL_G2_G5";
     save();
-    openVocabModal();
+    openVocabModal("import");
     renderLobby();
   }
 
@@ -2927,16 +3596,19 @@ window.StorageManager = (function () {
     const tier = getCurrentTier();
     const nextTier = window.RANK_TIERS.find(t => t.lv === tier.lv + 1);
     const masteredCount = Object.keys(data.masteredWords).length;
-    const activeCount = getActiveVocab().length;
+    const activeCount = getTargetVocab().length;
+    const daily = getDailyProgress();
 
     const elCoins = document.getElementById("lobbyCoins");
     const elRank = document.getElementById("lobbyRank");
+    const elStreak = document.getElementById("lobbyStreak");
     const elWords = document.getElementById("lobbyMastered");
     const elGrid = document.getElementById("heroGrid");
     if (!elGrid) return;
 
     if (elCoins) elCoins.textContent = `🪙 ${data.coins} 金币`;
     if (elRank) elRank.textContent = `${tier.name}${nextTier ? ` (距下一段位还需 ${nextTier.xpNeed - data.xp} XP)` : " (最高段位!)"}`;
+    if (elStreak) elStreak.textContent = `🔥 今日 ${daily.count}/${daily.goal} 词 · ${daily.streak}天连胜`;
     if (elWords) elWords.textContent = `📚 当前词库 ${activeCount} 词 · 已入脑 ${masteredCount} 词`;
 
     const playable = window.HERO_CAST.slice(0, 8);
@@ -2973,17 +3645,26 @@ window.StorageManager = (function () {
     addCoins,
     addXP,
     recordWordResult,
-    getActiveVocab,
+    getActiveVocab: getTargetVocab,
+    getTargetVocab,
+    getDistractorPool,
+    getDifficultySpec,
     openShopModal,
     openVocabModal,
     renderLobby,
     _promptParentLock,
+    _promptPinReset,
+    _confirmPinReset,
     _checkParentLock,
     _saveRewards,
     _addRewardRow,
     _delReward,
     _redeemReward,
     _updateSettings,
+    _quickPack,
+    _testVoice,
+    _exportSave,
+    _importSave,
     _importWords,
     _clearCustom,
     _pickHero
@@ -3023,6 +3704,12 @@ window.GameEngine = (function () {
     emergencyCooldown: 8,
     radarTimer: 0,
     droppedClues: [],
+    footprints: [],
+    particles: [],
+    tagCooldown: 18,
+    dangerPulseCooldown: 0,
+    dangerProximity: 0,
+    minimapOpen: false,
     roundWordsLearned: [],
     roundCoinsEarned: 0,
     impostorsCaught: 0,
@@ -3037,6 +3724,7 @@ window.GameEngine = (function () {
     joyVec: { x: 0, y: 0 },
     conveyorAnimId: null,
     parryTimerId: null,
+    gameSubTimerId: null,
     pendingTimers: []
   };
 
@@ -3073,12 +3761,13 @@ window.GameEngine = (function () {
     return a;
   }
 
-  // Pick N distinct words, preferring room-themed words when available + spaced repetition mistakes
+  // Pick N distinct words, honouring MISTAKE / CUSTOM focus packs even with < 8 words, then padding distractors
   function drawWords(count, preferredRoomId) {
-    const pool = window.StorageManager.getActiveVocab();
+    const primary = window.StorageManager.getTargetVocab();
+    const distractorPool = window.StorageManager.getDistractorPool();
     const mistakes = window.StorageManager.data.mistakeWords || {};
-    const roomMatches = preferredRoomId ? pool.filter(v => v.room === preferredRoomId) : [];
-    const mistakeMatches = pool.filter(v => mistakes[v.w] > 0);
+    const roomMatches = preferredRoomId ? primary.filter(v => v.room === preferredRoomId) : [];
+    const mistakeMatches = primary.filter(v => mistakes[v.w] > 0);
 
     const chosen = [];
     const used = new Set();
@@ -3090,22 +3779,28 @@ window.GameEngine = (function () {
       }
     };
 
-    if (mistakeMatches.length > 0 && Math.random() < 0.45) {
+    if (mistakeMatches.length > 0 && Math.random() < 0.55) {
       tryAdd(pickRandom(mistakeMatches));
     }
     for (const rm of shuffle(roomMatches)) {
       if (chosen.length >= count) break;
       tryAdd(rm);
     }
-    for (const w of shuffle(pool)) {
+    for (const w of shuffle(primary)) {
       if (chosen.length >= count) break;
       tryAdd(w);
+    }
+    if (chosen.length < count) {
+      for (const fallback of shuffle(distractorPool)) {
+        if (chosen.length >= count) break;
+        tryAdd(fallback);
+      }
     }
     return chosen;
   }
 
   function pickDistractors(targetWord, count) {
-    const pool = window.StorageManager.getActiveVocab();
+    const pool = window.StorageManager.getDistractorPool();
     const others = shuffle(pool.filter(v => v.w.toLowerCase() !== targetWord.w.toLowerCase() && v.zh !== targetWord.zh));
     return others.slice(0, count);
   }
@@ -3297,6 +3992,11 @@ window.GameEngine = (function () {
     state.emergencyCooldown = 6;
     state.radarTimer = 0;
     state.droppedClues = [];
+    state.footprints = [];
+    state.particles = [];
+    state.tagCooldown = 18;
+    state.dangerPulseCooldown = 0;
+    state.dangerProximity = 0;
     state.roundWordsLearned = [];
     state.roundCoinsEarned = 0;
     state.impostorsCaught = 0;
@@ -3376,6 +4076,10 @@ window.GameEngine = (function () {
     if (panel) panel.classList.toggle("collapsed", isCompactScreen);
     if (tBtn) tBtn.textContent = isCompactScreen ? "展开" : "收起";
 
+    // Auto-open Mini-Map on tablet / desktop, collapsed on small phones (1-tap toggle anytime)
+    const isTabletOrDesktop = (window.innerWidth || 0) >= 900 && (window.innerHeight || 0) >= 560;
+    toggleMiniMap(isTabletOrDesktop);
+
     state.running = true;
     state.lastFrameTime = performance.now();
     updateHUD();
@@ -3399,11 +4103,81 @@ window.GameEngine = (function () {
         state.roundWordsLearned.push(wordObj);
       }
     }
+    let awarded = 0;
     if (coins > 0) {
-      window.StorageManager.addCoins(coins);
-      state.roundCoinsEarned += coins;
+      const mul = window.StorageManager.getDifficultySpec().coinMul || 1;
+      awarded = Math.max(1, Math.round(coins * mul));
+      window.StorageManager.addCoins(awarded);
+      state.roundCoinsEarned += awarded;
     }
     updateHUD();
+    return awarded;
+  }
+
+  function spawnBurst(x, y, color, count = 14, withRing = false) {
+    if (withRing) {
+      state.particles.push({ x, y, vx: 0, vy: 0, size: 18, color, ring: true, life: 0.45, maxLife: 0.45 });
+    }
+    for (let i = 0; i < count; i++) {
+      const ang = (i / Math.max(1, count)) * Math.PI * 2 + Math.random() * 0.4;
+      const spd = 45 + Math.random() * 115;
+      state.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 3.5 + Math.random() * 3.5,
+        color,
+        ring: false,
+        life: 0.45 + Math.random() * 0.3,
+        maxLife: 0.75
+      });
+    }
+    if (state.particles.length > 72) state.particles.splice(0, state.particles.length - 72);
+  }
+
+  function recordFootprint(actor, urgent = false, customAng = null) {
+    const nowMs = performance.now();
+    if (!urgent && actor.lastFpTime && (nowMs - actor.lastFpTime) < 260) return;
+    actor.lastFpTime = nowMs;
+    const ang = customAng !== null ? customAng : Math.atan2(actor.vy || 0, actor.vx || 1);
+    state.footprints.push({ x: actor.x, y: actor.y + 18, ang, urgent, life: urgent ? 7.5 : 4.2, maxLife: urgent ? 7.5 : 4.2 });
+    if (state.footprints.length > 90) state.footprints.shift();
+  }
+
+  function toggleMiniMap(forceOpen) {
+    state.minimapOpen = typeof forceOpen === "boolean" ? forceOpen : !state.minimapOpen;
+    const wrap = document.getElementById("miniMapWrap");
+    const btn = document.getElementById("mapBtn");
+    if (wrap) wrap.classList.toggle("hidden", !state.minimapOpen);
+    if (btn) btn.textContent = state.minimapOpen ? "🗺️ 地图开" : "🗺️ 地图";
+    if (state.minimapOpen) {
+      window.drawMiniMap?.(document.getElementById("miniMapCanvas"), state, performance.now());
+    }
+  }
+
+  // Doorway-aware chase steering so impostors navigate through room entrances instead of snagging on walls
+  function getChaseStepTarget(ai, player) {
+    const aiRoom = window.ROOMS.find(r => ai.x >= r.x && ai.x <= r.x + r.w && ai.y >= r.y && ai.y <= r.y + r.h);
+    const pRoom = window.ROOMS.find(r => player.x >= r.x && player.x <= r.x + r.w && player.y >= r.y && player.y <= r.y + r.h);
+
+    if (aiRoom && (!pRoom || pRoom.id !== aiRoom.id)) {
+      const outsideY = aiRoom.doorSide === "bottom" ? aiRoom.doorY + 46 : aiRoom.doorY - 46;
+      return { x: aiRoom.doorX, y: outsideY };
+    }
+    if (!aiRoom && pRoom) {
+      const doorwayX = pRoom.doorX;
+      const outsideY = pRoom.doorSide === "bottom" ? pRoom.doorY + 34 : pRoom.doorY - 34;
+      const insideY = pRoom.doorSide === "bottom" ? pRoom.doorY - 26 : pRoom.doorY + 26;
+      const pastThresh = pRoom.doorSide === "bottom" ? ai.y > pRoom.doorY + 18 : ai.y < pRoom.doorY - 18;
+      if (pastThresh || Math.abs(ai.x - doorwayX) > 38) {
+        return { x: doorwayX, y: Math.abs(ai.x - doorwayX) <= 44 ? insideY : outsideY };
+      }
+    }
+    if (!aiRoom && !pRoom && segmentHitsTable(ai.x, ai.y, player.x, player.y, 102)) {
+      const detourY = ((ai.y + player.y) / 2 < TABLE_CY) ? TABLE_CY - 125 : TABLE_CY + 125;
+      return { x: TABLE_CX, y: detourY };
+    }
+    return { x: player.x, y: player.y };
   }
 
   function updateHUD() {
@@ -3480,6 +4254,20 @@ window.GameEngine = (function () {
     if (state.attackCooldown > 0) state.attackCooldown -= dt;
     if (state.emergencyCooldown > 0) state.emergencyCooldown -= dt;
     if (state.radarTimer > 0) state.radarTimer -= dt;
+    if (state.tagCooldown > -20) state.tagCooldown -= dt;
+    if (state.dangerPulseCooldown > 0) state.dangerPulseCooldown -= dt;
+
+    for (let fi = state.footprints.length - 1; fi >= 0; fi--) {
+      state.footprints[fi].life -= dt;
+      if (state.footprints[fi].life <= 0) state.footprints.splice(fi, 1);
+    }
+    for (let pi = state.particles.length - 1; pi >= 0; pi--) {
+      const pt = state.particles[pi];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) state.particles.splice(pi, 1);
+    }
 
     if (state.blackout) {
       state.blackoutTimer += dt;
@@ -3555,6 +4343,20 @@ window.GameEngine = (function () {
     player.vy = iy * speed;
     if (Math.hypot(ix, iy) > 0.05) {
       moveWithCollision(player, player.vx * dt, player.vy * dt, 16);
+      recordFootprint(player, false);
+      if (wantSprint && state.stamina > 5 && Math.random() < dt * 16) {
+        state.particles.push({
+          x: player.x + (Math.random() - 0.5) * 14,
+          y: player.y + 18,
+          vx: -ix * 25 + (Math.random() - 0.5) * 20,
+          vy: -iy * 25 - 10,
+          size: 4,
+          color: "#bae6fd",
+          ring: false,
+          life: 0.35,
+          maxLife: 0.35
+        });
+      }
     }
 
     const pRoom = getRoomAt(player.x, player.y);
@@ -3569,6 +4371,9 @@ window.GameEngine = (function () {
 
     // Update 9 AI Classmates & Impostors
     const aliveImps = [];
+    const chaseMul = window.StorageManager.getDifficultySpec().chaseMul || 1;
+    let minImpDist = 9999;
+
     for (let i = 1; i < state.actors.length; i++) {
       const ai = state.actors[i];
       if (ai.eliminated) continue;
@@ -3590,15 +4395,21 @@ window.GameEngine = (function () {
       }
 
       const distToPlayer = Math.hypot(player.x - ai.x, player.y - ai.y);
+      if (ai.isImpostor && distToPlayer < minImpDist) {
+        minImpDist = distToPlayer;
+      }
 
-      // No permanent central-hall AFK immunity; rely on attackCooldown grace period after start/meeting
-      if (ai.isImpostor && state.attackCooldown <= 0 && distToPlayer < (state.blackout ? 290 : 210)) {
-        const chaseSpeed = state.blackout ? 215 : 195;
-        const cx = (player.x - ai.x) / Math.max(1, distToPlayer);
-        const cy = (player.y - ai.y) / Math.max(1, distToPlayer);
-        ai.vx = cx * chaseSpeed;
-        ai.vy = cy * chaseSpeed;
+      // Doorway-aware chase steering during stalk range
+      if (ai.isImpostor && state.attackCooldown <= 0 && distToPlayer < (state.blackout ? 295 : 225)) {
+        const chaseSpeed = (state.blackout ? 208 : 188) * chaseMul;
+        const stepT = getChaseStepTarget(ai, player);
+        const sDx = stepT.x - ai.x;
+        const sDy = stepT.y - ai.y;
+        const sLen = Math.max(1, Math.hypot(sDx, sDy));
+        ai.vx = (sDx / sLen) * chaseSpeed;
+        ai.vy = (sDy / sLen) * chaseSpeed;
         moveWithCollision(ai, ai.vx * dt, ai.vy * dt, 16);
+        recordFootprint(ai, false);
 
         if (distToPlayer < 42) {
           triggerShieldParry(ai);
@@ -3622,6 +4433,7 @@ window.GameEngine = (function () {
           ai.vx = (dx / dist) * spd;
           ai.vy = (dy / dist) * spd;
           moveWithCollision(ai, ai.vx * dt, ai.vy * dt, 16);
+          recordFootprint(ai, false);
         }
       } else {
         ai.vx = 0;
@@ -3631,6 +4443,16 @@ window.GameEngine = (function () {
           setAIRouteToRoom(ai, pickRandom(window.ROOMS));
         }
       }
+    }
+
+    if (state.attackCooldown <= 0 && minImpDist < 245) {
+      state.dangerProximity = Math.min(1, (245 - minImpDist) / 200);
+      if (state.dangerPulseCooldown <= 0 && !state.blackout) {
+        state.dangerPulseCooldown = 1.4;
+        window.SoundFX.play("heartbeat");
+      }
+    } else {
+      state.dangerProximity = Math.max(0, state.dangerProximity - dt * 2.5);
     }
 
     if (!state.blackout && aliveImps.length > 0 && state.sabotageCooldown <= 0) {
@@ -3644,21 +4466,56 @@ window.GameEngine = (function () {
       updateHUD();
     }
 
-    if (aliveImps.length > 0 && state.droppedClues.filter(c => !c.reported).length === 0 && Math.random() < dt * 0.045) {
-      const imp = pickRandom(aliveImps);
-      const impRoom = window.ROOMS.find(r => r.en === imp.lastRoomEn);
+    // Physical Impostor Tagging inside rooms + fading escape footprints toward the door (fallback if no overlap for 34s)
+    if (aliveImps.length > 0 && state.droppedClues.filter(c => !c.reported).length === 0 && state.tagCooldown <= 0) {
       const candidates = state.actors.filter(a => !a.isPlayer && !a.isImpostor && !a.eliminated && !a.stunned);
-      if (impRoom && candidates.length > 3) {
-        const victim = pickRandom(candidates);
+      let tagged = null;
+      if (candidates.length > 2) {
+        for (const imp of aliveImps) {
+          if (imp.stunned) continue;
+          const impRoom = window.ROOMS.find(r => imp.x >= r.x && imp.x <= r.x + r.w && imp.y >= r.y && imp.y <= r.y + r.h);
+          if (!impRoom) continue;
+          const nearVictim = candidates.find(v =>
+            v.x >= impRoom.x && v.x <= impRoom.x + impRoom.w &&
+            v.y >= impRoom.y && v.y <= impRoom.y + impRoom.h &&
+            Math.hypot(imp.x - v.x, imp.y - v.y) < 120
+          );
+          if (nearVictim) {
+            tagged = { imp, victim: nearVictim, room: impRoom, snap: false };
+            break;
+          }
+        }
+        if (!tagged && state.tagCooldown <= -16) {
+          const imp = pickRandom(aliveImps.filter(x => !x.stunned)) || aliveImps[0];
+          const impRoom = window.ROOMS.find(r => r.en === imp.lastRoomEn) || pickRandom(window.ROOMS);
+          tagged = { imp, victim: pickRandom(candidates), room: impRoom, snap: true };
+        }
+      }
+      if (tagged) {
+        const { imp, victim, room, snap } = tagged;
         victim.stunned = true;
         victim.stunTimer = 999;
-        victim.x = impRoom.taskX + 35;
-        victim.y = impRoom.taskY + 25;
+        if (snap) {
+          victim.x = room.taskX + 35;
+          victim.y = room.taskY + 25;
+        }
+        const escAng = Math.atan2(room.doorY - victim.y, room.doorX - victim.x);
+        for (let k = 1; k <= 3; k++) {
+          state.footprints.push({
+            x: victim.x + Math.cos(escAng) * k * 24,
+            y: victim.y + Math.sin(escAng) * k * 24 + 14,
+            ang: escAng,
+            urgent: true,
+            life: 9.0,
+            maxLife: 9.0
+          });
+        }
+        state.tagCooldown = 26;
         state.droppedClues.push({
           x: victim.x,
           y: victim.y,
-          roomEn: impRoom.en,
-          roomZh: impRoom.zh,
+          roomEn: room.en,
+          roomZh: room.zh,
           victimNum: victim.num,
           victimName: `${victim.num}号·${victim.hero.name}`,
           culpritNum: imp.num,
@@ -3825,6 +4682,7 @@ window.GameEngine = (function () {
       window.drawChibiOnCanvas(ctx, actor, now, actor.isPlayer);
     }
 
+    window.drawCanvasEffects?.(ctx, state);
     ctx.restore();
 
     if (state.blackout) {
@@ -3839,7 +4697,21 @@ window.GameEngine = (function () {
       ctx.fillRect(0, 0, cw, ch);
     }
 
+    if (state.dangerProximity > 0.08 && !state.pausedForModal) {
+      const beat = 0.55 + 0.45 * Math.sin(now * 0.014);
+      const edgeAlpha = Math.min(0.45, state.dangerProximity * 0.42 * beat);
+      const dGrad = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.28, cw / 2, ch / 2, Math.max(cw, ch) * 0.72);
+      dGrad.addColorStop(0, "rgba(220, 38, 38, 0)");
+      dGrad.addColorStop(1, `rgba(220, 38, 38, ${edgeAlpha.toFixed(3)})`);
+      ctx.fillStyle = dGrad;
+      ctx.fillRect(0, 0, cw, ch);
+    }
+
     ctx.restore();
+
+    if (state.minimapOpen && state.running) {
+      window.drawMiniMap?.(document.getElementById("miniMapCanvas"), state, now);
+    }
   }
 
   // ==================== MODAL & TIMER MANAGEMENT ====================
@@ -3867,6 +4739,10 @@ window.GameEngine = (function () {
     if (state.parryTimerId) {
       clearInterval(state.parryTimerId);
       state.parryTimerId = null;
+    }
+    if (state.gameSubTimerId) {
+      clearInterval(state.gameSubTimerId);
+      state.gameSubTimerId = null;
     }
     if (state.pendingTimers.length > 0) {
       state.pendingTimers.forEach(t => clearTimeout(t));
@@ -3899,15 +4775,17 @@ window.GameEngine = (function () {
 
     window.SoundFX.play("coin");
     learnedWords.forEach(w => awardCoinsAndWord(w, 0));
-    awardCoinsAndWord(null, coinsToAward);
+    const actualCoins = awardCoinsAndWord(null, coinsToAward);
+    const p = state.actors[0];
+    if (p) spawnBurst(p.x, p.y, wasBlackoutFix ? "#38bdf8" : "#4ade80", 16, true);
     closeModal();
 
     if (wasBlackoutFix) {
-      showToast(`💡 电力恢复！全图重新亮灯！奖励 +${coinsToAward} 金币！`);
-    } else if (coinsToAward > 0 && task) {
-      showToast(`🎉 完成 ${room.en} (${room.zh}) 任务！奖励 +${coinsToAward} 金币！`);
-    } else if (coinsToAward > 0) {
-      showToast(`✨ 首次完成 ${room.en} 挑战！奖励 +${coinsToAward} 金币！`);
+      showToast(`💡 电力恢复！全图重新亮灯！奖励 +${actualCoins} 金币！`);
+    } else if (actualCoins > 0 && task) {
+      showToast(`🎉 完成 ${room.en} (${room.zh}) 任务！奖励 +${actualCoins} 金币！`);
+    } else if (actualCoins > 0) {
+      showToast(`✨ 首次完成 ${room.en} 挑战！奖励 +${actualCoins} 金币！`);
     } else {
       showToast(`✅ 本局 ${room.en} 奖励已领过啦，快去其他未完成的英文房间闯关吧！`);
     }
@@ -4288,11 +5166,29 @@ window.GameEngine = (function () {
     spawnBeltRound();
   }
 
-  // 5. Restaurant · 限时极速点单 (with stepLocked guard!)
+  // 5. Restaurant · 限时极速点单 (gentle 12s speed-bonus bar + zero punish on slow!)
   function runRestaurantGame(room) {
     const targets = drawWords(3, "restaurant");
     let step = 0;
     let stepLocked = false;
+    let bonusSec = 12.0;
+
+    function startBonusTimer() {
+      if (state.gameSubTimerId) clearInterval(state.gameSubTimerId);
+      state.gameSubTimerId = setInterval(() => {
+        if (bonusSec > 0) {
+          bonusSec = Math.max(0, bonusSec - 0.1);
+          const bar = document.getElementById("restTimerBar");
+          const lbl = document.getElementById("restTimerLbl");
+          if (bar) bar.style.width = `${Math.round((bonusSec / 12) * 100)}%`;
+          if (lbl) {
+            lbl.textContent = bonusSec > 0
+              ? `⚡ 极速出餐加分剩余 ${bonusSec.toFixed(1)}s (+8 金币奖励)`
+              : "🍳 细心慢慢选，答对照样顺利出餐！";
+          }
+        }
+      }, 100);
+    }
 
     function renderOrder() {
       stepLocked = false;
@@ -4304,8 +5200,14 @@ window.GameEngine = (function () {
           <div class="modal-title" style="color:#ea580c;">🍰 Restaurant 餐馆 · 限时极速出餐</div>
           <button type="button" class="close-btn" data-action="close-modal">暂离</button>
         </div>
+        <div class="progress-track" style="height:8px;background:#fed7aa;margin-bottom:5px;">
+          <div id="restTimerBar" class="progress-fill" style="width:${Math.round((bonusSec / 12) * 100)}%;background:linear-gradient(90deg,#f97316,#facc15);transition:none;"></div>
+        </div>
+        <div id="restTimerLbl" style="text-align:center;font-size:12px;font-weight:800;color:#c2410c;margin-bottom:8px;">
+          ${bonusSec > 0 ? `⚡ 极速出餐加分剩余 ${bonusSec.toFixed(1)}s (+8 金币奖励)` : "🍳 细心慢慢选，答对照样顺利出餐！"}
+        </div>
         <div style="text-align:center;font-size:13px;color:#64748b;margin-bottom:10px;">
-          连续答对 ${targets.length} 道点单即可极速出餐！（当前 ${step + 1}/${targets.length}）
+          连续答对 ${targets.length} 道点单即可完成！（当前 ${step + 1}/${targets.length}）
         </div>
         <div style="border:2.5px solid #fdba74;background:#fff7ed;border-radius:18px;padding:16px;text-align:center;margin-bottom:14px;cursor:pointer;"
           data-action="speak-word" data-word="${escAttr(target.w)}" data-times="2">
@@ -4320,6 +5222,7 @@ window.GameEngine = (function () {
           `).join("")}
         </div>
       `);
+      startBonusTimer();
       window.SoundFX.speakWord(target.w, 2);
     }
 
@@ -4334,7 +5237,8 @@ window.GameEngine = (function () {
         window.SoundFX.play("correct");
         step++;
         if (step >= targets.length) {
-          scheduleTimer(() => completeRoomTask(room, targets, 32), 220);
+          const speedBonus = bonusSec > 0 ? 8 : 0;
+          scheduleTimer(() => completeRoomTask(room, targets, 32 + speedBonus), 220);
         } else {
           scheduleTimer(renderOrder, 240);
         }
@@ -4352,74 +5256,177 @@ window.GameEngine = (function () {
     renderOrder();
   }
 
-  // 6. Library · 魔法古籍语境补全 (with stepLocked guard!)
+  // 6. Library · Step 1 Cloze + Step 2 Phonics Missing-Letter Spelling
+  function buildMissingLetterPuzzle(wordStr) {
+    const chars = String(wordStr || "").split("");
+    const alphaIdxs = [];
+    for (let i = 0; i < chars.length; i++) {
+      if (/[a-zA-Z]/.test(chars[i])) alphaIdxs.push(i);
+    }
+    const blankCount = alphaIdxs.length >= 7 ? 3 : (alphaIdxs.length >= 3 ? 2 : 1);
+    const candidateIdxs = alphaIdxs.filter(idx => alphaIdxs.length < 3 || idx !== alphaIdxs[0]);
+    const chosenIdxs = shuffle(candidateIdxs).slice(0, blankCount).sort((a, b) => a - b);
+    const blankSet = new Set(chosenIdxs);
+    const targetLetters = chosenIdxs.map(i => chars[i].toLowerCase());
+    const distractors = shuffle(["a", "e", "i", "o", "u", "s", "t", "r", "n", "l", "c", "d", "m", "p", "h"]);
+    const bankLetters = targetLetters.slice();
+    for (const ch of distractors) {
+      if (bankLetters.length >= Math.min(7, targetLetters.length + 3)) break;
+      if (!targetLetters.includes(ch)) bankLetters.push(ch);
+    }
+    return { chars, chosenIdxs, blankSet, bank: shuffle(bankLetters) };
+  }
+
   function runLibraryClozeGame(room) {
     const targets = drawWords(2, "library");
     let step = 0;
     let stepLocked = false;
+    let puzzle = null;
+    let pickedBankIdxs = [];
 
-    function renderCloze() {
+    function renderStep(errMsg = "") {
       stepLocked = false;
       const target = targets[step];
       if (!target) return;
-      const sentence = target.sent || `Can you spell the English word ___ (${target.zh})?`;
-      const choices = shuffle([target, ...pickDistractors(target, 2)]);
 
-      openModal(`
-        <div class="modal-header">
-          <div class="modal-title" style="color:#b45309;">📖 Library 图书馆 · 魔法语境补全 (${step + 1}/${targets.length})</div>
-          <button type="button" class="close-btn" data-action="close-modal">暂离</button>
-        </div>
-        <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:10px;">
-          读懂英文例句，选出正确的单词补全魔法古籍！
-        </div>
-        <div style="background:#fefce8;border:2.5px solid #fde047;border-radius:18px;padding:16px;margin-bottom:14px;">
-          <div style="font-size:18px;font-weight:800;line-height:1.55;color:#1e293b;">
-            “${escAttr(sentence).replace("___", `<span style="color:#d97706;border-bottom:3px solid #d97706;padding:0 8px;">____?____</span>`)}”
+      if (step === 0) {
+        const sentence = target.sent || `Can you spell the English word ___ (${target.zh})?`;
+        const choices = shuffle([target, ...pickDistractors(target, 2)]);
+        openModal(`
+          <div class="modal-header">
+            <div class="modal-title" style="color:#b45309;">📖 Library 图书馆 · 语境补全 (1/2)</div>
+            <button type="button" class="close-btn" data-action="close-modal">暂离</button>
           </div>
-          <div style="margin-top:8px;font-size:13.5px;color:#92400e;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <span>💡 句意提示词：「${escAttr(target.zh)}」</span>
-            <button type="button" class="close-btn" data-action="speak-word" data-word="${escAttr(target.w)}" data-times="2">🔊 听单词发音</button>
+          <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:10px;">
+            第 1 关：读懂英文例句，选出正确的单词补全魔法古籍！
           </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          ${choices.map((c, idx) => `
-            <button type="button" id="libC_${idx}" class="choice-btn" data-action="lib-pick" data-idx="${idx}" data-word="${escAttr(c.w)}">
-              ✨ ${escAttr(c.w)}
-            </button>
-          `).join("")}
-        </div>
-      `);
-      window.SoundFX.speakWord(target.w, 2);
+          <div style="background:#fefce8;border:2.5px solid #fde047;border-radius:18px;padding:16px;margin-bottom:14px;">
+            <div style="font-size:18px;font-weight:800;line-height:1.55;color:#1e293b;">
+              “${escAttr(sentence).replace("___", `<span style="color:#d97706;border-bottom:3px solid #d97706;padding:0 8px;">____?____</span>`)}”
+            </div>
+            <div style="margin-top:8px;font-size:13.5px;color:#92400e;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span>💡 句意提示词：「${escAttr(target.zh)}」</span>
+              <button type="button" class="close-btn" data-action="speak-word" data-word="${escAttr(target.w)}" data-times="2">🔊 听单词发音</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${choices.map((c, idx) => `
+              <button type="button" id="libC_${idx}" class="choice-btn" data-action="lib-pick" data-idx="${idx}" data-word="${escAttr(c.w)}">
+                ✨ ${escAttr(c.w)}
+              </button>
+            `).join("")}
+          </div>
+        `);
+        window.SoundFX.speakWord(target.w, 2);
+      } else {
+        if (!puzzle) {
+          puzzle = buildMissingLetterPuzzle(target.w);
+          pickedBankIdxs = [];
+        }
+        const slotIndexOfChar = new Map();
+        puzzle.chosenIdxs.forEach((charIdx, sIdx) => slotIndexOfChar.set(charIdx, sIdx));
+
+        openModal(`
+          <div class="modal-header">
+            <div class="modal-title" style="color:#b45309;">✍️ Library 图书馆 · 听写缺字修复 (2/2)</div>
+            <button type="button" class="close-btn" data-action="close-modal">暂离</button>
+          </div>
+          <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:8px;">
+            第 2 关：听清 2 遍发音并看中文，点选正确字母补全单词拼写！
+          </div>
+          <div style="background:#fefce8;border:2px solid #fde047;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px;">
+            <span style="font-size:19px;font-weight:900;color:#92400e;">提示：「${escAttr(target.zh)}」</span>
+            <button type="button" class="close-btn" style="margin-left:8px;" data-action="speak-word" data-word="${escAttr(target.w)}" data-times="2">🔊 再听 2 遍</button>
+          </div>
+          <div class="spell-word-row">
+            ${puzzle.chars.map((ch, cIdx) => {
+              if (ch === " ") return `<span class="spell-space"></span>`;
+              if (!puzzle.blankSet.has(cIdx)) return `<span class="spell-char">${escAttr(ch)}</span>`;
+              const sIdx = slotIndexOfChar.get(cIdx);
+              const filledIdx = pickedBankIdxs[sIdx];
+              const letter = filledIdx !== undefined ? puzzle.bank[filledIdx] : "_";
+              return `<span class="spell-char ${filledIdx !== undefined ? "filled" : "blank"}" data-action="lib-spell-undo" data-slot="${sIdx}">${escAttr(letter)}</span>`;
+            }).join("")}
+          </div>
+          <div class="letter-bank">
+            ${puzzle.bank.map((ch, bIdx) => `
+              <button type="button" class="letter-tile ${pickedBankIdxs.includes(bIdx) ? "used" : ""}"
+                data-action="lib-spell-tap" data-idx="${bIdx}">${escAttr(ch)}</button>
+            `).join("")}
+          </div>
+          ${pickedBankIdxs.length > 0 ? `<div style="text-align:center;"><button type="button" class="close-btn" data-action="lib-spell-reset">↺ 清空重填</button></div>` : ""}
+          <div style="min-height:20px;text-align:center;color:#dc2626;font-size:13px;font-weight:800;margin-top:6px;">${errMsg}</div>
+        `);
+        if (!errMsg && pickedBankIdxs.length === 0) {
+          window.SoundFX.speakWord(target.w, 2);
+        }
+      }
     }
 
     window.GameEngine._libPick = (idx, pickedW) => {
-      if (stepLocked) return;
-      const target = targets[step];
+      if (stepLocked || step !== 0) return;
+      const target = targets[0];
       if (!target) return;
       const btn = document.getElementById(`libC_${idx}`);
       if (pickedW === target.w) {
         stepLocked = true;
         if (btn) btn.classList.add("correct");
         window.SoundFX.play("correct");
-        step++;
-        if (step >= targets.length) {
-          scheduleTimer(() => completeRoomTask(room, targets, 35), 240);
-        } else {
-          scheduleTimer(renderCloze, 260);
-        }
+        step = 1;
+        puzzle = null;
+        scheduleTimer(() => renderStep(""), 250);
       } else {
         stepLocked = true;
         if (btn) btn.classList.add("wrong");
         window.StorageManager.recordWordResult(target, false);
         window.SoundFX.play("wrong");
         showToast(`❌ 选错啦！「${target.w}」是「${target.zh}」，选项已重排！`, 2200);
-        step = Math.max(0, step - 1);
-        scheduleTimer(renderCloze, 900);
+        scheduleTimer(() => renderStep(""), 900);
       }
     };
 
-    renderCloze();
+    window.GameEngine._libSpellUndo = (slotIdx) => {
+      if (stepLocked || step !== 1) return;
+      if (slotIdx >= 0 && slotIdx < pickedBankIdxs.length) {
+        pickedBankIdxs.splice(slotIdx, 1);
+        renderStep("");
+      }
+    };
+
+    window.GameEngine._libSpellReset = () => {
+      if (stepLocked || step !== 1) return;
+      pickedBankIdxs = [];
+      renderStep("");
+    };
+
+    window.GameEngine._libSpellTap = (bIdx) => {
+      if (stepLocked || step !== 1 || !puzzle || pickedBankIdxs.includes(bIdx)) return;
+      const target = targets[1];
+      if (!target) return;
+      pickedBankIdxs.push(bIdx);
+      window.SoundFX.play("click");
+
+      if (pickedBankIdxs.length === puzzle.chosenIdxs.length) {
+        const expected = puzzle.chosenIdxs.map(i => puzzle.chars[i].toLowerCase()).join("");
+        const attempt = pickedBankIdxs.map(bi => puzzle.bank[bi].toLowerCase()).join("");
+        if (attempt === expected) {
+          stepLocked = true;
+          window.SoundFX.play("correct");
+          scheduleTimer(() => completeRoomTask(room, targets, 38), 240);
+          return;
+        } else {
+          window.StorageManager.recordWordResult(target, false);
+          window.SoundFX.play("wrong");
+          pickedBankIdxs = [];
+          renderStep(`❌ 拼写不对哦！再听一遍发音重新填空！`);
+          window.SoundFX.speakWord(target.w, 2);
+          return;
+        }
+      }
+      renderStep("");
+    };
+
+    renderStep("");
   }
 
   // 7. Station · 站台广播听音检票 (with stepLocked guard!)
@@ -4601,7 +5608,7 @@ window.GameEngine = (function () {
     state.attackCooldown = 22;
     const target = drawWords(1, null)[0];
     const choices = shuffle([target, ...pickDistractors(target, 2)]);
-    const maxSec = Number(window.StorageManager.data.parrySeconds || 4.8);
+    const maxSec = Number(window.StorageManager.getDifficultySpec().parrySeconds || 4.8);
     let remain = maxSec;
     let answered = false;
 
@@ -4661,9 +5668,10 @@ window.GameEngine = (function () {
         for (let s = 0; s < 6; s++) {
           moveWithCollision(impostor, kx * 20, ky * 20, 16);
         }
-        awardCoinsAndWord(target, 28);
+        const parryCoins = awardCoinsAndWord(target, 28);
+        if (player) spawnBurst(player.x, player.y, "#38bdf8", 16, true);
         closeModal();
-        showToast(`🛡️ 完美单词格挡！震晕了黑影，获得 +28 金币！(提示：黑影常在 ${impostor.lastRoomEn} 出没)`);
+        showToast(`🛡️ 完美单词格挡！震晕了黑影，获得 +${parryCoins} 金币！(提示：黑影常在 ${impostor.lastRoomEn} 出没)`);
       } else {
         window.StorageManager.recordWordResult(target, false);
         window.SoundFX.play("wrong");
@@ -4701,8 +5709,16 @@ window.GameEngine = (function () {
     }
 
     const targetImp = (reportedClue && aliveImps.find(a => a.num === reportedClue.culpritNum)) || pickRandom(aliveImps);
-    const emptyRoom = (reportedClue && window.ROOMS.find(r => r.en !== reportedClue.roomEn))
-      || pickRandom(window.ROOMS.filter(r => r.id !== "police"));
+    // Pick a genuinely unoccupied non-police room at random (fixes earlier Hospital .find() bias!)
+    const occupiedIds = new Set();
+    for (const a of state.actors) {
+      if (a.eliminated || a.stunned) continue;
+      const rm = getRoomAt(a.x, a.y);
+      if (rm && rm.id) occupiedIds.add(rm.id);
+    }
+    const emptyPool = window.ROOMS.filter(r => r.id !== "police" && (!reportedClue || r.en !== reportedClue.roomEn) && !occupiedIds.has(r.id));
+    const fallbackPool = window.ROOMS.filter(r => r.id !== "police" && (!reportedClue || r.en !== reportedClue.roomEn));
+    const emptyRoom = pickRandom(emptyPool.length > 0 ? emptyPool : fallbackPool);
     const otherRooms = shuffle(window.ROOMS.filter(r => r.id !== emptyRoom.id));
     const innRoomA = otherRooms[0] || window.ROOMS[0];
     const innRoomB = otherRooms[1] || window.ROOMS[1];
@@ -4719,7 +5735,7 @@ window.GameEngine = (function () {
     // Type 0: Claims they were inside emptyRoom (contradicts Patrol Fact: emptyRoom was empty!)
     // Type 1: Claims a room with a mismatched English word from another domain (contradicts Patrol Fact!)
     const useEmptyLie = Math.random() < 0.65;
-    const wrongDomainPool = window.StorageManager.getActiveVocab().filter(v => v.room && v.room !== innRoomA.id);
+    const wrongDomainPool = window.StorageManager.getDistractorPool().filter(v => v.room && v.room !== innRoomA.id && v.mod !== "CUSTOM");
     const mismatchedWord = wrongDomainPool.length > 0 ? pickRandom(wrongDomainPool) : drawWords(1, null)[0];
 
     const isProEnglish = window.StorageManager.data.clueMode === "ENGLISH_PRO";
@@ -4758,6 +5774,7 @@ window.GameEngine = (function () {
     const cctvLine = state.lastCctvSummary
       ? `<div class="clue-box" style="border-left-color:#38bdf8;font-size:12.5px;color:#bae6fd;">${escAttr(state.lastCctvSummary)}</div>`
       : "";
+    state.lastCctvSummary = "";
 
     let selectedVoteNum = null;
     const notes = {};
@@ -4846,14 +5863,14 @@ window.GameEngine = (function () {
       if (target.isImpostor) {
         state.impostorsCaught++;
         window.SoundFX.play("victory");
-        awardCoinsAndWord(useEmptyLie ? crimeWord : mismatchedWord, 65);
+        const voteCoins = awardCoinsAndWord(useEmptyLie ? crimeWord : mismatchedWord, 65);
         const impsLeft = state.actors.filter(a => a.isImpostor && !a.eliminated).length;
         closeModal();
         updateHUD();
         if (impsLeft === 0) {
           finishMatch(true, `🕵️‍♀️ 神探破案！你成功揪出了全部 2 名捣蛋狼人！`);
         } else {
-          showToast(`🎉 抓对啦！${target.num}号·${target.hero.name} 就是狼人！奖励 +65 金币！还剩最后 1 名狼人！`, 4200);
+          showToast(`🎉 抓对啦！${target.num}号·${target.hero.name} 就是狼人！奖励 +${voteCoins} 金币！还剩最后 1 名狼人！`, 4200);
         }
       } else {
         window.SoundFX.play("wrong");
@@ -4880,7 +5897,8 @@ window.GameEngine = (function () {
     cleanupMiniGameTimers();
 
     const xpGain = isWin ? 85 : (state.completedTaskCount * 10);
-    const bonusWinCoins = isWin ? 50 : (state.completedTaskCount * 5);
+    const rawBonusWinCoins = isWin ? 50 : (state.completedTaskCount * 5);
+    const bonusWinCoins = Math.round(rawBonusWinCoins * (window.StorageManager.getDifficultySpec().coinMul || 1));
     window.StorageManager.addCoins(bonusWinCoins);
     state.roundCoinsEarned += bonusWinCoins;
     const rankRes = window.StorageManager.addXP(xpGain);
@@ -4934,6 +5952,7 @@ window.GameEngine = (function () {
 
   function backToLobby() {
     state.running = false;
+    toggleMiniMap(false);
     closeModal();
     window.StorageManager.renderLobby();
     document.getElementById("lobbyScreen").classList.remove("hidden");
@@ -4946,9 +5965,17 @@ window.GameEngine = (function () {
     const act = el.getAttribute("data-action");
     switch (act) {
       case "open-vocab": window.StorageManager.openVocabModal(); break;
+      case "vocab-tab": window.StorageManager.openVocabModal(el.getAttribute("data-tab")); break;
+      case "card-filter": window.StorageManager.openVocabModal("progress", el.getAttribute("data-filter")); break;
+      case "quick-pack": window.StorageManager._quickPack(el.getAttribute("data-pack")); break;
+      case "test-voice": window.StorageManager._testVoice(); break;
+      case "export-save": window.StorageManager._exportSave(); break;
+      case "import-save": window.StorageManager._importSave(); break;
       case "open-shop": window.StorageManager.openShopModal(false); break;
       case "shop-back": window.StorageManager.openShopModal(false); break;
       case "prompt-lock": window.StorageManager._promptParentLock(); break;
+      case "prompt-pin-reset": window.StorageManager._promptPinReset(); break;
+      case "confirm-pin-reset": window.StorageManager._confirmPinReset(); break;
       case "check-lock": window.StorageManager._checkParentLock(); break;
       case "save-rewards": window.StorageManager._saveRewards(); break;
       case "add-reward": window.StorageManager._addRewardRow(); break;
@@ -4963,6 +5990,7 @@ window.GameEngine = (function () {
           Number(el.getAttribute("data-lv"))
         );
         break;
+      case "toggle-map": toggleMiniMap(); break;
       case "toggle-bgm": window.SoundFX.toggleBGM(); break;
       case "toggle-mute": window.SoundFX.toggleMute(); break;
       case "back-lobby": backToLobby(); break;
@@ -4990,6 +6018,9 @@ window.GameEngine = (function () {
       case "scan-item": window.GameEngine._scanItem?.(Number(el.getAttribute("data-idx"))); break;
       case "rest-pick": window.GameEngine._restPick?.(Number(el.getAttribute("data-idx")), el.getAttribute("data-word")); break;
       case "lib-pick": window.GameEngine._libPick?.(Number(el.getAttribute("data-idx")), el.getAttribute("data-word")); break;
+      case "lib-spell-tap": window.GameEngine._libSpellTap?.(Number(el.getAttribute("data-idx"))); break;
+      case "lib-spell-undo": window.GameEngine._libSpellUndo?.(Number(el.getAttribute("data-slot"))); break;
+      case "lib-spell-reset": window.GameEngine._libSpellReset?.(); break;
       case "station-pick": window.GameEngine._stationPick?.(Number(el.getAttribute("data-idx")), el.getAttribute("data-word")); break;
       case "pol-pick": window.GameEngine._polPick?.(Number(el.getAttribute("data-idx")), el.getAttribute("data-word")); break;
       case "parry-answer": window.GameEngine._parryAnswer?.(el.getAttribute("data-word")); break;
@@ -5063,6 +6094,11 @@ window.GameEngine = (function () {
     window.addEventListener("keydown", (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       state.keys[e.code] = true;
+      if (e.code === "KeyM" && state.running && !state.pausedForModal) {
+        e.preventDefault();
+        toggleMiniMap();
+        return;
+      }
       if (e.code === "Space" || e.code === "KeyE") {
         if (!state.pausedForModal && state.nearAction) {
           e.preventDefault();
@@ -5073,6 +6109,23 @@ window.GameEngine = (function () {
     window.addEventListener("keyup", (e) => {
       state.keys[e.code] = false;
     });
+
+    const miniMapCanvas = document.getElementById("miniMapCanvas");
+    if (miniMapCanvas) {
+      miniMapCanvas.addEventListener("pointerdown", (e) => {
+        if (!state.running || state.pausedForModal) return;
+        const rect = miniMapCanvas.getBoundingClientRect();
+        const wx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * window.WORLD.W;
+        const wy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * window.WORLD.H;
+        const clickedRoom = window.ROOMS.find(r => wx >= r.x && wx <= r.x + r.w && wy >= r.y && wy <= r.y + r.h);
+        if (clickedRoom) {
+          guideToRoom(clickedRoom.id);
+        } else {
+          setPlayerRouteTo(wx, wy, null);
+          showToast("🧭 已在地图设置导航目标点！");
+        }
+      });
+    }
 
     canvas.addEventListener("pointerdown", (e) => {
       if (!state.running || state.pausedForModal) return;
@@ -5174,6 +6227,7 @@ window.GameEngine = (function () {
     closeModal,
     openModal,
     guideToRoom,
+    toggleMiniMap,
     triggerInteract,
     showToast
   };
