@@ -1,0 +1,25 @@
+{
+  "name": "数界守护者 · Math Kingdom Quest",
+  "short_name": "数学王国",
+  "description": "广州小学 G2–G5 & 奥数思维幻想塔防游戏 (竖式草稿纸 + 公式锦囊 + 错题复仇)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141129",
+  "theme_color": "#141129",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
